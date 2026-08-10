@@ -2,7 +2,6 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
-import { forkJoin } from 'rxjs';
 import { ApplicationSettingsService, ApplicationSettingInterface } from '../../core/services/application-settings.service';
 import { ApplicationsService } from '../../core/services/applications.service';
 
@@ -227,28 +226,16 @@ export class ApplicationSettingsTabComponent implements OnInit {
     this.errorMessage = '';
     this.cdr.detectChanges();
 
-    const saveRequests = this.settings.map(setting => {
-      const payload = { ...setting };
-      payload.app_uuid = this.app_uuid;
-
-      // Si es un ID temporal de esquema (ej. '1', '2'), se considera nuevo registro
-      const isNew = !payload.apps_uuid || payload.apps_uuid.length < 5;
-
-      if (isNew) {
-        const { apps_uuid, ...newPayload } = payload;
-        return this._settingsService.saveApplicationSetting(newPayload);
-      } else {
-        return this._settingsService.updateApplicationSetting(payload);
-      }
+    const payloadSettings = this.settings.map(s => {
+      const isNew = !s.apps_uuid || s.apps_uuid.length < 5;
+      return {
+        ...s,
+        app_uuid: this.app_uuid,
+        apps_uuid: isNew ? '' : s.apps_uuid
+      };
     });
 
-    if (saveRequests.length === 0) {
-      this.loadingSave = false;
-      this.cdr.detectChanges();
-      return;
-    }
-
-    forkJoin(saveRequests).subscribe({
+    this._settingsService.adjustApplicationSettings(this.app_uuid, payloadSettings).subscribe({
       next: () => {
         this.loadingSave = false;
         this.successMessage = 'Las configuraciones se guardaron correctamente.';
@@ -259,7 +246,7 @@ export class ApplicationSettingsTabComponent implements OnInit {
       error: (err) => {
         console.error('Error al guardar ajustes:', err);
         this.loadingSave = false;
-        this.errorMessage = 'Hubo un error al procesar el guardado de configuraciones.';
+        this.errorMessage = err.error?.message || 'Hubo un error al procesar el guardado de configuraciones.';
         this.cdr.detectChanges();
       }
     });
