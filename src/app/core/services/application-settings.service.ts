@@ -34,4 +34,8 @@ export class ApplicationSettingsService {
   public updateApplicationSetting(payload: any): Observable<any> {
     return this.http.put<any>(`${environment.apiUrl}application/${payload.app_uuid}/settings/${payload.apps_uuid}`, payload);
   }
+
+  public adjustApplicationSettings(app_uuid: string, settings: any[]): Observable<any> {
+    return this.http.post<any>(`${environment.apiUrl}application/${app_uuid}/settings/adjust`, { settings });
+  }
 }
