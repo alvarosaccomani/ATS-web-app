@@ -27,6 +27,17 @@ export class RegisterComponent implements OnInit {
   emailChecking = false;
   emailExists = false;
 
+  // Estados para feedback visual de contraseña
+  showPassword = false;
+  hasUpperCase = false;
+  hasLowerCase = false;
+  hasNumber = false;
+  hasSpecialChar = false;
+  isValidLength = false;
+  progressWidth = 0;
+  barColor = '#dc3545';
+  isFocused = false;
+
   constructor(
     private fb: FormBuilder,
     private _authService: AuthService,
@@ -43,7 +54,7 @@ export class RegisterComponent implements OnInit {
       usr_surname: ['', [Validators.required, Validators.minLength(2)]],
       usr_nick: ['', [Validators.required, Validators.minLength(3)]],
       usr_email: ['', [Validators.required, Validators.email]],
-      usr_password: ['', [Validators.required, Validators.minLength(6)]],
+      usr_password: ['', [Validators.required, this.passwordStrengthValidator]],
       usr_confirm_password: ['', [Validators.required]],
       // Campos opcionales o con valores por defecto del sistema
       usr_image: [''],
@@ -52,6 +63,66 @@ export class RegisterComponent implements OnInit {
     }, {
       validators: this.passwordMatchValidator
     });
+
+    // Suscripción reactiva para validar la fuerza de la contraseña en tiempo real
+    this.registerForm.get('usr_password')?.valueChanges.subscribe(value => {
+      this.validatePassword(value);
+    });
+  }
+
+  public togglePasswordVisibility(): void {
+    this.showPassword = !this.showPassword;
+  }
+
+  public onFocus(): void {
+    this.isFocused = true;
+  }
+
+  public onBlur(): void {
+    this.isFocused = false;
+  }
+
+  public validatePassword(value: string): void {
+    const password = value || '';
+    this.hasUpperCase = /[A-Z]/.test(password);
+    this.hasLowerCase = /[a-z]/.test(password);
+    this.hasNumber = /[0-9]/.test(password);
+    this.hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+    this.isValidLength = password.length >= 8;
+
+    const totalCriteria = 5;
+    const fulfilledCriteria =
+      (this.hasUpperCase ? 1 : 0) +
+      (this.hasLowerCase ? 1 : 0) +
+      (this.hasNumber ? 1 : 0) +
+      (this.hasSpecialChar ? 1 : 0) +
+      (this.isValidLength ? 1 : 0);
+
+    this.progressWidth = (fulfilledCriteria / totalCriteria) * 100;
+
+    if (this.progressWidth >= 100) {
+      this.barColor = '#28a745'; // Verde
+    } else if (this.progressWidth >= 60) {
+      this.barColor = '#ffc107'; // Amarillo
+    } else {
+      this.barColor = '#dc3545'; // Rojo
+    }
+  }
+
+  // Validador personalizado para la fuerza de la contraseña
+  private passwordStrengthValidator(control: AbstractControl): ValidationErrors | null {
+    const value = control.value;
+    if (!value) {
+      return null;
+    }
+    const hasUpperCase = /[A-Z]/.test(value);
+    const hasLowerCase = /[a-z]/.test(value);
+    const hasNumber = /[0-9]/.test(value);
+    const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(value);
+    const isValidLength = value.length >= 8;
+
+    const passwordValid = hasUpperCase && hasLowerCase && hasNumber && hasSpecialChar && isValidLength;
+    return !passwordValid ? { passwordStrength: true } : null;
   }
 
   // Validador personalizado para comprobar que las contraseñas coinciden
