@@ -33,6 +33,7 @@
             <th class="py-3">EMAIL</th>
             <th class="py-3">NOMBRE</th>
             <th class="py-3">ROL / STATUS</th>
+            <th class="py-3">SISTEMAS HABILITADOS</th>
             <th class="text-end pe-4 py-3">ACCIONES</th>
           </tr>
         </thead>
@@ -55,6 +56,20 @@
                 {{ u.usr_sysadmin ? 'System Admin' : 'Usuario Ecosistema' }}
               </span>
             </td>
+            <td>
+              <div class="d-flex flex-wrap gap-1">
+                <span *ngFor="let app of getUserApplications(u)"
+                      class="badge rounded-pill px-2 py-1"
+                      [style.backgroundColor]="app.typeApplication?.tapp_bkcolor || '#E2E8F0'"
+                      [style.color]="app.typeApplication?.tapp_frcolor || '#475569'"
+                      style="font-size: 0.7rem; font-weight: 600;">
+                  {{ app.app_name }}
+                </span>
+                <span *ngIf="getUserApplications(u).length === 0" class="text-muted small italic" style="font-size: 0.75rem;">
+                  Ninguno
+                </span>
+              </div>
+            </td>
             <td class="text-end pe-4">
               <div class="d-flex justify-content-end gap-2">
                 <button (click)="enterEditMode(u)" class="btn btn-sm btn-outline-primary border-0 rounded-3 px-2.5 py-1.5 fw-semibold d-inline-flex align-items-center gap-1">
@@ -68,7 +83,7 @@
             </td>
           </tr>
           <tr *ngIf="usersList.length === 0">
-            <td colspan="5" class="text-center p-5 text-muted">
+            <td colspan="6" class="text-center p-5 text-muted">
               No se encontraron usuarios registrados en la base de datos.
             </td>
           </tr>

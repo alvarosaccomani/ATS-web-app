@@ -198,6 +198,32 @@ export class AuditTabComponent implements OnInit, OnDestroy {
     }
   }
 
+  public getUserApplications(user: any): any[] {
+    const apps = new Map<string, any>();
+
+    if (user && user.subscriptions && Array.isArray(user.subscriptions)) {
+      user.subscriptions.forEach((sub: any) => {
+        if (sub.sub_active && sub.application) {
+          apps.set(sub.application.app_uuid, sub.application);
+        }
+      });
+    }
+
+    if (user && user.companies && Array.isArray(user.companies)) {
+      user.companies.forEach((company: any) => {
+        if (company.subscriptions && Array.isArray(company.subscriptions)) {
+          company.subscriptions.forEach((sub: any) => {
+            if (sub.sub_active && sub.application) {
+              apps.set(sub.application.app_uuid, sub.application);
+            }
+          });
+        }
+      });
+    }
+
+    return Array.from(apps.values());
+  }
+
   public formatDetailsShort(details: any): string {
     if (!details) return 'N/A';
     if (typeof details === 'string') {
