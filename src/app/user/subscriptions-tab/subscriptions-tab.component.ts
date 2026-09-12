@@ -5,6 +5,8 @@ import { CompaniesService } from '../../core/services/companies.service';
 import { SubscriptionsService, SubscriptionItem } from '../../core/services/subscriptions.service';
 import { TransactionsService, TransactionItem } from '../../core/services/transactions.service';
 
+import { ActivatedRoute } from '@angular/router';
+
 @Component({
   selector: 'app-subscriptions-tab',
   standalone: true,
@@ -23,6 +25,7 @@ export class SubscriptionsTabComponent implements OnInit {
     public _companiesService: CompaniesService,
     private _subscriptionsService: SubscriptionsService,
     private _transactionsService: TransactionsService,
+    private route: ActivatedRoute,
     private cdr: ChangeDetectorRef
   ) {
     // Escuchar cambios reactivos en la empresa activa usando Angular Signals
@@ -34,6 +37,19 @@ export class SubscriptionsTabComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      const targetCmpUuid = params['cmp_uuid'];
+      if (targetCmpUuid) {
+        this._companiesService.getCompanyById(targetCmpUuid).subscribe({
+          next: (res: any) => {
+            if (res.success && res.data) {
+              this._companiesService.setActiveCompany(res.data);
+            }
+          }
+        });
+      }
+    });
+
     this.loadSubscriptions();
     this.loadTransactions();
   }
