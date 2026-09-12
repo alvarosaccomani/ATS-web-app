@@ -45,4 +45,8 @@ export class PlansService {
   public deletePlan(pla_uuid: string): Observable<any> {
     return this.http.delete<any>(`${environment.apiUrl}plan/${pla_uuid}`);
   }
+
+  public getPlansByAppCod(app_cod: string): Observable<any> {
+    return this.http.get<any>(`${environment.apiUrl}plans/app/${app_cod}`);
+  }
 }
