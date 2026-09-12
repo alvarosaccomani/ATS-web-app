@@ -8,6 +8,7 @@ import { TypeApplicationsService } from '../../core/services/type-applications.s
 import { RolesService } from '../../core/services/roles.service';
 import { ApplicationResponsiblesService } from '../../core/services/application-responsibles.service';
 import { UsersService } from '../../core/services/users.service';
+import { PlansService } from '../../core/services/plans.service';
 
 @Component({
   selector: 'app-applications-tab',
@@ -42,6 +43,16 @@ export class ApplicationsTabComponent implements OnInit {
   public responsibleErrorMessage = '';
   public responsibleSuccessMessage = '';
 
+  // Gestión de Planes (Sysadmin / App Manager)
+  public selectedAppForPlans: any | null = null;
+  public plansList: any[] = [];
+  public loadingPlans = false;
+  public planForm!: FormGroup;
+  public editingPlan: any | null = null;
+  public loadingPlanSave = false;
+  public planErrorMessage = '';
+  public planSuccessMessage = '';
+
   constructor(
     public _authService: AuthService,
     private _applicationsService: ApplicationsService,
@@ -49,6 +60,7 @@ export class ApplicationsTabComponent implements OnInit {
     private _rolesService: RolesService,
     private _appResponsiblesService: ApplicationResponsiblesService,
     private _usersService: UsersService,
+    private _plansService: PlansService,
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef
   ) {}
@@ -74,6 +86,17 @@ export class ApplicationsTabComponent implements OnInit {
     this.responsibleForm = this.fb.group({
       usr_uuid: ['', [Validators.required]],
       rol_uuid: ['', [Validators.required]]
+    });
+
+    this.planForm = this.fb.group({
+      pla_cod: ['', [Validators.required]],
+      pla_name: ['', [Validators.required]],
+      pla_description: [''],
+      pla_price: [0, [Validators.required, Validators.min(0)]],
+      pla_currency: ['USD', [Validators.required]],
+      pla_billingcycle: ['MONTHLY', [Validators.required]],
+      pla_pricingtype: ['RECURRING'],
+      pla_active: [true]
     });
   }
 
@@ -311,6 +334,148 @@ export class ApplicationsTabComponent implements OnInit {
         error: (err: any) => {
           this.loadingResponsibleAction = false;
           this.responsibleErrorMessage = err.error?.message || 'Error al quitar el responsable.';
+          this.cdr.detectChanges();
+        }
+      });
+    }
+  }
+
+  // --- MÉTODOS GESTIÓN DE PLANES ---
+  public openPlansManager(app: any): void {
+    this.selectedAppForPlans = app;
+    this.planErrorMessage = '';
+    this.planSuccessMessage = '';
+    this.editingPlan = null;
+    this.resetPlanForm();
+    this.loadPlansForApp(app.app_cod);
+    this.cdr.detectChanges();
+  }
+
+  public closePlansManager(): void {
+    this.selectedAppForPlans = null;
+    this.editingPlan = null;
+    this.resetPlanForm();
+    this.cdr.detectChanges();
+  }
+
+  public cancelEditPlan(): void {
+    this.resetPlanForm();
+    this.cdr.detectChanges();
+  }
+
+  public resetPlanForm(): void {
+    this.editingPlan = null;
+    this.planForm.reset({
+      pla_cod: '',
+      pla_name: '',
+      pla_description: '',
+      pla_price: 0,
+      pla_currency: 'USD',
+      pla_billingcycle: 'MONTHLY',
+      pla_pricingtype: 'RECURRING',
+      pla_active: true
+    });
+  }
+
+  public loadPlansForApp(app_cod: string): void {
+    this.loadingPlans = true;
+    this.cdr.detectChanges();
+    this._plansService.getPlansByAppCod(app_cod).subscribe({
+      next: (response: any) => {
+        this.plansList = response.data || [];
+        this.loadingPlans = false;
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.loadingPlans = false;
+        this.planErrorMessage = 'Error al cargar los planes de la aplicación.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  public editPlan(plan: any): void {
+    this.editingPlan = plan;
+    this.planErrorMessage = '';
+    this.planSuccessMessage = '';
+    this.planForm.patchValue({
+      pla_cod: plan.pla_cod,
+      pla_name: plan.pla_name,
+      pla_description: plan.pla_description || '',
+      pla_price: plan.pla_price,
+      pla_currency: plan.pla_currency || 'USD',
+      pla_billingcycle: plan.pla_billingcycle || 'MONTHLY',
+      pla_pricingtype: plan.pla_pricingtype || 'RECURRING',
+      pla_active: !!plan.pla_active
+    });
+    this.cdr.detectChanges();
+  }
+
+  public savePlan(): void {
+    this.planErrorMessage = '';
+    this.planSuccessMessage = '';
+
+    if (this.planForm.invalid || !this.selectedAppForPlans) {
+      return;
+    }
+
+    this.loadingPlanSave = true;
+    this.cdr.detectChanges();
+
+    const planData = {
+      ...this.planForm.value,
+      app_uuid: this.selectedAppForPlans.app_uuid
+    };
+
+    if (this.editingPlan) {
+      this._plansService.updatePlan(this.editingPlan.pla_uuid, planData).subscribe({
+        next: () => {
+          this.loadingPlanSave = false;
+          this.planSuccessMessage = 'Plan actualizado con éxito.';
+          this.resetPlanForm();
+          this.loadPlansForApp(this.selectedAppForPlans.app_cod);
+          this.cdr.detectChanges();
+        },
+        error: (err: any) => {
+          this.loadingPlanSave = false;
+          this.planErrorMessage = err.error?.message || 'Error al actualizar el plan.';
+          this.cdr.detectChanges();
+        }
+      });
+    } else {
+      this._plansService.savePlan(planData).subscribe({
+        next: () => {
+          this.loadingPlanSave = false;
+          this.planSuccessMessage = 'Plan creado con éxito.';
+          this.resetPlanForm();
+          this.loadPlansForApp(this.selectedAppForPlans.app_cod);
+          this.cdr.detectChanges();
+        },
+        error: (err: any) => {
+          this.loadingPlanSave = false;
+          this.planErrorMessage = err.error?.message || 'Error al crear el plan.';
+          this.cdr.detectChanges();
+        }
+      });
+    }
+  }
+
+  public deletePlan(pla_uuid: string): void {
+    if (confirm('¿Estás seguro de que deseas eliminar este plan de suscripción?')) {
+      this.loadingPlanSave = true;
+      this.cdr.detectChanges();
+      this._plansService.deletePlan(pla_uuid).subscribe({
+        next: () => {
+          this.loadingPlanSave = false;
+          this.planSuccessMessage = 'Plan eliminado con éxito.';
+          if (this.selectedAppForPlans) {
+            this.loadPlansForApp(this.selectedAppForPlans.app_cod);
+          }
+          this.cdr.detectChanges();
+        },
+        error: (err: any) => {
+          this.loadingPlanSave = false;
+          this.planErrorMessage = err.error?.message || 'Error al eliminar el plan.';
           this.cdr.detectChanges();
         }
       });

@@ -67,6 +67,9 @@
             </td>
             <td class="pe-4 text-end">
               <div class="d-inline-flex gap-2">
+                <button *ngIf="user.usr_sysadmin" (click)="openPlansManager(app)" class="btn btn-light btn-xs border border-primary-subtle text-primary rounded-3 fw-semibold px-2.5 py-1 small" style="font-size: 0.75rem;">
+                  Planes
+                </button>
                 <button *ngIf="user.usr_sysadmin" (click)="openResponsiblesManager(app)" class="btn btn-light btn-xs border border-info-subtle text-info rounded-3 fw-semibold px-2.5 py-1 small" style="font-size: 0.75rem;">
                   Soporte
                 </button>
@@ -316,6 +319,129 @@
           <button (click)="removeResponsible(r.appres_uuid)" class="btn btn-link text-danger p-1 text-decoration-none shadow-none" title="Quitar Soporte">
             🗑️
           </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLUMNA LATERAL GESTIÓN DE PLANES DE SUSCRIPCIÓN -->
+  <div *ngIf="selectedAppForPlans" class="position-fixed top-0 end-0 h-100 bg-white shadow-lg border-start animate-fade-in" style="width: 480px; z-index: 1050; padding: 2rem; overflow-y: auto; transition: transform 0.3s ease-in-out;">
+    
+    <!-- CABECERA -->
+    <div class="d-flex justify-content-between align-items-center pb-3 border-bottom mb-4">
+      <div>
+        <h4 class="h6 fw-bold mb-1 text-dark">Gestión de Planes de Suscripción</h4>
+        <small class="text-muted font-monospace small" style="font-size: 0.68rem;">{{ selectedAppForPlans.app_name }} ({{ selectedAppForPlans.app_cod }})</small>
+      </div>
+      <button (click)="closePlansManager()" class="btn-close shadow-none" style="font-size: 0.8rem;"></button>
+    </div>
+
+    <!-- ALERTAS -->
+    <div *ngIf="planErrorMessage" class="alert alert-danger px-3 py-2 rounded-3 small mb-4">
+      ⚠️ {{ planErrorMessage }}
+    </div>
+    <div *ngIf="planSuccessMessage" class="alert alert-success px-3 py-2 rounded-3 small mb-4">
+      ✅ {{ planSuccessMessage }}
+    </div>
+
+    <!-- FORMULARIO CREAR / EDITAR PLAN -->
+    <div class="card border rounded-3 p-3 bg-light bg-opacity-50 mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="small fw-bold text-dark mb-0">{{ editingPlan ? 'Editar Plan' : 'Nuevo Plan' }}</h5>
+        <button *ngIf="editingPlan" (click)="cancelEditPlan()" class="btn btn-link btn-sm text-secondary p-0 text-decoration-none small">
+          Cancelar edición
+        </button>
+      </div>
+      
+      <form [formGroup]="planForm" (ngSubmit)="savePlan()">
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">CÓDIGO</label>
+            <input type="text" formControlName="pla_cod" class="form-control rounded-3 text-sm" placeholder="ej: PLAN_BASIC">
+          </div>
+          <div class="col-6">
+            <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">NOMBRE</label>
+            <input type="text" formControlName="pla_name" class="form-control rounded-3 text-sm" placeholder="ej: Plan Básico">
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">PRECIO</label>
+            <input type="number" step="0.01" formControlName="pla_price" class="form-control rounded-3 text-sm" placeholder="ej: 15000">
+          </div>
+          <div class="col-6">
+            <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">MONEDA</label>
+            <select formControlName="pla_currency" class="form-select rounded-3 text-sm">
+              <option value="ARS">ARS ($)</option>
+              <option value="USD">USD ($)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">CICLO DE FACTURACIÓN</label>
+            <select formControlName="pla_billingcycle" class="form-select rounded-3 text-sm">
+              <option value="MONTHLY">Mensual</option>
+              <option value="ANNUAL">Anual</option>
+              <option value="CUSTOM">Personalizado</option>
+            </select>
+          </div>
+          <div class="col-6 d-flex align-items-end mb-2">
+            <div class="form-check form-switch">
+              <input type="checkbox" id="pla_active" formControlName="pla_active" class="form-check-input" style="cursor: pointer;">
+              <label for="pla_active" class="form-check-label fw-bold text-dark small">Plan Activo</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">DESCRIPCIÓN</label>
+          <textarea formControlName="pla_description" rows="2" class="form-control rounded-3 text-sm" placeholder="Detalles del plan..."></textarea>
+        </div>
+
+        <button type="submit" [disabled]="loadingPlanSave || planForm.invalid" class="btn text-white w-100 py-2 rounded-3 fw-semibold small shadow-sm d-flex align-items-center justify-content-center gap-1.5" style="background-color: #0A2540;">
+          <span *ngIf="loadingPlanSave" class="spinner-border spinner-border-sm" role="status"></span>
+          {{ editingPlan ? 'Actualizar Plan' : 'Guardar Plan' }}
+        </button>
+      </form>
+    </div>
+
+    <!-- LISTADO DE PLANES ASIGNADOS -->
+    <div>
+      <h5 class="small fw-bold text-dark mb-3">Planes Existentes</h5>
+      
+      <div *ngIf="loadingPlans" class="text-center py-4">
+        <div class="spinner-border spinner-border-sm text-secondary" role="status"></div>
+      </div>
+
+      <div *ngIf="!loadingPlans && plansList.length === 0" class="text-center py-4 text-muted small border border-dashed rounded-3">
+        No hay planes cargados para esta aplicación.
+      </div>
+
+      <div *ngIf="!loadingPlans && plansList.length > 0" class="d-flex flex-column gap-3">
+        <div *ngFor="let p of plansList" class="p-3 border rounded-3 bg-white">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <div class="fw-bold text-dark text-sm">{{ p.pla_name }} <span class="text-muted font-monospace small">({{ p.pla_cod }})</span></div>
+            <span class="badge rounded-pill" [ngClass]="p.pla_active ? 'bg-success bg-opacity-10 text-success' : 'bg-secondary bg-opacity-10 text-secondary'" style="font-size: 0.65rem;">
+              {{ p.pla_active ? 'Activo' : 'Inactivo' }}
+            </span>
+          </div>
+          <p *ngIf="p.pla_description" class="text-muted small mb-2" style="font-size: 0.75rem;">{{ p.pla_description }}</p>
+          <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+            <div class="fw-semibold text-primary small">
+              {{ p.pla_price | currency: (p.pla_currency || 'USD') }} <small class="text-muted">/ {{ p.pla_billingcycle }}</small>
+            </div>
+            <div class="d-flex gap-2">
+              <button (click)="editPlan(p)" class="btn btn-light btn-xs border rounded-3 fw-semibold text-secondary px-2 py-0.5 small" style="font-size: 0.7rem;">
+                ✏️ Editar
+              </button>
+              <button (click)="deletePlan(p.pla_uuid)" class="btn btn-light btn-xs border border-danger-subtle text-danger rounded-3 fw-semibold px-2 py-0.5 small" style="font-size: 0.7rem;">
+                🗑️
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
