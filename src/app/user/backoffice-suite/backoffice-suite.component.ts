@@ -16,6 +16,7 @@ import { CompaniesService, UserCompanyRelationItem } from '../../core/services/c
 })
 export class BackofficeSuiteComponent implements OnInit {
   public userCompanies: UserCompanyRelationItem[] = [];
+  public isMobileMenuOpen = false;
 
   constructor(
     public _authService: AuthService,
@@ -23,6 +24,14 @@ export class BackofficeSuiteComponent implements OnInit {
     private router: Router,
     private cdr: ChangeDetectorRef
   ) { }
+
+  public toggleMobileMenu(): void {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen;
+  }
+
+  public closeMobileMenu(): void {
+    this.isMobileMenuOpen = false;
+  }
 
   ngOnInit(): void {
     this.loadUserCompanies();
