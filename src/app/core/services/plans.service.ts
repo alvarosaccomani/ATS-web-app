@@ -14,6 +14,7 @@ export interface PlanItem {
   pla_billingcycle: string;
   pla_pricingtype: string;
   pla_platformfeepercent?: number;
+  pla_subscribertype?: 'USER' | 'COMPANY';
   pla_active?: boolean;
 }
 
