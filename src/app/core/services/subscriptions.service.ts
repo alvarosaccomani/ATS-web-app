@@ -44,6 +44,10 @@ export class SubscriptionsService {
     return this.http.post<any>(`${environment.apiUrl}subscription`, subData);
   }
 
+  public subscribeNatively(data: { app_cod: string; pla_uuid: string; subscriber_type: 'USER' | 'COMPANY'; subscriber_id: string }): Observable<any> {
+    return this.http.post<any>(`${environment.apiUrl}subscription/subscribe-natively`, data);
+  }
+
   public updateSubscription(sub_uuid: string, subData: any): Observable<any> {
     return this.http.put<any>(`${environment.apiUrl}subscription/${sub_uuid}`, subData);
   }
