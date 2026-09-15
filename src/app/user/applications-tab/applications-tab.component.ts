@@ -80,7 +80,9 @@ export class ApplicationsTabComponent implements OnInit {
       app_dbname: ['', [Validators.required]],
       app_url: ['', [Validators.required]],
       app_hasaccess: [true],
-      app_active: [true]
+      app_active: [true],
+      allow_user_sub: [true],
+      allow_company_sub: [true]
     });
 
     this.responsibleForm = this.fb.group({
@@ -96,6 +98,7 @@ export class ApplicationsTabComponent implements OnInit {
       pla_currency: ['USD', [Validators.required]],
       pla_billingcycle: ['MONTHLY', [Validators.required]],
       pla_pricingtype: ['RECURRING'],
+      pla_subscribertype: ['COMPANY', [Validators.required]],
       pla_active: [true]
     });
   }
@@ -138,7 +141,9 @@ export class ApplicationsTabComponent implements OnInit {
     this.successMessage = '';
     this.appForm.reset({
       app_hasaccess: true,
-      app_active: true
+      app_active: true,
+      allow_user_sub: true,
+      allow_company_sub: true
     });
     this.cdr.detectChanges();
   }
@@ -149,6 +154,9 @@ export class ApplicationsTabComponent implements OnInit {
     this.submitted = false;
     this.errorMessage = '';
     this.successMessage = '';
+    const allowedTypesStr = app.app_allowedsubscribertypes || 'USER,COMPANY';
+    const allowedTypes = allowedTypesStr.split(',').map((s: string) => s.trim());
+
     this.appForm.patchValue({
       app_cod: app.app_cod,
       app_name: app.app_name,
@@ -157,7 +165,9 @@ export class ApplicationsTabComponent implements OnInit {
       app_dbname: app.app_dbname,
       app_url: app.app_url,
       app_hasaccess: !!app.app_hasaccess,
-      app_active: !!app.app_active
+      app_active: !!app.app_active,
+      allow_user_sub: allowedTypes.includes('USER'),
+      allow_company_sub: allowedTypes.includes('COMPANY')
     });
     this.cdr.detectChanges();
   }
@@ -178,10 +188,28 @@ export class ApplicationsTabComponent implements OnInit {
       return;
     }
 
+    const formVal = this.appForm.value;
+    const types: string[] = [];
+    if (formVal.allow_user_sub) types.push('USER');
+    if (formVal.allow_company_sub) types.push('COMPANY');
+    const app_allowedsubscribertypes = types.length > 0 ? types.join(',') : 'USER,COMPANY';
+
+    const payload = {
+      app_cod: formVal.app_cod,
+      app_name: formVal.app_name,
+      tapp_uuid: formVal.tapp_uuid,
+      app_description: formVal.app_description,
+      app_dbname: formVal.app_dbname,
+      app_url: formVal.app_url,
+      app_hasaccess: formVal.app_hasaccess,
+      app_active: formVal.app_active,
+      app_allowedsubscribertypes
+    };
+
     this.loadingSave = true;
     this.cdr.detectChanges();
     if (this.appsViewMode === 'create') {
-      this._applicationsService.saveApplication(this.appForm.value).subscribe({
+      this._applicationsService.saveApplication(payload).subscribe({
         next: () => {
           this.loadingSave = false;
           this.successMessage = 'Aplicación creada con éxito.';
@@ -196,7 +224,7 @@ export class ApplicationsTabComponent implements OnInit {
         }
       });
     } else if (this.appsViewMode === 'edit' && this.selectedApp) {
-      this._applicationsService.updateApplication(this.selectedApp.app_uuid, this.appForm.value).subscribe({
+      this._applicationsService.updateApplication(this.selectedApp.app_uuid, payload).subscribe({
         next: () => {
           this.loadingSave = false;
           this.successMessage = 'Aplicación actualizada con éxito.';
@@ -363,8 +391,17 @@ export class ApplicationsTabComponent implements OnInit {
     this.cdr.detectChanges();
   }
 
+  public allowedTypesForSelectedApp(): string[] {
+    const str = this.selectedAppForPlans?.app_allowedsubscribertypes || 'USER,COMPANY';
+    const list = str.split(',').map((s: string) => s.trim()).filter((s: string) => s.length > 0);
+    return list.length > 0 ? list : ['USER', 'COMPANY'];
+  }
+
   public resetPlanForm(): void {
     this.editingPlan = null;
+    const allowed = this.allowedTypesForSelectedApp();
+    const defaultSubtype = allowed.includes('COMPANY') ? 'COMPANY' : (allowed[0] || 'USER');
+
     this.planForm.reset({
       pla_cod: '',
       pla_name: '',
@@ -373,6 +410,7 @@ export class ApplicationsTabComponent implements OnInit {
       pla_currency: 'USD',
       pla_billingcycle: 'MONTHLY',
       pla_pricingtype: 'RECURRING',
+      pla_subscribertype: defaultSubtype,
       pla_active: true
     });
   }
@@ -406,6 +444,7 @@ export class ApplicationsTabComponent implements OnInit {
       pla_currency: plan.pla_currency || 'USD',
       pla_billingcycle: plan.pla_billingcycle || 'MONTHLY',
       pla_pricingtype: plan.pla_pricingtype || 'RECURRING',
+      pla_subscribertype: plan.pla_subscribertype || 'COMPANY',
       pla_active: !!plan.pla_active
     });
     this.cdr.detectChanges();

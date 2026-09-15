@@ -219,6 +219,35 @@
         </div>
       </div>
 
+      <hr class="my-4 opacity-25">
+
+      <!-- SECCIÓN 5: TIPOS DE SUSCRIPCIÓN PERMITIDOS -->
+      <div class="row g-4">
+        <div class="col-12">
+          <h4 class="small fw-extrabold text-uppercase text-muted tracking-wider mb-3">5. Modalidades de Suscripción Permitidas</h4>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="form-check card border p-3 rounded-3 d-flex flex-row align-items-center justify-content-between">
+            <div class="me-3">
+              <label for="allow_company_sub" class="form-check-label fw-bold text-dark small d-block">Suscripción por Empresa (Organización)</label>
+              <span class="text-muted small" style="font-size: 0.7rem;">Permite contratar planes a nivel de compañía / tienda.</span>
+            </div>
+            <input type="checkbox" id="allow_company_sub" formControlName="allow_company_sub" class="form-check-input" style="width: 1.4em; height: 1.4em; cursor: pointer;"/>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="form-check card border p-3 rounded-3 d-flex flex-row align-items-center justify-content-between">
+            <div class="me-3">
+              <label for="allow_user_sub" class="form-check-label fw-bold text-dark small d-block">Suscripción por Usuario (Personal)</label>
+              <span class="text-muted small" style="font-size: 0.7rem;">Permite a usuarios individuales contratar planes directos.</span>
+            </div>
+            <input type="checkbox" id="allow_user_sub" formControlName="allow_user_sub" class="form-check-input" style="width: 1.4em; height: 1.4em; cursor: pointer;"/>
+          </div>
+        </div>
+      </div>
+
       <!-- ALERTAS Y BOTONES DE CONTROL -->
       <div class="border-top pt-4 mt-4 d-flex justify-content-between align-items-center">
         <div>
@@ -388,11 +417,19 @@
               <option value="CUSTOM">Personalizado</option>
             </select>
           </div>
-          <div class="col-6 d-flex align-items-end mb-2">
-            <div class="form-check form-switch">
-              <input type="checkbox" id="pla_active" formControlName="pla_active" class="form-check-input" style="cursor: pointer;">
-              <label for="pla_active" class="form-check-label fw-bold text-dark small">Plan Activo</label>
-            </div>
+          <div class="col-6">
+            <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">DESTINO DEL PLAN</label>
+            <select formControlName="pla_subscribertype" class="form-select rounded-3 text-sm">
+              <option *ngIf="allowedTypesForSelectedApp().includes('COMPANY')" value="COMPANY">Empresa / Organización</option>
+              <option *ngIf="allowedTypesForSelectedApp().includes('USER')" value="USER">Usuario Personal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-3 d-flex align-items-center">
+          <div class="form-check form-switch">
+            <input type="checkbox" id="pla_active" formControlName="pla_active" class="form-check-input" style="cursor: pointer;">
+            <label for="pla_active" class="form-check-label fw-bold text-dark small">Plan Activo</label>
           </div>
         </div>
 
@@ -424,9 +461,14 @@
         <div *ngFor="let p of plansList" class="p-3 border rounded-3 bg-white">
           <div class="d-flex align-items-center justify-content-between mb-1">
             <div class="fw-bold text-dark text-sm">{{ p.pla_name }} <span class="text-muted font-monospace small">({{ p.pla_cod }})</span></div>
-            <span class="badge rounded-pill" [ngClass]="p.pla_active ? 'bg-success bg-opacity-10 text-success' : 'bg-secondary bg-opacity-10 text-secondary'" style="font-size: 0.65rem;">
-              {{ p.pla_active ? 'Activo' : 'Inactivo' }}
-            </span>
+            <div class="d-flex align-items-center gap-1.5">
+              <span class="badge rounded-pill bg-info bg-opacity-10 text-info border border-info border-opacity-20" style="font-size: 0.65rem;">
+                {{ p.pla_subscribertype === 'USER' ? 'Personal' : 'Empresa' }}
+              </span>
+              <span class="badge rounded-pill" [ngClass]="p.pla_active ? 'bg-success bg-opacity-10 text-success' : 'bg-secondary bg-opacity-10 text-secondary'" style="font-size: 0.65rem;">
+                {{ p.pla_active ? 'Activo' : 'Inactivo' }}
+              </span>
+            </div>
           </div>
           <p *ngIf="p.pla_description" class="text-muted small mb-2" style="font-size: 0.75rem;">{{ p.pla_description }}</p>
           <div class="d-flex align-items-center justify-content-between pt-2 border-top">
