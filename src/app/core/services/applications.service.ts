@@ -13,6 +13,7 @@ export interface ApplicationItem {
   app_url: string;
   app_hasaccess: boolean;
   app_active: boolean;
+  app_allowedsubscribertypes?: string;
 }
 
 @Injectable({
