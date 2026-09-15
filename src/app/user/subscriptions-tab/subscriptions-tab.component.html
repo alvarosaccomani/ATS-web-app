@@ -5,9 +5,14 @@
         <h2 class="h5 fw-bold mb-1" style="color: #0A2540;">💳 Suscripciones y Facturación</h2>
         <p class="text-muted small mb-0">Gestión centralizada de planes contratados a nivel Usuario y Organización (Empresa).</p>
       </div>
-      <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill font-monospace small">
-        Contexto: {{ _companiesService.activeCompany()?.cmp_name || 'Personal' }}
-      </span>
+      <div class="d-flex align-items-center gap-3">
+        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill font-monospace small">
+          Contexto: {{ _companiesService.activeCompany()?.cmp_name || 'Personal' }}
+        </span>
+        <button (click)="openSubscribeModal()" class="btn text-white px-3 py-2 rounded-3 fw-semibold small shadow-sm d-flex align-items-center gap-1.5" style="background-color: #0A2540;">
+          <span>＋</span> Nueva Suscripción
+        </button>
+      </div>
     </div>
 
     <div *ngIf="loadingSubscriptions" class="text-center py-5">
@@ -125,4 +130,75 @@
       </div>
     </div>
   </section>
+
+  <!-- COLUMNA LATERAL ALTA DE SUSCRIPCIÓN PARA EMPRESA -->
+  <div *ngIf="subscribeModalOpen" class="position-fixed top-0 end-0 h-100 bg-white shadow-lg border-start animate-fade-in" style="width: 480px; z-index: 1050; padding: 2rem; overflow-y: auto;">
+    
+    <!-- CABECERA -->
+    <div class="d-flex justify-content-between align-items-center pb-3 border-bottom mb-4">
+      <div>
+        <h4 class="h6 fw-bold mb-1 text-dark">Nueva Suscripción para Empresa</h4>
+        <small class="text-muted small">Asignación directa de plan a la organización activa.</small>
+      </div>
+      <button (click)="closeSubscribeModal()" class="btn-close shadow-none" style="font-size: 0.8rem;"></button>
+    </div>
+
+    <!-- ALERTAS -->
+    <div *ngIf="subscribeError" class="alert alert-danger px-3 py-2 rounded-3 small mb-4">
+      ⚠️ {{ subscribeError }}
+    </div>
+    <div *ngIf="subscribeSuccess" class="alert alert-success px-3 py-2 rounded-3 small mb-4">
+      ✅ {{ subscribeSuccess }}
+    </div>
+
+    <!-- FORMULARIO -->
+    <form [formGroup]="subscribeForm" (ngSubmit)="submitSubscription()">
+      
+      <!-- EMPRESA OBJETIVO -->
+      <div class="mb-3">
+        <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">ORGANIZACIÓN / EMPRESA</label>
+        <input type="text" [value]="_companiesService.activeCompany()?.cmp_name || 'Organización Activa'" readonly class="form-control rounded-3 text-sm bg-light fw-semibold">
+      </div>
+
+      <!-- SELECCIÓN DE APLICACIÓN -->
+      <div class="mb-3">
+        <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">APLICACIÓN SATÉLITE</label>
+        <select formControlName="app_uuid" (change)="onAppChange($event)" class="form-select rounded-3 text-sm">
+          <option value="" disabled selected>Seleccioná una aplicación...</option>
+          <option *ngFor="let app of applicationsList" [value]="app.app_uuid">
+            {{ app.app_name }} ({{ app.app_cod }})
+          </option>
+        </select>
+        <div *ngIf="loadingApps" class="form-text small text-muted">Cargando catálogo de aplicaciones...</div>
+      </div>
+
+      <!-- SELECCIÓN DE PLAN -->
+      <div class="mb-4">
+        <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">PLAN DISPONIBLE</label>
+        <select formControlName="pla_uuid" class="form-select rounded-3 text-sm" [disabled]="!subscribeForm.get('app_uuid')?.value || loadingPlans">
+          <option value="" disabled selected>
+            {{ loadingPlans ? 'Cargando planes...' : 'Seleccioná un plan...' }}
+          </option>
+          <option *ngFor="let plan of availablePlans" [value]="plan.pla_uuid">
+            {{ plan.pla_name }} - {{ plan.pla_price | currency:(plan.pla_currency || 'USD') }} / {{ plan.pla_billingcycle }}
+          </option>
+        </select>
+        <div *ngIf="!loadingPlans && subscribeForm.get('app_uuid')?.value && availablePlans.length === 0" class="form-text small text-warning">
+          ⚠️ No hay planes activos cargados para esta aplicación.
+        </div>
+      </div>
+
+      <!-- BOTONES DE ACCIÓN -->
+      <div class="d-flex gap-2 pt-3 border-top">
+        <button type="button" (click)="closeSubscribeModal()" class="btn btn-light px-4 py-2 rounded-3 fw-semibold small border w-50">
+          Cancelar
+        </button>
+        <button type="submit" [disabled]="loadingSubscribe || subscribeForm.invalid" class="btn text-white px-4 py-2 rounded-3 fw-semibold small shadow-sm w-50 d-flex align-items-center justify-content-center gap-1.5" style="background-color: #0A2540;">
+          <span *ngIf="loadingSubscribe" class="spinner-border spinner-border-sm" role="status"></span>
+          Confirmar Alta
+        </button>
+      </div>
+
+    </form>
+  </div>
 </div>
