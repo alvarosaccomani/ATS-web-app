@@ -1,10 +1,24 @@
 <div class="animate-fade-in" *ngIf="_authService.currentUser() as user">
   <section class="mb-5">
-    <h2 class="h5 fw-bold mb-4 d-flex align-items-center gap-2" style="color: #0A2540;">
-      <span>🚀</span> Lanzador de Aplicaciones
-    </h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="h5 fw-bold mb-1" style="color: #0A2540;">
+          <span>🚀</span> Lanzador de Aplicaciones
+        </h2>
+        <p class="text-muted small mb-0">Catálogo de sistemas satélites integrados con autenticación federada SSO.</p>
+      </div>
+      <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill font-monospace small">
+        Contexto: {{ _companiesService.activeCompany()?.cmp_name || 'Personal' }}
+      </span>
+    </div>
+
+    <div *ngIf="loadingApps" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando lanzador...</span>
+      </div>
+    </div>
     
-    <div class="row g-4">
+    <div *ngIf="!loadingApps" class="row g-4">
       <div class="col-12 col-md-6 col-xl-4" *ngFor="let app of launcherApps">
         <div class="card h-100 border-0 shadow-sm rounded-4 position-relative overflow-hidden transition-card"
              [class.opacity-75]="!app.hasAccess" [class.bg-white]="app.hasAccess" [class.bg-light-disable]="!app.hasAccess">
@@ -17,8 +31,8 @@
                       [style.color]="app.frColor || '#64748B'" 
                       style="font-size: 0.65rem; letter-spacing: 0.5px;">{{ app.type }}</span>
                 <span class="badge rounded-pill px-2.5 py-1 small" 
-                      [ngClass]="app.hasAccess ? 'bg-success bg-opacity-10 text-success border border-success border-opacity-20' : 'bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-20'">
-                  {{ app.hasAccess ? 'Autorizado' : 'Sin Acceso' }}
+                      [ngClass]="app.hasAccess ? 'bg-success bg-opacity-10 text-success border border-success border-opacity-20' : 'bg-warning bg-opacity-10 text-warning border border-warning border-opacity-20'">
+                  {{ app.hasAccess ? (app.activePlanName || 'Autorizado') : 'Sin Suscripción' }}
                 </span>
               </div>
 
@@ -35,8 +49,8 @@
                 Ingresar &rarr;
               </button>
               
-              <button *ngIf="!app.hasAccess" class="btn btn-sm btn-outline-secondary px-3 fw-semibold" style="border-radius: 6px; font-size: 0.8rem;" disabled>
-                🔒 Bloqueado
+              <button *ngIf="!app.hasAccess" (click)="goToSubscriptions()" class="btn btn-sm btn-outline-primary px-3 fw-semibold" style="border-radius: 6px; font-size: 0.8rem;">
+                💳 Contratar Plan
               </button>
             </div>
           </div>
@@ -49,46 +63,48 @@
   <section class="row g-4">
     <div class="col-12 col-lg-6">
       <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white">
-        <h3 class="h6 fw-bold mb-4 border-bottom pb-2" style="color: #0A2540;">💳 Tu Plan de Facturación Consolidada</h3>
+        <h3 class="h6 fw-bold mb-4 border-bottom pb-2" style="color: #0A2540;">💳 Estado de Facturación del Contexto</h3>
         <div class="d-flex align-items-center justify-content-between mb-3">
           <div>
-            <span class="h2 fw-extrabold mb-0" style="color: #0A2540;">Bundle Enterprise</span>
-            <p class="text-success small fw-medium mb-0 mt-1">✓ Renovación automática el 01/08/2026</p>
+            <span class="h4 fw-extrabold mb-0 text-dark">{{ _companiesService.activeCompany()?.cmp_name || 'Cuenta Personal' }}</span>
+            <p class="text-success small fw-medium mb-0 mt-1">
+              ✓ {{ activeSubscriptions.length }} suscripción(es) activa(s) registrada(s)
+            </p>
           </div>
-          <div class="badge bg-info bg-opacity-10 text-info px-3 py-2 rounded-3 fw-bold">Activo</div>
+          <div class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-3 fw-bold">Operativo</div>
         </div>
-        <p class="small text-muted mb-4">Este plan unifica el módulo base de ATS Community con infraestructura Works compartida para mantenimiento.</p>
-        <button class="btn btn-sm btn-outline-secondary w-fit fw-semibold" style="border-radius: 6px; font-size: 0.8rem;" disabled>
-          Gestionar Métodos de Pago
+        <p class="small text-muted mb-4">Gestión centralizada de pagos, comisiones de plataforma ATS y liquidaciones para aplicaciones contratadas.</p>
+        <button (click)="goToSubscriptions()" class="btn btn-sm text-white px-3 fw-semibold shadow-sm" style="background-color: #0A2540; border-radius: 6px; font-size: 0.8rem;">
+          Gestionar Suscripciones y Pagos
         </button>
       </div>
     </div>
 
     <div class="col-12 col-lg-6">
       <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-white" style="background-color: #0F172A;">
-        <h3 class="h6 fw-bold mb-3 font-monospace text-info border-bottom border-secondary border-opacity-20 pb-2">// Shared Kernel Metrics</h3>
+        <h3 class="h6 fw-bold mb-3 font-monospace text-info border-bottom border-secondary border-opacity-20 pb-2">// Informes de Sesión SSO</h3>
         
         <div class="row g-3 font-monospace" style="font-size: 0.8rem;">
           <div class="col-6">
-            <span class="text-secondary d-block">TOKEN ISSUER:</span>
-            <span class="text-white">api.guva.idp</span>
+            <span class="text-secondary d-block">USUARIO CONECTADO:</span>
+            <span class="text-white">{{ user.usr_name }} {{ user.usr_surname }} ({{ user.usr_email }})</span>
           </div>
           <div class="col-6">
-            <span class="text-secondary d-block">SESSION TIMEOUT:</span>
-            <span class="text-white">7d (Shared Wildcard Cookie)</span>
+            <span class="text-secondary d-block">ROL / PERMISO:</span>
+            <span class="text-white">{{ user.usr_sysadmin ? 'Super Administrador (SysAdmin)' : 'Usuario Estándar' }}</span>
           </div>
           <div class="col-12">
             <span class="text-secondary d-block">MIDDLEWARE SSO STATUS:</span>
             <span class="text-success d-flex align-items-center gap-1.5">
               <span class="d-inline-block bg-success rounded-circle" style="width: 6px; height: 6px;"></span>
-              Active & Intercepting Requests
+              Federación SSO Activa & Validada
             </span>
           </div>
         </div>
 
         <div class="mt-4 p-2 rounded bg-black bg-opacity-40 font-monospace border border-secondary border-opacity-10" style="font-size: 0.7rem;">
-          <span class="text-muted">[SSO-Log]</span> <span class="text-cyan">Cookie parsed and authenticated natively.</span><br>
-          <span class="text-muted">[SSO-Log]</span> <span class="text-warning">Token verified against Kernel database structure.</span>
+          <span class="text-muted">[SSO-Status]</span> <span class="text-cyan">Contexto activo: {{ _companiesService.activeCompany()?.cmp_name || 'Personal' }}.</span><br>
+          <span class="text-muted">[SSO-Status]</span> <span class="text-warning">Token de intercambio listo para aplicaciones autorizadas.</span>
         </div>
       </div>
     </div>
