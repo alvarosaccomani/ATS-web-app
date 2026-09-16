@@ -3,6 +3,7 @@ import { authGuard } from '../core/guards/auth-guard';
 
 import { UserLayoutComponent } from './user-layout/user-layout.component';
 import { BackofficeSuiteComponent } from './backoffice-suite/backoffice-suite.component';
+import { CompaniesTabComponent } from './companies-tab/companies-tab.component';
 import { LauncherTabComponent } from './launcher-tab/launcher-tab.component';
 import { AuditTabComponent } from './audit-tab/audit-tab.component';
 import { SubscriptionsTabComponent } from './subscriptions-tab/subscriptions-tab.component';
@@ -22,6 +23,7 @@ export const USER_ROUTES: Routes = [
                 component: BackofficeSuiteComponent,
                 children: [
                     { path: '', redirectTo: 'launcher', pathMatch: 'full' },
+                    { path: 'companies', component: CompaniesTabComponent },
                     { path: 'launcher', component: LauncherTabComponent },
                     { path: 'audit', component: AuditTabComponent },
                     { path: 'subscriptions', component: SubscriptionsTabComponent },
