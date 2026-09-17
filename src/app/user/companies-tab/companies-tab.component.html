@@ -27,8 +27,30 @@
       <button type="button" class="btn-close py-2.5" (click)="errorMessage = null"></button>
     </div>
 
-    <!-- TARJETAS DE MÉTRICAS -->
-    <div class="row g-3 mb-4">
+    <!-- NAVEGACIÓN POR SUB-PESTAÑAS -->
+    <ul class="nav nav-tabs border-bottom mb-4">
+      <li class="nav-item">
+        <button class="nav-link fw-semibold py-2 px-3 text-dark border-0 border-bottom border-2 transition-all cursor-pointer" 
+                [class.active]="activeSubTab === 'all'"
+                [class.border-primary]="activeSubTab === 'all'"
+                [class.text-primary]="activeSubTab === 'all'"
+                (click)="setSubTab('all')">
+          🏢 Catálogo Central ({{ companies.length }})
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link fw-semibold py-2 px-3 text-dark border-0 border-bottom border-2 transition-all cursor-pointer" 
+                [class.active]="activeSubTab === 'import'"
+                [class.border-primary]="activeSubTab === 'import'"
+                [class.text-primary]="activeSubTab === 'import'"
+                (click)="setSubTab('import')">
+          📥 Importar desde App Satélite
+        </button>
+      </li>
+    </ul>
+
+    <!-- SECCIÓN DE MÉTRICAS (SOLO PESTAÑA CATÁLOGO CENTRAL) -->
+    <div class="row g-3 mb-4" *ngIf="activeSubTab === 'all'">
       <div class="col-12 col-sm-6 col-lg-4">
         <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
           <span class="text-uppercase text-muted font-monospace small" style="font-size: 0.7rem;">Total Empresas</span>
@@ -61,7 +83,10 @@
         </div>
       </div>
     </div>
+  </section>
 
+  <!-- PESTAÑA 1: CATÁLOGO CENTRAL DE EMPRESAS -->
+  <ng-container *ngIf="activeSubTab === 'all'">
     <!-- BARRA DE BÚSQUEDA -->
     <div class="card border-0 shadow-sm rounded-4 p-3 bg-white mb-4">
       <div class="row g-2 align-items-center">
@@ -82,89 +107,197 @@
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- TABLA DE EMPRESAS -->
-  <section class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-5">
-    <div *ngIf="loading" class="text-center py-5">
-      <div class="spinner-border text-primary" role="status">
-        <span class="visually-hidden">Cargando empresas...</span>
+    <!-- TABLA DE EMPRESAS -->
+    <section class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-5">
+      <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Cargando empresas...</span>
+        </div>
+        <p class="text-muted small mt-2">Cargando catálogo central de empresas...</p>
       </div>
-      <p class="text-muted small mt-2">Cargando catálogo central de empresas...</p>
+
+      <div *ngIf="!loading && filteredCompanies.length === 0" class="text-center py-5">
+        <span class="fs-1 d-block mb-2">🏢</span>
+        <h3 class="h6 fw-bold text-dark">No se encontraron empresas</h3>
+        <p class="text-muted small mb-3">No hay registros coincidentes con el criterio de búsqueda.</p>
+        <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" (click)="searchTerm = ''; filterCompanies()">
+          Limpiar Filtro
+        </button>
+      </div>
+
+      <div class="table-responsive" *ngIf="!loading && filteredCompanies.length > 0">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th class="ps-4">Código / Sigla</th>
+              <th>Empresa / Organización</th>
+              <th>CUIT</th>
+              <th>Email / Teléfono</th>
+              <th>Estado</th>
+              <th class="text-end pe-4">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let cmp of filteredCompanies">
+              <td class="ps-4">
+                <span class="badge bg-light text-dark font-monospace border fw-bold px-2 py-1" style="font-size: 0.75rem;">
+                  {{ cmp.cmp_cod }}
+                </span>
+              </td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge bg-primary bg-opacity-10 text-primary rounded-circle p-1.5" style="font-size: 0.7rem;">🏢</span>
+                  <div class="d-flex flex-column">
+                    <span class="fw-bold text-dark mb-0">{{ cmp.cmp_name }}</span>
+                    <small class="text-muted text-truncate" style="max-width: 250px; font-size: 0.75rem;" *ngIf="cmp.cmp_description">
+                      {{ cmp.cmp_description }}
+                    </small>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="font-monospace small text-dark">{{ cmp.cmp_cuit || '-' }}</span>
+              </td>
+              <td>
+                <div class="d-flex flex-column small">
+                  <span class="text-dark">{{ cmp.cmp_email || '-' }}</span>
+                  <span class="text-muted" style="font-size: 0.75rem;">{{ cmp.cmp_phone }}</span>
+                </div>
+              </td>
+              <td>
+                <span class="badge rounded-pill px-2.5 py-1 small" 
+                      [ngClass]="cmp.cmp_active !== false ? 'bg-success bg-opacity-10 text-success border border-success border-opacity-20' : 'bg-danger bg-opacity-10 text-danger border border-danger border-opacity-20'">
+                  {{ cmp.cmp_active !== false ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td class="text-end pe-4">
+                <div class="btn-group btn-group-sm">
+                  <button class="btn btn-light border text-primary rounded-2 me-1" (click)="openUsersModal(cmp)" title="Gestionar Miembros">
+                    👥 <span class="d-none d-xl-inline ms-1">Miembros</span>
+                  </button>
+                  <button class="btn btn-light border text-dark rounded-2 me-1" (click)="openEditModal(cmp)" title="Editar">
+                    ✏️ <span class="d-none d-xl-inline ms-1">Editar</span>
+                  </button>
+                  <button class="btn btn-light border text-danger rounded-2" (click)="deleteCompany(cmp)" title="Eliminar">
+                    🗑️
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </ng-container>
+
+  <!-- PESTAÑA 2: IMPORTAR DESDE APP SATÉLITE -->
+  <ng-container *ngIf="activeSubTab === 'import'">
+    <!-- SELECTOR DE APLICACIÓN SATÉLITE -->
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-12 col-md-5">
+          <label class="form-label fw-bold text-dark mb-1 small">Seleccionar Aplicación Satélite Originaria</label>
+          <select class="form-select form-select-sm rounded-2 font-monospace" [(ngModel)]="selectedAppUuid" (change)="onSelectAppChange()">
+            <option value="" disabled>-- Seleccionar Aplicación --</option>
+            <option *ngFor="let app of satelliteApps" [value]="app.app_uuid">
+              {{ app.app_name }} ({{ app.app_cod }})
+            </option>
+          </select>
+        </div>
+        <div class="col-12 col-md-7">
+          <div class="p-3 bg-light rounded-3 border border-secondary border-opacity-10 small">
+            <span class="fw-bold text-dark d-block mb-1">💡 Descubrimiento Remoto de Empresas:</span>
+            <span class="text-muted">
+              Mostrando únicamente aplicaciones satélites habilitadas para gestión de Empresas (<code class="font-monospace text-dark">COMPANY</code>). Sincronizá las empresas locales de cada app con el catálogo central de ATS (<code class="font-monospace text-dark">cmp_companies</code>).
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div *ngIf="!loading && filteredCompanies.length === 0" class="text-center py-5">
-      <span class="fs-1 d-block mb-2">🏢</span>
-      <h3 class="h6 fw-bold text-dark">No se encontraron empresas</h3>
-      <p class="text-muted small mb-3">No hay registros coincidentes con el criterio de búsqueda.</p>
-      <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" (click)="searchTerm = ''; filterCompanies()">
-        Limpiar Filtro
-      </button>
-    </div>
+    <!-- TABLA DE EMPRESAS REMOTAS DETECTADAS -->
+    <section class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-5">
+      <div class="card-header bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+          <span class="fs-5">📡</span>
+          <h3 class="h6 fw-bold text-dark mb-0">Empresas Detectadas en la App Satélite</h3>
+        </div>
+        <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" (click)="fetchRemoteCompanies()" [disabled]="loadingRemoteCompanies">
+          <span class="spinner-border spinner-border-sm me-1" *ngIf="loadingRemoteCompanies"></span>
+          🔄 Actualizar Lista
+        </button>
+      </div>
 
-    <div class="table-responsive" *ngIf="!loading && filteredCompanies.length > 0">
-      <table class="table align-middle mb-0">
-        <thead>
-          <tr>
-            <th class="ps-4">Código / Sigla</th>
-            <th>Empresa / Organización</th>
-            <th>CUIT</th>
-            <th>Email / Teléfono</th>
-            <th>Estado</th>
-            <th class="text-end pe-4">Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let cmp of filteredCompanies">
-            <td class="ps-4">
-              <span class="badge bg-light text-dark font-monospace border fw-bold px-2 py-1" style="font-size: 0.75rem;">
-                {{ cmp.cmp_cod }}
-              </span>
-            </td>
-            <td>
-              <div class="d-flex align-items-center gap-2">
-                <span class="badge bg-primary bg-opacity-10 text-primary rounded-circle p-1.5" style="font-size: 0.7rem;">🏢</span>
+      <div *ngIf="loadingRemoteCompanies" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Consultando app satélite...</span>
+        </div>
+        <p class="text-muted small mt-2">Consultando origen de datos de la aplicación satélite...</p>
+      </div>
+
+      <div *ngIf="!loadingRemoteCompanies && remoteCompanies.length === 0" class="text-center py-5">
+        <span class="fs-1 d-block mb-2">📡</span>
+        <h3 class="h6 fw-bold text-dark">No se encontraron empresas remotas</h3>
+        <p class="text-muted small">Seleccioná otra aplicación o verificá la conexión con la app satélite.</p>
+      </div>
+
+      <div class="table-responsive" *ngIf="!loadingRemoteCompanies && remoteCompanies.length > 0">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th class="ps-4">Código Origen</th>
+              <th>Nombre de Empresa Remota</th>
+              <th>CUIT / Email</th>
+              <th>Estado de Sincronización</th>
+              <th class="text-end pe-4">Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let rc of remoteCompanies">
+              <td class="ps-4">
+                <span class="badge bg-light text-dark font-monospace border fw-bold px-2 py-1" style="font-size: 0.75rem;">
+                  {{ rc.cmp_cod }}
+                </span>
+              </td>
+              <td>
                 <div class="d-flex flex-column">
-                  <span class="fw-bold text-dark mb-0">{{ cmp.cmp_name }}</span>
-                  <small class="text-muted text-truncate" style="max-width: 250px; font-size: 0.75rem;" *ngIf="cmp.cmp_description">
-                    {{ cmp.cmp_description }}
+                  <span class="fw-bold text-dark mb-0">{{ rc.cmp_name }}</span>
+                  <small class="text-muted text-truncate" style="max-width: 300px; font-size: 0.75rem;" *ngIf="rc.cmp_description">
+                    {{ rc.cmp_description }}
                   </small>
                 </div>
-              </div>
-            </td>
-            <td>
-              <span class="font-monospace small text-dark">{{ cmp.cmp_cuit || '-' }}</span>
-            </td>
-            <td>
-              <div class="d-flex flex-column small">
-                <span class="text-dark">{{ cmp.cmp_email || '-' }}</span>
-                <span class="text-muted" style="font-size: 0.75rem;">{{ cmp.cmp_phone }}</span>
-              </div>
-            </td>
-            <td>
-              <span class="badge rounded-pill px-2.5 py-1 small" 
-                    [ngClass]="cmp.cmp_active !== false ? 'bg-success bg-opacity-10 text-success border border-success border-opacity-20' : 'bg-danger bg-opacity-10 text-danger border border-danger border-opacity-20'">
-                {{ cmp.cmp_active !== false ? 'Activo' : 'Inactivo' }}
-              </span>
-            </td>
-            <td class="text-end pe-4">
-              <div class="btn-group btn-group-sm">
-                <button class="btn btn-light border text-primary rounded-2 me-1" (click)="openUsersModal(cmp)" title="Gestionar Miembros">
-                  👥 <span class="d-none d-xl-inline ms-1">Miembros</span>
+              </td>
+              <td>
+                <div class="d-flex flex-column small font-monospace">
+                  <span class="text-dark">{{ rc.cmp_cuit || '-' }}</span>
+                  <span class="text-muted" style="font-size: 0.75rem;">{{ rc.cmp_email }}</span>
+                </div>
+              </td>
+              <td>
+                <span class="badge rounded-pill px-3 py-1.5 small fw-semibold"
+                      [ngClass]="rc.alreadyImported ? 'bg-success bg-opacity-10 text-success border border-success border-opacity-20' : 'bg-warning bg-opacity-10 text-warning border border-warning border-opacity-20'">
+                  {{ rc.alreadyImported ? '✓ Importada en ATS' : 'Pendiente de Copiar' }}
+                </span>
+              </td>
+              <td class="text-end pe-4">
+                <button class="btn btn-sm btn-success rounded-pill px-3 fw-semibold shadow-sm" 
+                        *ngIf="!rc.alreadyImported" 
+                        [disabled]="importingMap[rc.cmp_cod]"
+                        (click)="importRemoteCompany(rc)">
+                  <span class="spinner-border spinner-border-sm me-1" *ngIf="importingMap[rc.cmp_cod]"></span>
+                  📥 Copiar a ATS
                 </button>
-                <button class="btn btn-light border text-dark rounded-2 me-1" (click)="openEditModal(cmp)" title="Editar">
-                  ✏️ <span class="d-none d-xl-inline ms-1">Editar</span>
-                </button>
-                <button class="btn btn-light border text-danger rounded-2" (click)="deleteCompany(cmp)" title="Eliminar">
-                  🗑️
-                </button>
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+                <span class="text-muted small fst-italic ms-2" *ngIf="rc.alreadyImported">
+                  Sincronizado
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </ng-container>
 </div>
 
 <!-- MODAL CREAR / EDITAR EMPRESA -->

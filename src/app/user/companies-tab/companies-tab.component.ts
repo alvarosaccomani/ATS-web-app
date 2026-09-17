@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CompaniesService, CompanyItem } from '../../core/services/companies.service';
+import { ApplicationsService } from '../../core/services/applications.service';
 import { AuthService } from '../../core/services/auth.service';
 
 @Component({
@@ -16,6 +17,8 @@ import { AuthService } from '../../core/services/auth.service';
   styleUrl: './companies-tab.component.scss'
 })
 export class CompaniesTabComponent implements OnInit {
+  public activeSubTab: 'all' | 'import' = 'all';
+
   public companies: CompanyItem[] = [];
   public filteredCompanies: CompanyItem[] = [];
   public searchTerm: string = '';
@@ -39,8 +42,16 @@ export class CompaniesTabComponent implements OnInit {
   public addUserForm: FormGroup;
   public userRelationErrorMessage: string | null = null;
 
+  // --- IMPORTACIÓN DESDE APPS SATÉLITES ---
+  public satelliteApps: any[] = [];
+  public selectedAppUuid: string = '';
+  public loadingRemoteCompanies = false;
+  public remoteCompanies: any[] = [];
+  public importingMap: { [key: string]: boolean } = {};
+
   constructor(
     public _companiesService: CompaniesService,
+    private _applicationsService: ApplicationsService,
     public _authService: AuthService,
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef
@@ -65,6 +76,11 @@ export class CompaniesTabComponent implements OnInit {
   ngOnInit(): void {
     this.loadCompanies();
     this.loadSystemUsers();
+    this.loadSatelliteApps();
+  }
+
+  public setSubTab(tab: 'all' | 'import'): void {
+    this.activeSubTab = tab;
   }
 
   public loadCompanies(): void {
@@ -324,6 +340,100 @@ export class CompaniesTabComponent implements OnInit {
       },
       error: (err: any) => {
         this.userRelationErrorMessage = err.error?.message || err.message || 'Error al desvincular usuario.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  // --- MÓDULO IMPORTADOR DESDE APPS SATÉLITES ---
+  public loadSatelliteApps(): void {
+    this._applicationsService.getApplications().subscribe({
+      next: (res: any) => {
+        if (res.success && Array.isArray(res.data)) {
+          // Filtrar únicamente aplicaciones habilitadas para gestión de Empresas (COMPANY)
+          this.satelliteApps = res.data.filter((app: any) => {
+            const allowedTypes = app.app_allowedsubscribertypes || 'USER,COMPANY';
+            return allowedTypes.toUpperCase().includes('COMPANY');
+          });
+
+          if (this.satelliteApps.length > 0) {
+            if (!this.selectedAppUuid || !this.satelliteApps.some(a => a.app_uuid === this.selectedAppUuid)) {
+              this.selectedAppUuid = this.satelliteApps[0].app_uuid;
+            }
+            this.fetchRemoteCompanies();
+          } else {
+            this.selectedAppUuid = '';
+            this.remoteCompanies = [];
+          }
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        console.error('Error al cargar apps satélites:', err);
+      }
+    });
+  }
+
+  public onSelectAppChange(): void {
+    if (this.selectedAppUuid) {
+      this.fetchRemoteCompanies();
+    }
+  }
+
+  public fetchRemoteCompanies(): void {
+    if (!this.selectedAppUuid) return;
+
+    this.loadingRemoteCompanies = true;
+    this.remoteCompanies = [];
+    this.cdr.detectChanges();
+
+    this._companiesService.getRemoteCompaniesByApp(this.selectedAppUuid).subscribe({
+      next: (res: any) => {
+        this.loadingRemoteCompanies = false;
+        if (res.success && Array.isArray(res.data)) {
+          this.remoteCompanies = res.data;
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.loadingRemoteCompanies = false;
+        console.error('Error al obtener empresas remotas:', err);
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  public importRemoteCompany(remoteCmp: any): void {
+    const user = this._authService.currentUser();
+    const payload = {
+      cmp_uuid: remoteCmp.cmp_uuid,
+      cmp_cod: remoteCmp.cmp_cod,
+      cmp_name: remoteCmp.cmp_name,
+      cmp_cuit: remoteCmp.cmp_cuit || '',
+      cmp_email: remoteCmp.cmp_email || '',
+      cmp_phone: remoteCmp.cmp_phone || '',
+      cmp_description: remoteCmp.cmp_description || '',
+      cmp_active: true,
+      usr_uuid: user?.usr_uuid
+    };
+
+    this.importingMap[remoteCmp.cmp_cod] = true;
+
+    this._companiesService.saveCompany(payload).subscribe({
+      next: (res: any) => {
+        this.importingMap[remoteCmp.cmp_cod] = false;
+        if (res.success) {
+          this.showSuccess(`Empresa "${remoteCmp.cmp_name}" importada exitosamente a ATS.`);
+          this.loadCompanies();
+          this.fetchRemoteCompanies();
+        } else {
+          this.errorMessage = res.message || 'No se pudo importar la empresa.';
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.importingMap[remoteCmp.cmp_cod] = false;
+        this.errorMessage = err.error?.message || err.message || 'Error al importar empresa.';
         this.cdr.detectChanges();
       }
     });
