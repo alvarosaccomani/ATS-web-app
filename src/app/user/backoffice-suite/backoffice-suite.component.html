@@ -96,6 +96,14 @@
             <span>⚙️</span> Aplicaciones
           </a>
         </li>
+        <li class="nav-item" *ngIf="user.usr_sysadmin">
+          <a [routerLink]="['/user/backoffice-suite/companies']"
+             routerLinkActive="active-menu-btn text-white"
+             (click)="closeMobileMenu()"
+             class="btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent">
+            <span>🏢</span> Empresas Globales
+          </a>
+        </li>
         <li class="nav-item">
           <a [routerLink]="['/user/backoffice-suite/tickets']"
              routerLinkActive="active-menu-btn text-white"
@@ -136,10 +144,10 @@
       </div>
       <div class="d-flex align-items-center gap-2">
         <!-- SELECTOR DE EMPRESA ACTIVA (TENANT SWITCHER) -->
-        <div class="dropdown" *ngIf="_companiesService.activeCompany() as activeCmp">
+        <div class="dropdown">
           <button class="btn btn-sm btn-white border rounded-pill px-3 py-2 dropdown-toggle d-flex align-items-center gap-2 shadow-sm text-dark small" type="button" data-bs-toggle="dropdown" aria-expanded="false">
             <span class="badge bg-primary bg-opacity-10 text-primary rounded-circle p-1">🏢</span>
-            <span class="fw-bold">{{ activeCmp.cmp_name }}</span>
+            <span class="fw-bold">{{ _companiesService.activeCompany()?.cmp_name || 'Sin Empresa' }}</span>
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 p-2" style="min-width: 220px;">
             <li><h6 class="dropdown-header text-uppercase small text-muted font-monospace" style="font-size: 0.65rem;">Empresas Asociadas</h6></li>
@@ -150,8 +158,22 @@
                 <span class="badge bg-light text-secondary ms-2 small" style="font-size: 0.65rem;">{{ item.usrcmp_role || 'MIEMBRO' }}</span>
               </button>
             </li>
+            <li *ngIf="userCompanies.length === 0" class="dropdown-item text-muted small py-2">
+              <small class="fst-italic">Sin empresas vinculadas</small>
+            </li>
+            <li><hr class="dropdown-divider my-1"></li>
+            <li>
+              <button class="dropdown-item rounded-2 small text-primary fw-semibold d-flex align-items-center gap-2 py-2" (click)="openCreateCompanyModal()">
+                <span>＋</span> Registrar Nueva Empresa
+              </button>
+            </li>
           </ul>
         </div>
+
+        <!-- BOTÓN DIRECTO REGISTRAR EMPRESA -->
+        <button class="btn btn-sm btn-outline-primary rounded-pill px-3 py-2 d-flex align-items-center gap-1.5 shadow-sm small fw-semibold" (click)="openCreateCompanyModal()">
+          <span>＋</span> Registrar Empresa
+        </button>
 
         <span class="badge d-none d-md-inline-flex align-items-center gap-1.5 px-3 py-2 text-dark bg-white border rounded-pill small shadow-sm">
           <span class="spinner-grow spinner-grow-sm text-success" style="width: 8px; height: 8px;"></span>
@@ -164,4 +186,88 @@
     <router-outlet></router-outlet>
 
   </main>
+
+  <!-- MODAL DE REGISTRO DE NUEVA EMPRESA -->
+  <div class="modal fade show d-block" tabindex="-1" *ngIf="createCompanyModalOpen" style="background-color: rgba(0,0,0,0.5); z-index: 1055;">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header border-bottom px-4 py-3 bg-light">
+          <div class="d-flex align-items-center gap-2">
+            <span class="fs-4">🏢</span>
+            <div>
+              <h5 class="modal-title fw-bold mb-0 text-dark">Registrar Nueva Empresa</h5>
+              <small class="text-muted">Completá los datos para crear tu organización y vincularte como Administrador (OWNER).</small>
+            </div>
+          </div>
+          <button type="button" class="btn-close" (click)="closeCreateCompanyModal()" aria-label="Close"></button>
+        </div>
+        
+        <form [formGroup]="companyForm" (ngSubmit)="submitCreateCompany()">
+          <div class="modal-body p-4">
+            
+            <div class="alert alert-danger d-flex align-items-center gap-2 rounded-3" *ngIf="companyErrorMessage">
+              <span>⚠️</span>
+              <span class="small">{{ companyErrorMessage }}</span>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold small text-dark">Código / Sigla <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_cod" placeholder="Ej: ACME">
+                <div class="text-danger small mt-1" *ngIf="companyForm.get('cmp_cod')?.touched && companyForm.get('cmp_cod')?.errors?.['required']">
+                  El código es obligatorio.
+                </div>
+              </div>
+
+              <div class="col-md-8">
+                <label class="form-label fw-semibold small text-dark">Nombre de la Empresa <span class="text-danger">*</span></label>
+                <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_name" placeholder="Ej: Acme Corporation S.A.">
+                <div class="text-danger small mt-1" *ngIf="companyForm.get('cmp_name')?.touched && companyForm.get('cmp_name')?.errors?.['required']">
+                  El nombre es obligatorio.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small text-dark">CUIT / Identificación Fiscal</label>
+                <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_cuit" placeholder="Ej: 30-12345678-9">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small text-dark">Email de Contacto</label>
+                <input type="email" class="form-control form-control-sm rounded-2" formControlName="cmp_email" placeholder="contacto@acme.com">
+                <div class="text-danger small mt-1" *ngIf="companyForm.get('cmp_email')?.touched && companyForm.get('cmp_email')?.errors?.['email']">
+                  Formato de email inválido.
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small text-dark">Teléfono</label>
+                <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_phone" placeholder="Ej: +54 11 4444-5555">
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small text-dark">Dirección</label>
+                <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_address" placeholder="Ej: Av. Corrientes 1234, CABA">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold small text-dark">Descripción / Actividad</label>
+                <textarea class="form-control form-control-sm rounded-2" formControlName="cmp_description" rows="2" placeholder="Breve descripción de la empresa o rubro..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer bg-light border-top px-4 py-3">
+            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" (click)="closeCreateCompanyModal()" [disabled]="loadingSaveCompany">
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-sm btn-primary rounded-pill px-4 fw-semibold" [disabled]="loadingSaveCompany">
+              <span class="spinner-border spinner-border-sm me-1" *ngIf="loadingSaveCompany"></span>
+              Registrar Empresa
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
 </div>

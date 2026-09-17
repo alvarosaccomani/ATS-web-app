@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../../core/services/auth.service';
 import { CompaniesService, UserCompanyRelationItem } from '../../core/services/companies.service';
 
@@ -9,7 +10,8 @@ import { CompaniesService, UserCompanyRelationItem } from '../../core/services/c
   standalone: true,
   imports: [
     CommonModule,
-    RouterModule
+    RouterModule,
+    ReactiveFormsModule
   ],
   templateUrl: './backoffice-suite.component.html',
   styleUrl: './backoffice-suite.component.scss',
@@ -18,12 +20,28 @@ export class BackofficeSuiteComponent implements OnInit {
   public userCompanies: UserCompanyRelationItem[] = [];
   public isMobileMenuOpen = false;
 
+  public createCompanyModalOpen = false;
+  public loadingSaveCompany = false;
+  public companyErrorMessage: string | null = null;
+  public companyForm: FormGroup;
+
   constructor(
     public _authService: AuthService,
     public _companiesService: CompaniesService,
     private router: Router,
-    private cdr: ChangeDetectorRef
-  ) { }
+    private cdr: ChangeDetectorRef,
+    private fb: FormBuilder
+  ) {
+    this.companyForm = this.fb.group({
+      cmp_cod: ['', [Validators.required]],
+      cmp_name: ['', [Validators.required]],
+      cmp_cuit: [''],
+      cmp_address: [''],
+      cmp_phone: [''],
+      cmp_email: ['', [Validators.email]],
+      cmp_description: ['']
+    });
+  }
 
   public toggleMobileMenu(): void {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
@@ -61,6 +79,54 @@ export class BackofficeSuiteComponent implements OnInit {
   public selectCompany(company: any): void {
     this._companiesService.setActiveCompany(company);
     this.cdr.detectChanges();
+  }
+
+  public openCreateCompanyModal(): void {
+    this.companyForm.reset();
+    this.companyErrorMessage = null;
+    this.createCompanyModalOpen = true;
+    this.closeMobileMenu();
+  }
+
+  public closeCreateCompanyModal(): void {
+    this.createCompanyModalOpen = false;
+    this.companyErrorMessage = null;
+  }
+
+  public submitCreateCompany(): void {
+    if (this.companyForm.invalid) {
+      this.companyForm.markAllAsTouched();
+      return;
+    }
+
+    this.loadingSaveCompany = true;
+    this.companyErrorMessage = null;
+
+    const user = this._authService.currentUser();
+    const payload = {
+      ...this.companyForm.value,
+      usr_uuid: user?.usr_uuid
+    };
+
+    this._companiesService.saveCompany(payload).subscribe({
+      next: (res: any) => {
+        this.loadingSaveCompany = false;
+        if (res.success && res.data) {
+          const newCompany = res.data;
+          this.closeCreateCompanyModal();
+          this.loadUserCompanies();
+          this._companiesService.setActiveCompany(newCompany);
+        } else {
+          this.companyErrorMessage = res.message || 'No se pudo registrar la empresa.';
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.loadingSaveCompany = false;
+        this.companyErrorMessage = err.error?.message || err.message || 'Error al registrar la empresa.';
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   public logout(): void {
