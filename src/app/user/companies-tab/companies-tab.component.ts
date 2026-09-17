@@ -1,9 +1,339 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { CompaniesService, CompanyItem } from '../../core/services/companies.service';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-companies-tab',
-  imports: [],
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule
+  ],
   templateUrl: './companies-tab.component.html',
-  styleUrl: './companies-tab.component.scss',
+  styleUrl: './companies-tab.component.scss'
 })
-export class CompaniesTabComponent {}
+export class CompaniesTabComponent implements OnInit {
+  public companies: CompanyItem[] = [];
+  public filteredCompanies: CompanyItem[] = [];
+  public searchTerm: string = '';
+  public loading: boolean = true;
+  public errorMessage: string | null = null;
+  public successMessage: string | null = null;
+
+  // Modal para Crear / Editar Empresa
+  public isCompanyModalOpen = false;
+  public isEditing = false;
+  public selectedCompanyUuid: string | null = null;
+  public loadingSave = false;
+  public companyForm: FormGroup;
+
+  // Modal para Administrar Usuarios Asociados
+  public isUsersModalOpen = false;
+  public selectedCompanyForUsers: CompanyItem | null = null;
+  public companyUserRelations: any[] = [];
+  public systemUsers: any[] = [];
+  public loadingUserRelations = false;
+  public addUserForm: FormGroup;
+  public userRelationErrorMessage: string | null = null;
+
+  constructor(
+    public _companiesService: CompaniesService,
+    public _authService: AuthService,
+    private fb: FormBuilder,
+    private cdr: ChangeDetectorRef
+  ) {
+    this.companyForm = this.fb.group({
+      cmp_cod: ['', [Validators.required]],
+      cmp_name: ['', [Validators.required]],
+      cmp_cuit: [''],
+      cmp_address: [''],
+      cmp_phone: [''],
+      cmp_email: ['', [Validators.email]],
+      cmp_description: [''],
+      cmp_active: [true]
+    });
+
+    this.addUserForm = this.fb.group({
+      usr_uuid: ['', [Validators.required]],
+      usrcmp_role: ['MEMBER', [Validators.required]]
+    });
+  }
+
+  ngOnInit(): void {
+    this.loadCompanies();
+    this.loadSystemUsers();
+  }
+
+  public loadCompanies(): void {
+    this.loading = true;
+    this.errorMessage = null;
+
+    this._companiesService.getCompanies().subscribe({
+      next: (res: any) => {
+        this.loading = false;
+        if (res.success && Array.isArray(res.data)) {
+          this.companies = res.data;
+          this.filterCompanies();
+        } else {
+          this.errorMessage = res.message || 'No se pudieron cargar las empresas.';
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.loading = false;
+        this.errorMessage = err.error?.message || err.message || 'Error de conexión al cargar empresas.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  public filterCompanies(): void {
+    if (!this.searchTerm.trim()) {
+      this.filteredCompanies = [...this.companies];
+      return;
+    }
+    const term = this.searchTerm.toLowerCase().trim();
+    this.filteredCompanies = this.companies.filter(c =>
+      (c.cmp_cod && c.cmp_cod.toLowerCase().includes(term)) ||
+      (c.cmp_name && c.cmp_name.toLowerCase().includes(term)) ||
+      (c.cmp_cuit && c.cmp_cuit.toLowerCase().includes(term)) ||
+      (c.cmp_email && c.cmp_email.toLowerCase().includes(term))
+    );
+  }
+
+  public openCreateModal(): void {
+    this.isEditing = false;
+    this.selectedCompanyUuid = null;
+    this.companyForm.reset({
+      cmp_cod: '',
+      cmp_name: '',
+      cmp_cuit: '',
+      cmp_address: '',
+      cmp_phone: '',
+      cmp_email: '',
+      cmp_description: '',
+      cmp_active: true
+    });
+    this.isCompanyModalOpen = true;
+  }
+
+  public openEditModal(company: CompanyItem): void {
+    this.isEditing = true;
+    this.selectedCompanyUuid = company.cmp_uuid;
+    this.companyForm.patchValue({
+      cmp_cod: company.cmp_cod,
+      cmp_name: company.cmp_name,
+      cmp_cuit: company.cmp_cuit || '',
+      cmp_address: company.cmp_address || '',
+      cmp_phone: company.cmp_phone || '',
+      cmp_email: company.cmp_email || '',
+      cmp_description: company.cmp_description || '',
+      cmp_active: company.cmp_active ?? true
+    });
+    this.isCompanyModalOpen = true;
+  }
+
+  public closeCompanyModal(): void {
+    this.isCompanyModalOpen = false;
+    this.companyForm.reset();
+  }
+
+  public submitCompanyForm(): void {
+    if (this.companyForm.invalid) {
+      this.companyForm.markAllAsTouched();
+      return;
+    }
+
+    this.loadingSave = true;
+    const formValue = this.companyForm.value;
+
+    if (this.isEditing && this.selectedCompanyUuid) {
+      this._companiesService.updateCompany(this.selectedCompanyUuid, formValue).subscribe({
+        next: (res: any) => {
+          this.loadingSave = false;
+          if (res.success) {
+            this.showSuccess('Empresa actualizada correctamente.');
+            this.closeCompanyModal();
+            this.loadCompanies();
+          } else {
+            this.errorMessage = res.message || 'No se pudo actualizar la empresa.';
+          }
+          this.cdr.detectChanges();
+        },
+        error: (err: any) => {
+          this.loadingSave = false;
+          this.errorMessage = err.error?.message || err.message || 'Error al actualizar la empresa.';
+          this.cdr.detectChanges();
+        }
+      });
+    } else {
+      const user = this._authService.currentUser();
+      const payload = {
+        ...formValue,
+        usr_uuid: user?.usr_uuid
+      };
+
+      this._companiesService.saveCompany(payload).subscribe({
+        next: (res: any) => {
+          this.loadingSave = false;
+          if (res.success) {
+            this.showSuccess('Empresa creada correctamente.');
+            this.closeCompanyModal();
+            this.loadCompanies();
+          } else {
+            this.errorMessage = res.message || 'No se pudo crear la empresa.';
+          }
+          this.cdr.detectChanges();
+        },
+        error: (err: any) => {
+          this.loadingSave = false;
+          this.errorMessage = err.error?.message || err.message || 'Error al crear la empresa.';
+          this.cdr.detectChanges();
+        }
+      });
+    }
+  }
+
+  public deleteCompany(company: CompanyItem): void {
+    if (!confirm(`¿Estás seguro de eliminar la empresa "${company.cmp_name}" (${company.cmp_cod})? Esta acción es irreversible.`)) {
+      return;
+    }
+
+    this._companiesService.deleteCompany(company.cmp_uuid).subscribe({
+      next: (res: any) => {
+        if (res.success) {
+          this.showSuccess('Empresa eliminada correctamente.');
+          this.loadCompanies();
+        } else {
+          this.errorMessage = res.message || 'No se pudo eliminar la empresa.';
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.errorMessage = err.error?.message || err.message || 'Error al eliminar la empresa.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  // --- GESTIÓN DE USUARIOS VINCULADOS A UNA EMPRESA ---
+  public openUsersModal(company: CompanyItem): void {
+    this.selectedCompanyForUsers = company;
+    this.isUsersModalOpen = true;
+    this.loadCompanyUsers(company.cmp_uuid);
+  }
+
+  public closeUsersModal(): void {
+    this.isUsersModalOpen = false;
+    this.selectedCompanyForUsers = null;
+    this.companyUserRelations = [];
+    this.userRelationErrorMessage = null;
+    this.addUserForm.reset({
+      usr_uuid: '',
+      usrcmp_role: 'MEMBER'
+    });
+  }
+
+  public loadCompanyUsers(cmp_uuid: string): void {
+    this.loadingUserRelations = true;
+    this.userRelationErrorMessage = null;
+
+    this._companiesService.getAllUserCompanies().subscribe({
+      next: (res: any) => {
+        this.loadingUserRelations = false;
+        if (res.success && Array.isArray(res.data)) {
+          this.companyUserRelations = res.data.filter((r: any) => r.cmp_uuid === cmp_uuid);
+        } else {
+          this.companyUserRelations = [];
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.loadingUserRelations = false;
+        this.userRelationErrorMessage = 'Error al cargar los miembros de la empresa.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  public loadSystemUsers(): void {
+    this._companiesService.getUsers().subscribe({
+      next: (res: any) => {
+        if (res.success && Array.isArray(res.data)) {
+          this.systemUsers = res.data;
+        }
+      },
+      error: (err: any) => {
+        console.error('Error al cargar lista global de usuarios:', err);
+      }
+    });
+  }
+
+  public submitAddUserRelation(): void {
+    if (this.addUserForm.invalid || !this.selectedCompanyForUsers) {
+      this.addUserForm.markAllAsTouched();
+      return;
+    }
+
+    const payload = {
+      usr_uuid: this.addUserForm.value.usr_uuid,
+      cmp_uuid: this.selectedCompanyForUsers.cmp_uuid,
+      usrcmp_role: this.addUserForm.value.usrcmp_role,
+      usrcmp_active: true
+    };
+
+    this._companiesService.saveUserCompany(payload).subscribe({
+      next: (res: any) => {
+        if (res.success) {
+          this.showSuccess('Usuario vinculado a la empresa.');
+          this.addUserForm.reset({ usr_uuid: '', usrcmp_role: 'MEMBER' });
+          if (this.selectedCompanyForUsers) {
+            this.loadCompanyUsers(this.selectedCompanyForUsers.cmp_uuid);
+          }
+        } else {
+          this.userRelationErrorMessage = res.message || 'No se pudo vincular al usuario.';
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.userRelationErrorMessage = err.error?.message || err.message || 'Error al vincular el usuario.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  public removeUserRelation(usrcmp_uuid: string): void {
+    if (!confirm('¿Eliminar la vinculación de este usuario con la empresa?')) {
+      return;
+    }
+
+    this._companiesService.deleteUserCompany(usrcmp_uuid).subscribe({
+      next: (res: any) => {
+        if (res.success) {
+          this.showSuccess('Vinculación removida.');
+          if (this.selectedCompanyForUsers) {
+            this.loadCompanyUsers(this.selectedCompanyForUsers.cmp_uuid);
+          }
+        } else {
+          this.userRelationErrorMessage = res.message || 'No se pudo remover el usuario.';
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.userRelationErrorMessage = err.error?.message || err.message || 'Error al desvincular usuario.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  private showSuccess(msg: string): void {
+    this.successMessage = msg;
+    setTimeout(() => {
+      this.successMessage = null;
+      this.cdr.detectChanges();
+    }, 4000);
+  }
+}

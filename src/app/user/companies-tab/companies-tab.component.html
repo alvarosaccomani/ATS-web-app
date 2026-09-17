@@ -1,1 +1,363 @@
-<p>companies-tab works!</p>
+<div class="animate-fade-in p-1">
+  <!-- BANNER / CABECERA GENERAL -->
+  <section class="mb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+      <div>
+        <h2 class="h4 fw-extrabold mb-1 d-flex align-items-center gap-2" style="color: #0A2540;">
+          <span>🏢</span> Gestión Global de Empresas (Tenants)
+        </h2>
+        <p class="text-muted small mb-0">Administración centralizada de todas las organizaciones registradas en el ecosistema ATS.</p>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-primary rounded-pill px-3 py-2 fw-semibold d-flex align-items-center gap-2 shadow-sm" (click)="openCreateModal()">
+          <span>＋</span> Nueva Empresa
+        </button>
+      </div>
+    </div>
+
+    <!-- NOTIFICACIONES FLASH -->
+    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow-sm py-2 px-3 small" *ngIf="successMessage">
+      <span>✅</span> {{ successMessage }}
+      <button type="button" class="btn-close py-2.5" (click)="successMessage = null"></button>
+    </div>
+
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 shadow-sm py-2 px-3 small" *ngIf="errorMessage">
+      <span>⚠️</span> {{ errorMessage }}
+      <button type="button" class="btn-close py-2.5" (click)="errorMessage = null"></button>
+    </div>
+
+    <!-- TARJETAS DE MÉTRICAS -->
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+          <span class="text-uppercase text-muted font-monospace small" style="font-size: 0.7rem;">Total Empresas</span>
+          <div class="d-flex align-items-center justify-content-between mt-1">
+            <span class="h3 fw-extrabold mb-0 text-dark">{{ companies.length }}</span>
+            <span class="badge bg-primary bg-opacity-10 text-primary rounded-circle p-2 fs-5">🏢</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+          <span class="text-uppercase text-muted font-monospace small" style="font-size: 0.7rem;">Empresas Activas</span>
+          <div class="d-flex align-items-center justify-content-between mt-1">
+            <span class="h3 fw-extrabold mb-0 text-success">
+              {{ companies.filter(c => c.cmp_active !== false).length }}
+            </span>
+            <span class="badge bg-success bg-opacity-10 text-success rounded-circle p-2 fs-5">✓</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+          <span class="text-uppercase text-muted font-monospace small" style="font-size: 0.7rem;">Filtro Actual</span>
+          <div class="d-flex align-items-center justify-content-between mt-1">
+            <span class="h3 fw-extrabold mb-0 text-info">{{ filteredCompanies.length }}</span>
+            <span class="badge bg-info bg-opacity-10 text-info rounded-circle p-2 fs-5">🔍</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRA DE BÚSQUEDA -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 bg-white mb-4">
+      <div class="row g-2 align-items-center">
+        <div class="col-12 col-md-6 col-lg-8">
+          <div class="input-group input-group-sm">
+            <span class="input-group-text bg-light border-end-0 rounded-start-2 text-muted">🔍</span>
+            <input type="text" 
+                   class="form-control form-control-sm border-start-0 rounded-end-2" 
+                   [(ngModel)]="searchTerm" 
+                   (ngModelChange)="filterCompanies()"
+                   placeholder="Buscar empresa por nombre, código (sigla), CUIT o email...">
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 text-md-end">
+          <small class="text-muted font-monospace" style="font-size: 0.75rem;">
+            Mostrando {{ filteredCompanies.length }} de {{ companies.length }} registro(s)
+          </small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLA DE EMPRESAS -->
+  <section class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-5">
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando empresas...</span>
+      </div>
+      <p class="text-muted small mt-2">Cargando catálogo central de empresas...</p>
+    </div>
+
+    <div *ngIf="!loading && filteredCompanies.length === 0" class="text-center py-5">
+      <span class="fs-1 d-block mb-2">🏢</span>
+      <h3 class="h6 fw-bold text-dark">No se encontraron empresas</h3>
+      <p class="text-muted small mb-3">No hay registros coincidentes con el criterio de búsqueda.</p>
+      <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" (click)="searchTerm = ''; filterCompanies()">
+        Limpiar Filtro
+      </button>
+    </div>
+
+    <div class="table-responsive" *ngIf="!loading && filteredCompanies.length > 0">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="ps-4">Código / Sigla</th>
+            <th>Empresa / Organización</th>
+            <th>CUIT</th>
+            <th>Email / Teléfono</th>
+            <th>Estado</th>
+            <th class="text-end pe-4">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let cmp of filteredCompanies">
+            <td class="ps-4">
+              <span class="badge bg-light text-dark font-monospace border fw-bold px-2 py-1" style="font-size: 0.75rem;">
+                {{ cmp.cmp_cod }}
+              </span>
+            </td>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-primary bg-opacity-10 text-primary rounded-circle p-1.5" style="font-size: 0.7rem;">🏢</span>
+                <div class="d-flex flex-column">
+                  <span class="fw-bold text-dark mb-0">{{ cmp.cmp_name }}</span>
+                  <small class="text-muted text-truncate" style="max-width: 250px; font-size: 0.75rem;" *ngIf="cmp.cmp_description">
+                    {{ cmp.cmp_description }}
+                  </small>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="font-monospace small text-dark">{{ cmp.cmp_cuit || '-' }}</span>
+            </td>
+            <td>
+              <div class="d-flex flex-column small">
+                <span class="text-dark">{{ cmp.cmp_email || '-' }}</span>
+                <span class="text-muted" style="font-size: 0.75rem;">{{ cmp.cmp_phone }}</span>
+              </div>
+            </td>
+            <td>
+              <span class="badge rounded-pill px-2.5 py-1 small" 
+                    [ngClass]="cmp.cmp_active !== false ? 'bg-success bg-opacity-10 text-success border border-success border-opacity-20' : 'bg-danger bg-opacity-10 text-danger border border-danger border-opacity-20'">
+                {{ cmp.cmp_active !== false ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td class="text-end pe-4">
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-light border text-primary rounded-2 me-1" (click)="openUsersModal(cmp)" title="Gestionar Miembros">
+                  👥 <span class="d-none d-xl-inline ms-1">Miembros</span>
+                </button>
+                <button class="btn btn-light border text-dark rounded-2 me-1" (click)="openEditModal(cmp)" title="Editar">
+                  ✏️ <span class="d-none d-xl-inline ms-1">Editar</span>
+                </button>
+                <button class="btn btn-light border text-danger rounded-2" (click)="deleteCompany(cmp)" title="Eliminar">
+                  🗑️
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<!-- MODAL CREAR / EDITAR EMPRESA -->
+<div class="modal fade show d-block" tabindex="-1" *ngIf="isCompanyModalOpen" style="background-color: rgba(0,0,0,0.5); z-index: 1055;">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+      <div class="modal-header border-bottom px-4 py-3 bg-light">
+        <div class="d-flex align-items-center gap-2">
+          <span class="fs-4">🏢</span>
+          <div>
+            <h5 class="modal-title fw-bold mb-0 text-dark">{{ isEditing ? 'Editar Empresa' : 'Registrar Nueva Empresa' }}</h5>
+            <small class="text-muted">Parámetros de la organización en la plataforma central.</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close" (click)="closeCompanyModal()" aria-label="Close"></button>
+      </div>
+
+      <form [formGroup]="companyForm" (ngSubmit)="submitCompanyForm()">
+        <div class="modal-body p-4">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label fw-semibold small text-dark">Código / Sigla <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-sm rounded-2 font-monospace" formControlName="cmp_cod" placeholder="Ej: ACME">
+              <div class="text-danger small mt-1" *ngIf="companyForm.get('cmp_cod')?.touched && companyForm.get('cmp_cod')?.errors?.['required']">
+                El código es obligatorio.
+              </div>
+            </div>
+
+            <div class="col-md-8">
+              <label class="form-label fw-semibold small text-dark">Nombre de la Empresa <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_name" placeholder="Ej: Acme Corporation S.A.">
+              <div class="text-danger small mt-1" *ngIf="companyForm.get('cmp_name')?.touched && companyForm.get('cmp_name')?.errors?.['required']">
+                El nombre es obligatorio.
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small text-dark">CUIT / Identificación Fiscal</label>
+              <input type="text" class="form-control form-control-sm rounded-2 font-monospace" formControlName="cmp_cuit" placeholder="Ej: 30-12345678-9">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small text-dark">Email de Contacto</label>
+              <input type="email" class="form-control form-control-sm rounded-2" formControlName="cmp_email" placeholder="contacto@acme.com">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small text-dark">Teléfono</label>
+              <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_phone" placeholder="Ej: +54 11 4444-5555">
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small text-dark">Dirección</label>
+              <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_address" placeholder="Ej: Av. Corrientes 1234, CABA">
+            </div>
+
+            <div class="col-12">
+              <label class="form-label fw-semibold small text-dark">Descripción</label>
+              <textarea class="form-control form-control-sm rounded-2" formControlName="cmp_description" rows="2" placeholder="Breve descripción o rubro..."></textarea>
+            </div>
+
+            <div class="col-12">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="cmp_active" formControlName="cmp_active">
+                <label class="form-check-input-label fw-semibold small text-dark" for="cmp_active">
+                  Empresa Activa en la plataforma
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer bg-light border-top px-4 py-3">
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" (click)="closeCompanyModal()" [disabled]="loadingSave">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-sm btn-primary rounded-pill px-4 fw-semibold" [disabled]="loadingSave">
+            <span class="spinner-border spinner-border-sm me-1" *ngIf="loadingSave"></span>
+            {{ isEditing ? 'Guardar Cambios' : 'Registrar Empresa' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL GESTIÓN DE MIEMBROS / USUARIOS VINCULADOS -->
+<div class="modal fade show d-block" tabindex="-1" *ngIf="isUsersModalOpen" style="background-color: rgba(0,0,0,0.5); z-index: 1055;">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+      <div class="modal-header border-bottom px-4 py-3 bg-light">
+        <div class="d-flex align-items-center gap-2">
+          <span class="fs-4">👥</span>
+          <div>
+            <h5 class="modal-title fw-bold mb-0 text-dark">
+              Miembros de {{ selectedCompanyForUsers?.cmp_name }}
+            </h5>
+            <small class="text-muted font-monospace">Código: {{ selectedCompanyForUsers?.cmp_cod }}</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close" (click)="closeUsersModal()" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body p-4">
+        <!-- ALERTA DE ERROR -->
+        <div class="alert alert-danger py-2 px-3 small rounded-3" *ngIf="userRelationErrorMessage">
+          ⚠️ {{ userRelationErrorMessage }}
+        </div>
+
+        <!-- FORMULARIO DE AGREGAR MIEMBRO -->
+        <div class="card border bg-light rounded-3 p-3 mb-4">
+          <h6 class="fw-bold small text-dark mb-2">Vincular Nuevo Usuario</h6>
+          <form [formGroup]="addUserForm" (ngSubmit)="submitAddUserRelation()" class="row g-2 align-items-end">
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold text-dark mb-1">Seleccionar Usuario</label>
+              <select class="form-select form-select-sm rounded-2" formControlName="usr_uuid">
+                <option value="" disabled selected>-- Seleccionar de la nómina --</option>
+                <option *ngFor="let u of systemUsers" [value]="u.usr_uuid">
+                  {{ u.usr_name }} {{ u.usr_surname }} ({{ u.usr_email }})
+                </option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold text-dark mb-1">Rol en la Empresa</label>
+              <select class="form-select form-select-sm rounded-2" formControlName="usrcmp_role">
+                <option value="OWNER">OWNER (Propietario / Admin Max)</option>
+                <option value="ADMIN">ADMIN (Administrador)</option>
+                <option value="MEMBER">MEMBER (Miembro Estándar)</option>
+                <option value="AUDITOR">AUDITOR (Solo Lectura)</option>
+              </select>
+            </div>
+
+            <div class="col-md-2">
+              <button type="submit" class="btn btn-sm btn-primary w-100 rounded-2 fw-semibold">
+                ＋ Vincular
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- LISTA DE MIEMBROS VINCULADOS -->
+        <h6 class="fw-bold small text-dark mb-2">Usuarios Actualmente Vinculados ({{ companyUserRelations.length }})</h6>
+        
+        <div *ngIf="loadingUserRelations" class="text-center py-3">
+          <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+        </div>
+
+        <div *ngIf="!loadingUserRelations && companyUserRelations.length === 0" class="text-center py-3 text-muted small fst-italic">
+          Esta empresa no posee usuarios vinculados actualmente.
+        </div>
+
+        <div class="table-responsive" *ngIf="!loadingUserRelations && companyUserRelations.length > 0">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Usuario ID</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th class="text-end">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let rel of companyUserRelations">
+                <td>
+                  <span class="font-monospace small text-dark">{{ rel.usr_uuid }}</span>
+                </td>
+                <td>
+                  <span class="badge bg-primary bg-opacity-10 text-primary font-monospace px-2 py-1" style="font-size: 0.7rem;">
+                    {{ rel.usrcmp_role }}
+                  </span>
+                </td>
+                <td>
+                  <span class="badge bg-success bg-opacity-10 text-success px-2 py-0.5" style="font-size: 0.7rem;">
+                    {{ rel.usrcmp_active ? 'Activo' : 'Inactivo' }}
+                  </span>
+                </td>
+                <td class="text-end">
+                  <button class="btn btn-xs btn-outline-danger py-0 px-2" (click)="removeUserRelation(rel.usrcmp_uuid)" style="font-size: 0.75rem;">
+                    Desvincular
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer bg-light border-top px-4 py-3">
+        <button type="button" class="btn btn-sm btn-secondary rounded-pill px-4" (click)="closeUsersModal()">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
