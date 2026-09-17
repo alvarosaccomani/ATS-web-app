@@ -82,4 +82,20 @@ export class CompaniesService {
   public deleteCompany(cmp_uuid: string): Observable<any> {
     return this.http.delete<any>(`${environment.apiUrl}company/${cmp_uuid}`);
   }
+
+  public getAllUserCompanies(): Observable<any> {
+    return this.http.get<any>(`${environment.apiUrl}user-companies`);
+  }
+
+  public saveUserCompany(relationData: any): Observable<any> {
+    return this.http.post<any>(`${environment.apiUrl}user-company`, relationData);
+  }
+
+  public deleteUserCompany(usrcmp_uuid: string): Observable<any> {
+    return this.http.delete<any>(`${environment.apiUrl}user-company/${usrcmp_uuid}`);
+  }
+
+  public getUsers(): Observable<any> {
+    return this.http.get<any>(`${environment.apiUrl}users`);
+  }
 }
