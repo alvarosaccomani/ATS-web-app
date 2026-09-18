@@ -41,6 +41,8 @@ export class CompaniesTabComponent implements OnInit {
   public loadingUserRelations = false;
   public addUserForm: FormGroup;
   public userRelationErrorMessage: string | null = null;
+  public availableUsersSearchTerm: string = '';
+  public selectedRoleForAdd: string = 'MEMBER';
 
   // --- IMPORTACIÓN DESDE APPS SATÉLITES ---
   public satelliteApps: any[] = [];
@@ -247,9 +249,65 @@ export class CompaniesTabComponent implements OnInit {
     this.selectedCompanyForUsers = null;
     this.companyUserRelations = [];
     this.userRelationErrorMessage = null;
+    this.availableUsersSearchTerm = '';
+    this.selectedRoleForAdd = 'MEMBER';
     this.addUserForm.reset({
       usr_uuid: '',
       usrcmp_role: 'MEMBER'
+    });
+  }
+
+  public getUserByUuid(usr_uuid: string): any {
+    return this.systemUsers.find((u: any) => u.usr_uuid === usr_uuid) || null;
+  }
+
+  public getRelationRole(rel: any): string {
+    if (!rel) return 'MEMBER';
+    const role = rel.usrcmp_role || rel.role || rel.usrcm_role || rel.usr_role || '';
+    return role ? String(role).toUpperCase() : 'MEMBER';
+  }
+
+  public getAvailableUsers(): any[] {
+    const linkedUserUuids = new Set(this.companyUserRelations.map((r: any) => r.usr_uuid));
+    let available = this.systemUsers.filter((u: any) => !linkedUserUuids.has(u.usr_uuid));
+    if (this.availableUsersSearchTerm.trim()) {
+      const term = this.availableUsersSearchTerm.toLowerCase().trim();
+      available = available.filter((u: any) =>
+        (u.usr_name && u.usr_name.toLowerCase().includes(term)) ||
+        (u.usr_surname && u.usr_surname.toLowerCase().includes(term)) ||
+        (u.usr_email && u.usr_email.toLowerCase().includes(term))
+      );
+    }
+    return available;
+  }
+
+  public quickAddUserRelation(usr_uuid: string): void {
+    if (!this.selectedCompanyForUsers) return;
+
+    const payload = {
+      usr_uuid: usr_uuid,
+      cmp_uuid: this.selectedCompanyForUsers.cmp_uuid,
+      usrcmp_role: this.selectedRoleForAdd || 'MEMBER',
+      usrcmp_active: true
+    };
+
+    this.userRelationErrorMessage = null;
+    this._companiesService.saveUserCompany(payload).subscribe({
+      next: (res: any) => {
+        if (res.success) {
+          this.showSuccess('Usuario vinculado exitosamente.');
+          if (this.selectedCompanyForUsers) {
+            this.loadCompanyUsers(this.selectedCompanyForUsers.cmp_uuid);
+          }
+        } else {
+          this.userRelationErrorMessage = res.message || 'No se pudo vincular al usuario.';
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.userRelationErrorMessage = err.error?.message || err.message || 'Error al vincular el usuario.';
+        this.cdr.detectChanges();
+      }
     });
   }
 

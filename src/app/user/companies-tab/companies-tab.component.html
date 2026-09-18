@@ -386,111 +386,198 @@
 
 <!-- MODAL GESTIÓN DE MIEMBROS / USUARIOS VINCULADOS -->
 <div class="modal fade show d-block" tabindex="-1" *ngIf="isUsersModalOpen" style="background-color: rgba(0,0,0,0.5); z-index: 1055;">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
     <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+      <!-- CABECERA DE MODAL -->
       <div class="modal-header border-bottom px-4 py-3 bg-light">
         <div class="d-flex align-items-center gap-2">
           <span class="fs-4">👥</span>
           <div>
             <h5 class="modal-title fw-bold mb-0 text-dark">
-              Miembros de {{ selectedCompanyForUsers?.cmp_name }}
+              Gestión de Miembros: {{ selectedCompanyForUsers?.cmp_name }}
             </h5>
-            <small class="text-muted font-monospace">Código: {{ selectedCompanyForUsers?.cmp_cod }}</small>
+            <small class="text-muted font-monospace">Código Tenant: {{ selectedCompanyForUsers?.cmp_cod }}</small>
           </div>
         </div>
         <button type="button" class="btn-close" (click)="closeUsersModal()" aria-label="Close"></button>
       </div>
 
-      <div class="modal-body p-4">
+      <div class="modal-body p-4 bg-light bg-opacity-25">
         <!-- ALERTA DE ERROR -->
-        <div class="alert alert-danger py-2 px-3 small rounded-3" *ngIf="userRelationErrorMessage">
+        <div class="alert alert-danger py-2 px-3 small rounded-3 mb-3 shadow-sm" *ngIf="userRelationErrorMessage">
           ⚠️ {{ userRelationErrorMessage }}
         </div>
 
-        <!-- FORMULARIO DE AGREGAR MIEMBRO -->
-        <div class="card border bg-light rounded-3 p-3 mb-4">
-          <h6 class="fw-bold small text-dark mb-2">Vincular Nuevo Usuario</h6>
-          <form [formGroup]="addUserForm" (ngSubmit)="submitAddUserRelation()" class="row g-2 align-items-end">
-            <div class="col-md-6">
-              <label class="form-label small fw-semibold text-dark mb-1">Seleccionar Usuario</label>
-              <select class="form-select form-select-sm rounded-2" formControlName="usr_uuid">
-                <option value="" disabled selected>-- Seleccionar de la nómina --</option>
-                <option *ngFor="let u of systemUsers" [value]="u.usr_uuid">
-                  {{ u.usr_name }} {{ u.usr_surname }} ({{ u.usr_email }})
-                </option>
+        <!-- BARRA SUPERIOR CON SELECCIÓN DE ROL A ASIGNAR -->
+        <div class="card border-0 shadow-sm rounded-3 p-3 bg-white mb-4">
+          <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-5">
+              <label class="form-label small fw-bold text-dark mb-1">Rol Predeterminado a Asignar:</label>
+              <select class="form-select form-select-sm rounded-2 font-monospace border-primary" [(ngModel)]="selectedRoleForAdd">
+                <option value="OWNER">👑 OWNER (Propietario / Admin Máximo)</option>
+                <option value="ADMIN">🛡️ ADMIN (Administrador)</option>
+                <option value="MEMBER">👤 MEMBER (Miembro Estándar)</option>
+                <option value="AUDITOR">👁️ AUDITOR (Solo Lectura)</option>
               </select>
             </div>
-
-            <div class="col-md-4">
-              <label class="form-label small fw-semibold text-dark mb-1">Rol en la Empresa</label>
-              <select class="form-select form-select-sm rounded-2" formControlName="usrcmp_role">
-                <option value="OWNER">OWNER (Propietario / Admin Max)</option>
-                <option value="ADMIN">ADMIN (Administrador)</option>
-                <option value="MEMBER">MEMBER (Miembro Estándar)</option>
-                <option value="AUDITOR">AUDITOR (Solo Lectura)</option>
-              </select>
+            <div class="col-12 col-md-7 text-md-end">
+              <div class="d-flex justify-content-md-end gap-2">
+                <span class="badge bg-light text-dark border px-2.5 py-1.5 font-monospace small">
+                  Nómina Global: {{ systemUsers.length }}
+                </span>
+                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-20 px-2.5 py-1.5 font-monospace small">
+                  Vinculados: {{ companyUserRelations.length }}
+                </span>
+                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-20 px-2.5 py-1.5 font-monospace small">
+                  Disponibles: {{ getAvailableUsers().length }}
+                </span>
+              </div>
             </div>
+          </div>
+        </div>
 
-            <div class="col-md-2">
-              <button type="submit" class="btn btn-sm btn-primary w-100 rounded-2 fw-semibold">
-                ＋ Vincular
-              </button>
+        <!-- GRID DE 2 COLUMNAS (TRANSFER LIST) -->
+        <div class="row g-3">
+          <!-- COLUMNA IZQUIERDA: USUARIOS DISPONIBLES PARA VINCULAR -->
+          <div class="col-12 col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 h-100 bg-white overflow-hidden">
+              <div class="card-header bg-white border-bottom p-3">
+                <h6 class="fw-bold text-dark mb-2 small d-flex align-items-center justify-content-between">
+                  <span>➕ Usuarios Disponibles</span>
+                  <span class="badge bg-secondary bg-opacity-10 text-secondary rounded-pill font-monospace" style="font-size: 0.75rem;">
+                    {{ getAvailableUsers().length }}
+                  </span>
+                </h6>
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text bg-light border-end-0 text-muted">🔍</span>
+                  <input type="text" 
+                         class="form-control form-control-sm border-start-0" 
+                         [(ngModel)]="availableUsersSearchTerm" 
+                         placeholder="Buscar por nombre o email...">
+                </div>
+              </div>
+
+              <div class="card-body p-2 overflow-auto" style="max-height: 380px; min-height: 280px;">
+                <div *ngIf="getAvailableUsers().length === 0" class="text-center py-5 text-muted small fst-italic">
+                  No hay más usuarios disponibles en la nómina.
+                </div>
+
+                <div class="list-group list-group-flush">
+                  <div *ngFor="let u of getAvailableUsers()" 
+                       class="list-group-item list-group-item-action border-0 rounded-3 mb-1 p-2.5 d-flex align-items-center justify-content-between transition-all hover-bg-light">
+                    <div class="d-flex align-items-center gap-2 text-truncate me-2">
+                      <div class="avatar-circle bg-primary bg-opacity-10 text-primary fw-bold rounded-circle d-flex align-items-center justify-content-center" 
+                           style="width: 34px; height: 34px; font-size: 0.8rem; flex-shrink: 0;">
+                        {{ u.usr_name ? u.usr_name.charAt(0).toUpperCase() : 'U' }}
+                      </div>
+                      <div class="d-flex flex-column text-truncate">
+                        <span class="fw-bold text-dark small mb-0 text-truncate">
+                          {{ u.usr_name }} {{ u.usr_surname }}
+                        </span>
+                        <small class="text-muted text-truncate font-monospace" style="font-size: 0.72rem;">
+                          {{ u.usr_email }}
+                        </small>
+                      </div>
+                    </div>
+
+                    <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-1 small fw-semibold flex-shrink-0"
+                            (click)="quickAddUserRelation(u.usr_uuid)"
+                            title="Vincular con rol {{ selectedRoleForAdd }}">
+                      ＋ Vincular
+                    </button>
+                  </div>
+                </div>
+              </div>
             </div>
-          </form>
-        </div>
+          </div>
 
-        <!-- LISTA DE MIEMBROS VINCULADOS -->
-        <h6 class="fw-bold small text-dark mb-2">Usuarios Actualmente Vinculados ({{ companyUserRelations.length }})</h6>
-        
-        <div *ngIf="loadingUserRelations" class="text-center py-3">
-          <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
-        </div>
+          <!-- COLUMNA DERECHA: MIEMBROS ACTUALMENTE VINCULADOS -->
+          <div class="col-12 col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 h-100 bg-white overflow-hidden">
+              <div class="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-dark mb-0 small d-flex align-items-center gap-2">
+                  <span>🏢 Miembros Vinculados en la Empresa</span>
+                </h6>
+                <span class="badge bg-primary rounded-pill font-monospace" style="font-size: 0.75rem;">
+                  {{ companyUserRelations.length }} miembro(s)
+                </span>
+              </div>
 
-        <div *ngIf="!loadingUserRelations && companyUserRelations.length === 0" class="text-center py-3 text-muted small fst-italic">
-          Esta empresa no posee usuarios vinculados actualmente.
-        </div>
+              <div class="card-body p-0 overflow-auto" style="max-height: 380px; min-height: 280px;">
+                <div *ngIf="loadingUserRelations" class="text-center py-5">
+                  <div class="spinner-border text-primary spinner-border-sm" role="status"></div>
+                  <p class="text-muted small mt-2">Cargando miembros vinculados...</p>
+                </div>
 
-        <div class="table-responsive" *ngIf="!loadingUserRelations && companyUserRelations.length > 0">
-          <table class="table table-sm align-middle mb-0">
-            <thead>
-              <tr>
-                <th>Usuario ID</th>
-                <th>Rol</th>
-                <th>Estado</th>
-                <th class="text-end">Acción</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let rel of companyUserRelations">
-                <td>
-                  <span class="font-monospace small text-dark">{{ rel.usr_uuid }}</span>
-                </td>
-                <td>
-                  <span class="badge bg-primary bg-opacity-10 text-primary font-monospace px-2 py-1" style="font-size: 0.7rem;">
-                    {{ rel.usrcmp_role }}
-                  </span>
-                </td>
-                <td>
-                  <span class="badge bg-success bg-opacity-10 text-success px-2 py-0.5" style="font-size: 0.7rem;">
-                    {{ rel.usrcmp_active ? 'Activo' : 'Inactivo' }}
-                  </span>
-                </td>
-                <td class="text-end">
-                  <button class="btn btn-xs btn-outline-danger py-0 px-2" (click)="removeUserRelation(rel.usrcmp_uuid)" style="font-size: 0.75rem;">
-                    Desvincular
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                <div *ngIf="!loadingUserRelations && companyUserRelations.length === 0" class="text-center py-5 text-muted small fst-italic">
+                  <span class="fs-2 d-block mb-1">👤</span>
+                  Esta empresa aún no posee miembros asignados.
+                </div>
+
+                <div class="table-responsive" *ngIf="!loadingUserRelations && companyUserRelations.length > 0">
+                  <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                      <tr>
+                        <th class="ps-3 border-0 small text-muted">Usuario</th>
+                        <th class="border-0 small text-muted">Email</th>
+                        <th class="border-0 small text-muted">Rol</th>
+                        <th class="text-end pe-3 border-0 small text-muted">Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let rel of companyUserRelations">
+                        <td class="ps-3">
+                          <div class="d-flex align-items-center gap-2">
+                            <div class="avatar-circle bg-secondary bg-opacity-10 text-secondary fw-bold rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width: 32px; height: 32px; font-size: 0.75rem; flex-shrink: 0;">
+                              {{ getUserByUuid(rel.usr_uuid)?.usr_name ? getUserByUuid(rel.usr_uuid).usr_name.charAt(0).toUpperCase() : 'U' }}
+                            </div>
+                            <span class="fw-bold text-dark small">
+                              {{ getUserByUuid(rel.usr_uuid) ? (getUserByUuid(rel.usr_uuid).usr_name + ' ' + getUserByUuid(rel.usr_uuid).usr_surname) : rel.usr_uuid }}
+                            </span>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="font-monospace text-muted small" style="font-size: 0.75rem;">
+                            {{ getUserByUuid(rel.usr_uuid)?.usr_email || '-' }}
+                          </span>
+                        </td>
+                        <td>
+                          <span class="badge rounded-pill px-2.5 py-1 font-monospace"
+                                [ngClass]="{
+                                  'bg-dark text-warning border border-warning': getRelationRole(rel) === 'OWNER',
+                                  'bg-primary text-white': getRelationRole(rel) === 'ADMIN',
+                                  'bg-info text-dark fw-bold': getRelationRole(rel) === 'MEMBER',
+                                  'bg-secondary text-white': getRelationRole(rel) === 'AUDITOR'
+                                }"
+                                style="font-size: 0.72rem;">
+                            {{ getRelationRole(rel) }}
+                          </span>
+                        </td>
+                        <td class="text-end pe-3">
+                          <button class="btn btn-sm btn-outline-danger border-0 rounded-2 py-1 px-2" 
+                                  (click)="removeUserRelation(rel.usrcmp_uuid)" 
+                                  title="Desvincular usuario">
+                            🗑️ <span class="d-none d-sm-inline ms-1" style="font-size: 0.75rem;">Desvincular</span>
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
+      <!-- PIE DE MODAL -->
       <div class="modal-footer bg-light border-top px-4 py-3">
-        <button type="button" class="btn btn-sm btn-secondary rounded-pill px-4" (click)="closeUsersModal()">
+        <button type="button" class="btn btn-sm btn-secondary rounded-pill px-4 fw-semibold" (click)="closeUsersModal()">
           Cerrar
         </button>
       </div>
     </div>
   </div>
 </div>
+
