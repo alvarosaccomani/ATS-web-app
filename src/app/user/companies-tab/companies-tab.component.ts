@@ -43,6 +43,11 @@ export class CompaniesTabComponent implements OnInit {
   public userRelationErrorMessage: string | null = null;
   public availableUsersSearchTerm: string = '';
   public selectedRoleForAdd: string = 'MEMBER';
+  public usersSubTab: 'system' | 'remote' = 'system';
+  public selectedSatelliteAppForUsers: string = '';
+  public remoteUsers: any[] = [];
+  public loadingRemoteUsers: boolean = false;
+  public importingUserMap: { [key: string]: boolean } = {};
 
   // --- IMPORTACIÓN DESDE APPS SATÉLITES ---
   public satelliteApps: any[] = [];
@@ -241,7 +246,106 @@ export class CompaniesTabComponent implements OnInit {
   public openUsersModal(company: CompanyItem): void {
     this.selectedCompanyForUsers = company;
     this.isUsersModalOpen = true;
+    this.usersSubTab = 'system';
     this.loadCompanyUsers(company.cmp_uuid);
+    if (this.satelliteApps.length > 0 && !this.selectedSatelliteAppForUsers) {
+      this.selectedSatelliteAppForUsers = this.satelliteApps[0].app_uuid;
+    }
+  }
+
+  public setUsersSubTab(tab: 'system' | 'remote'): void {
+    this.usersSubTab = tab;
+    if (tab === 'remote' && this.remoteUsers.length === 0 && this.selectedSatelliteAppForUsers) {
+      this.fetchRemoteUsers();
+    }
+  }
+
+  public onSelectUsersAppChange(): void {
+    if (this.selectedSatelliteAppForUsers) {
+      this.fetchRemoteUsers();
+    }
+  }
+
+  public fetchRemoteUsers(): void {
+    if (!this.selectedSatelliteAppForUsers) return;
+    this.loadingRemoteUsers = true;
+    this.remoteUsers = [];
+    this.cdr.detectChanges();
+
+    this._companiesService.getRemoteUsersByApp(this.selectedSatelliteAppForUsers).subscribe({
+      next: (res: any) => {
+        this.loadingRemoteUsers = false;
+        if (res.success && Array.isArray(res.data)) {
+          this.remoteUsers = res.data;
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.loadingRemoteUsers = false;
+        console.error('Error al cargar usuarios remotos:', err);
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  public getRemoteUserMatchStatus(ru: any): { existsInSystem: boolean; isLinked: boolean; systemUser: any } {
+    const email = (ru.usr_email || ru.email || '').toLowerCase().trim();
+    const uuid = ru.usr_uuid || ru.uuid;
+
+    const systemUser = this.systemUsers.find((u: any) => 
+      (email && u.usr_email && u.usr_email.toLowerCase().trim() === email) ||
+      (uuid && u.usr_uuid === uuid)
+    );
+
+    const existsInSystem = !!systemUser;
+    const targetUuid = systemUser ? systemUser.usr_uuid : uuid;
+    const isLinked = this.companyUserRelations.some((r: any) => r.usr_uuid === targetUuid);
+
+    return { existsInSystem, isLinked, systemUser };
+  }
+
+  public importAndLinkRemoteUser(ru: any): void {
+    if (!this.selectedCompanyForUsers) return;
+
+    const status = this.getRemoteUserMatchStatus(ru);
+    const key = ru.usr_email || ru.usr_uuid || ru.usr_name;
+    this.importingUserMap[key] = true;
+    this.userRelationErrorMessage = null;
+
+    if (status.existsInSystem && status.systemUser) {
+      this.quickAddUserRelation(status.systemUser.usr_uuid);
+      this.importingUserMap[key] = false;
+      return;
+    }
+
+    const userPayload = {
+      usr_uuid: ru.usr_uuid || undefined,
+      usr_name: ru.usr_name || ru.name || 'Usuario',
+      usr_surname: ru.usr_surname || ru.surname || 'Satélite',
+      usr_email: ru.usr_email || ru.email || '',
+      usr_phone: ru.usr_phone || ru.phone || '',
+      usr_active: true
+    };
+
+    this._companiesService.saveUser(userPayload).subscribe({
+      next: (res: any) => {
+        this.importingUserMap[key] = false;
+        if (res.success && res.data) {
+          const createdUser = res.data;
+          this.showSuccess(`Usuario "${createdUser.usr_name} ${createdUser.usr_surname}" importado a ATS.`);
+          this.loadSystemUsers();
+          this.quickAddUserRelation(createdUser.usr_uuid);
+        } else {
+          this.userRelationErrorMessage = res.message || 'No se pudo crear el usuario en ATS.';
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.importingUserMap[key] = false;
+        this.userRelationErrorMessage = err.error?.message || err.message || 'Error al importar usuario en ATS.';
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   public closeUsersModal(): void {

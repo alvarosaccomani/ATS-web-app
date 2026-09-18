@@ -438,28 +438,41 @@
 
         <!-- GRID DE 2 COLUMNAS (TRANSFER LIST) -->
         <div class="row g-3">
-          <!-- COLUMNA IZQUIERDA: USUARIOS DISPONIBLES PARA VINCULAR -->
+          <!-- COLUMNA IZQUIERDA: SELECCIÓN / DESCUBRIMIENTO DE USUARIOS -->
           <div class="col-12 col-lg-5">
             <div class="card border-0 shadow-sm rounded-4 h-100 bg-white overflow-hidden">
-              <div class="card-header bg-white border-bottom p-3">
-                <h6 class="fw-bold text-dark mb-2 small d-flex align-items-center justify-content-between">
-                  <span>➕ Usuarios Disponibles</span>
-                  <span class="badge bg-secondary bg-opacity-10 text-secondary rounded-pill font-monospace" style="font-size: 0.75rem;">
-                    {{ getAvailableUsers().length }}
-                  </span>
-                </h6>
-                <div class="input-group input-group-sm">
+              <!-- NAV TABS DE ORIGEN DE USUARIOS -->
+              <div class="card-header bg-white border-bottom p-2">
+                <ul class="nav nav-pills nav-fill small">
+                  <li class="nav-item">
+                    <button class="nav-link py-1.5 px-2 fw-semibold rounded-3 cursor-pointer"
+                            [class.active]="usersSubTab === 'system'"
+                            (click)="setUsersSubTab('system')">
+                      👤 Nómina ATS ({{ getAvailableUsers().length }})
+                    </button>
+                  </li>
+                  <li class="nav-item">
+                    <button class="nav-link py-1.5 px-2 fw-semibold rounded-3 cursor-pointer"
+                            [class.active]="usersSubTab === 'remote'"
+                            (click)="setUsersSubTab('remote')">
+                      📡 Satélite
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- PESTAÑA 1: NÓMINA GLOBAL ATS -->
+              <div class="card-body p-2 overflow-auto" *ngIf="usersSubTab === 'system'" style="max-height: 380px; min-height: 280px;">
+                <div class="input-group input-group-sm mb-2">
                   <span class="input-group-text bg-light border-end-0 text-muted">🔍</span>
                   <input type="text" 
                          class="form-control form-control-sm border-start-0" 
                          [(ngModel)]="availableUsersSearchTerm" 
                          placeholder="Buscar por nombre o email...">
                 </div>
-              </div>
 
-              <div class="card-body p-2 overflow-auto" style="max-height: 380px; min-height: 280px;">
                 <div *ngIf="getAvailableUsers().length === 0" class="text-center py-5 text-muted small fst-italic">
-                  No hay más usuarios disponibles en la nómina.
+                  No hay más usuarios disponibles en la nómina ATS.
                 </div>
 
                 <div class="list-group list-group-flush">
@@ -485,6 +498,82 @@
                             title="Vincular con rol {{ selectedRoleForAdd }}">
                       ＋ Vincular
                     </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PESTAÑA 2: DESCUBRIMIENTO REMOTO DESDE APP SATÉLITE -->
+              <div class="card-body p-2 overflow-auto" *ngIf="usersSubTab === 'remote'" style="max-height: 380px; min-height: 280px;">
+                <div class="p-2 bg-light rounded-3 mb-2">
+                  <label class="form-label small fw-bold text-dark mb-1">Aplicación Originaria:</label>
+                  <div class="d-flex gap-1">
+                    <select class="form-select form-select-sm rounded-2 font-monospace" 
+                            [(ngModel)]="selectedSatelliteAppForUsers" 
+                            (change)="onSelectUsersAppChange()">
+                      <option value="" disabled>-- Seleccionar App --</option>
+                      <option *ngFor="let app of satelliteApps" [value]="app.app_uuid">
+                        {{ app.app_name }} ({{ app.app_cod }})
+                      </option>
+                    </select>
+                    <button class="btn btn-sm btn-outline-secondary rounded-2 flex-shrink-0" 
+                            (click)="fetchRemoteUsers()" 
+                            [disabled]="loadingRemoteUsers || !selectedSatelliteAppForUsers">
+                      🔄
+                    </button>
+                  </div>
+                </div>
+
+                <div *ngIf="loadingRemoteUsers" class="text-center py-4">
+                  <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                  <p class="text-muted small mt-1">Consultando API satélite...</p>
+                </div>
+
+                <div *ngIf="!loadingRemoteUsers && remoteUsers.length === 0" class="text-center py-4 text-muted small fst-italic">
+                  <span class="fs-4 d-block mb-1">📡</span>
+                  No se obtuvieron usuarios remotos. Seleccioná otra aplicación o actualizá.
+                </div>
+
+                <div class="list-group list-group-flush" *ngIf="!loadingRemoteUsers && remoteUsers.length > 0">
+                  <div *ngFor="let ru of remoteUsers" 
+                       class="list-group-item list-group-item-action border-0 rounded-3 mb-1 p-2.5 d-flex align-items-center justify-content-between transition-all hover-bg-light">
+                    <div class="d-flex align-items-center gap-2 text-truncate me-2">
+                      <div class="avatar-circle bg-info bg-opacity-10 text-info fw-bold rounded-circle d-flex align-items-center justify-content-center" 
+                           style="width: 34px; height: 34px; font-size: 0.8rem; flex-shrink: 0;">
+                        {{ (ru.usr_name || ru.name) ? (ru.usr_name || ru.name).charAt(0).toUpperCase() : 'S' }}
+                      </div>
+                      <div class="d-flex flex-column text-truncate">
+                        <span class="fw-bold text-dark small mb-0 text-truncate">
+                          {{ ru.usr_name || ru.name }} {{ ru.usr_surname || ru.surname || '' }}
+                        </span>
+                        <small class="text-muted text-truncate font-monospace" style="font-size: 0.72rem;">
+                          {{ ru.usr_email || ru.email || '-' }}
+                        </small>
+                      </div>
+                    </div>
+
+                    <ng-container *ngIf="getRemoteUserMatchStatus(ru) as st">
+                      <!-- Ya vinculado a la empresa -->
+                      <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-20 px-2 py-1 small flex-shrink-0" 
+                            *ngIf="st.isLinked">
+                        ✓ Vinculado
+                      </span>
+
+                      <!-- Existe en ATS pero falta vincular a esta empresa -->
+                      <button class="btn btn-sm btn-outline-primary rounded-pill px-2.5 py-1 small fw-semibold flex-shrink-0"
+                              *ngIf="st.existsInSystem && !st.isLinked"
+                              (click)="quickAddUserRelation(st.systemUser.usr_uuid)">
+                        ＋ Vincular
+                      </button>
+
+                      <!-- No existe en ATS: Importar usuario a ATS y Vincular -->
+                      <button class="btn btn-sm btn-success rounded-pill px-2.5 py-1 small fw-semibold flex-shrink-0 shadow-sm"
+                              *ngIf="!st.existsInSystem"
+                              [disabled]="importingUserMap[ru.usr_email || ru.usr_uuid || ru.usr_name]"
+                              (click)="importAndLinkRemoteUser(ru)">
+                        <span class="spinner-border spinner-border-sm me-1" *ngIf="importingUserMap[ru.usr_email || ru.usr_uuid || ru.usr_name]"></span>
+                        📥 Importar y Vincular
+                      </button>
+                    </ng-container>
                   </div>
                 </div>
               </div>
