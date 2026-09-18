@@ -99,7 +99,15 @@ export class CompaniesService {
     return this.http.get<any>(`${environment.apiUrl}users`);
   }
 
+  public saveUser(userData: any): Observable<any> {
+    return this.http.post<any>(`${environment.apiUrl}user`, userData);
+  }
+
   public getRemoteCompaniesByApp(app_uuid: string): Observable<any> {
     return this.http.get<any>(`${environment.apiUrl}applications/${app_uuid}/remote-companies`);
+  }
+
+  public getRemoteUsersByApp(app_uuid: string): Observable<any> {
+    return this.http.get<any>(`${environment.apiUrl}applications/${app_uuid}/remote-users`);
   }
 }
