@@ -8,6 +8,11 @@ import { SystemEventsService, SystemEventItem } from '../../core/services/system
 import { SocketService } from '../../core/services/socket.service';
 import { Subscription } from 'rxjs';
 
+/**
+ * @description Componente del módulo de Auditoría, Seguridad y Telemetría en ATS.
+ * Administra el directorio de usuarios, la bitácora de accesos y autenticaciones (`UserAuthLogItem`)
+ * y el flujo de eventos del sistema (`SystemEventItem`) con recepción en tiempo real vía WebSockets.
+ */
 @Component({
   selector: 'app-audit-tab',
   standalone: true,
@@ -16,45 +21,77 @@ import { Subscription } from 'rxjs';
   styleUrl: './audit-tab.component.scss',
 })
 export class AuditTabComponent implements OnInit, OnDestroy {
+  /** @description Modo de vista activo: 'list' (paneles de auditoría) o 'edit' (edición de perfil de usuario). */
   public auditViewMode: 'list' | 'edit' = 'list';
   
   // Auditoría: Listado y Formulario
+  /** @description Listado de usuarios cargados para gobernanza de cuentas. */
   usersList: any[] = [];
+  /** @description Indicador de carga de usuarios. */
   loadingUsers = false;
+  /** @description Usuario seleccionado actualmente para edición. */
   selectedUser: any = null;
+  /** @description Formulario reactivo para modificación de perfil de usuario. */
   editForm!: FormGroup;
+  /** @description Bandera de envío del formulario de edición. */
   submitted = false;
+  /** @description Indicador de proceso de guardado. */
   loadingSave = false;
+  /** @description Mensaje de error para feedback visual. */
   errorMessage = '';
+  /** @description Mensaje de confirmación temporal. */
   successMessage = '';
 
+  /** @description Registros de auditoría de autenticación cargados. */
   public auditLogs: UserAuthLogItem[] = [];
+  /** @description Indicador de carga de logs de autenticación. */
   public loadingAuditLogs = false;
 
+  /** @description Sub-pestaña de logs activa: 'auth' (autenticaciones) o 'system' (eventos de sistema). */
   public activeLogsTab: 'auth' | 'system' = 'auth';
+  /** @description Registros de telemetría y eventos del sistema cargados. */
   public systemEvents: SystemEventItem[] = [];
+  /** @description Indicador de carga de eventos de sistema. */
   public loadingSystemEvents = false;
 
   // Variables de Paginación
+  /** @description Página activa para el listado de usuarios. */
   public usersPage = 1;
+  /** @description Cantidad de usuarios por página. */
   public usersPerPage = 10;
+  /** @description Total de usuarios en el sistema. */
   public usersTotal = 0;
+  /** @description Total de páginas computadas de usuarios. */
   public usersTotalPages = 1;
+  /** @description Índice inicial del rango visible de usuarios. */
   public usersShowingFrom = 0;
+  /** @description Índice final del rango visible de usuarios. */
   public usersShowingTo = 0;
 
+  /** @description Página activa para logs de autenticación. */
   public authLogsPage = 1;
+  /** @description Cantidad de logs de autenticación por página. */
   public authLogsPerPage = 10;
+  /** @description Total general de logs de autenticación. */
   public authLogsTotal = 0;
+  /** @description Total de páginas computadas de logs de autenticación. */
   public authLogsTotalPages = 1;
+  /** @description Índice inicial visible de logs de autenticación. */
   public authLogsShowingFrom = 0;
+  /** @description Índice final visible de logs de autenticación. */
   public authLogsShowingTo = 0;
 
+  /** @description Página activa para eventos de sistema. */
   public systemEventsPage = 1;
+  /** @description Cantidad de eventos de sistema por página. */
   public systemEventsPerPage = 10;
+  /** @description Total general de eventos de sistema. */
   public systemEventsTotal = 0;
+  /** @description Total de páginas computadas de eventos de sistema. */
   public systemEventsTotalPages = 1;
+  /** @description Índice inicial visible de eventos de sistema. */
   public systemEventsShowingFrom = 0;
+  /** @description Índice final visible de eventos de sistema. */
   public systemEventsShowingTo = 0;
 
   private socketSubs: Subscription[] = [];

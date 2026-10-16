@@ -6,22 +6,43 @@ import { ApplicationsService } from '../../core/services/applications.service';
 import { CompaniesService } from '../../core/services/companies.service';
 import { SubscriptionsService, SubscriptionItem } from '../../core/services/subscriptions.service';
 
+/**
+ * @description Estructura de presentación para las tarjetas de aplicación renderizadas en el Launcher.
+ */
 export interface LauncherApp {
+  /** @description Identificador mnemónico o código de la aplicación. */
   id: string;
+  /** @description UUID único de la aplicación. */
   app_uuid?: string;
+  /** @description Código corto de la aplicación (ej. ERP, CRM). */
   app_cod?: string;
+  /** @description Nombre comercial de la aplicación. */
   name: string;
+  /** @description Categoría o tipo de software (ej. Core, Logistics). */
   type: string;
+  /** @description Resumen descriptivo de la funcionalidad de la aplicación. */
   description: string;
+  /** @description Nombre de la base de datos remota del satélite. */
   dbName: string;
+  /** @description URL de destino donde se ejecuta la aplicación. */
   url: string;
+  /** @description Indica si el usuario o tenant activo cuenta con acceso y suscripción habilitada. */
   hasAccess: boolean;
+  /** @description Nombre del plan comercial contratado o indicación de acceso SysAdmin. */
   activePlanName?: string;
+  /** @description Fecha pactada para la próxima renovación de la suscripción. */
   renewsat?: string;
+  /** @description Color de fondo hexadecimal sugerido para la tarjeta. */
   bkColor?: string | null;
+  /** @description Color de tipografía sugerido para contraste en la tarjeta. */
   frColor?: string | null;
 }
 
+/**
+ * @description Componente del Lanzador (Launcher) de Aplicaciones Satélites.
+ * Reacciona dinámicamente a la empresa activa mediante Angular Signals, evalúa las suscripciones
+ * y despacha tokens Single Sign-On (SSO) al hacer clic sobre las tarjetas de aplicación autorizadas.
+ */
 @Component({
   selector: 'app-launcher-tab',
   standalone: true,
@@ -30,10 +51,24 @@ export interface LauncherApp {
   styleUrl: './launcher-tab.component.scss',
 })
 export class LauncherTabComponent implements OnInit {
+  /** @description Colección procesada de tarjetas de aplicaciones listas para renderizar. */
   public launcherApps: LauncherApp[] = [];
+  /** @description Suscripciones activas vinculadas al tenant o usuario actual. */
   public activeSubscriptions: SubscriptionItem[] = [];
+  /** @description Indicador de carga de datos para mostrar spinners en la grilla del launcher. */
   public loadingApps = false;
 
+  /**
+   * @description Constructor del Launcher. Configura un `effect()` reactivo para refrescar
+   * las aplicaciones automáticamente cada vez que el usuario conmuta la empresa activa en `CompaniesService`.
+   *
+   * @param _authService Servicio de autenticación para obtener el usuario y emitir tokens SSO.
+   * @param _companiesService Servicio de empresas que expone el Signal `activeCompany`.
+   * @param _applicationsService Servicio de catálogo de aplicaciones satélites.
+   * @param _subscriptionsService Servicio de verificación de suscripciones contratadas.
+   * @param router Router de Angular para redirecciones a la pantalla de suscripciones.
+   * @param cdr Detector de cambios de Angular.
+   */
   constructor(
     public _authService: AuthService,
     public _companiesService: CompaniesService,
@@ -49,10 +84,17 @@ export class LauncherTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Inicializa el componente ejecutando la primera carga de aplicaciones y suscripciones.
+   */
   ngOnInit(): void {
     this.loadApplicationsAndSubscriptions();
   }
 
+  /**
+   * @description Carga las suscripciones vigentes para el contexto activo (Empresa o Usuario particular)
+   * y posteriormente desencadena la consulta al catálogo de aplicaciones.
+   */
   public loadApplicationsAndSubscriptions(): void {
     this.loadingApps = true;
     this.cdr.detectChanges();
@@ -88,6 +130,11 @@ export class LauncherTabComponent implements OnInit {
     }
   }
 
+  /**
+   * @description Consulta el catálogo de aplicaciones y cruza cada ítem con las suscripciones activas
+   * para computar el estado de acceso (`hasAccess`), nombre del plan y colores visuales.
+   * @private
+   */
   private fetchAppsCatalog(): void {
     const user = this._authService.currentUser();
     const isSysAdmin = !!user?.usr_sysadmin;
@@ -136,6 +183,12 @@ export class LauncherTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Abre la aplicación satélite seleccionada. Si la app posee UUID, solicita un token SSO firmado
+   * y abre una pestaña nueva redirigiendo a `${app.url}/auth/sso?token=${ssoToken}` para iniciar sesión de forma transparente.
+   *
+   * @param app Objeto de la aplicación a iniciar.
+   */
   public launchApp(app: LauncherApp): void {
     if (!app.app_uuid) {
       window.open(app.url, '_blank');
@@ -159,6 +212,9 @@ export class LauncherTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Redirige al usuario hacia la pestaña de suscripciones para contratar planes en apps bloqueadas.
+   */
   public goToSubscriptions(): void {
     this.router.navigate(['/user/backoffice-suite/subscriptions']);
   }

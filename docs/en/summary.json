@@ -1,0 +1,38 @@
+[
+  {
+    "title": "1. General Architecture & ATS Ecosystem",
+    "file": "01-architecture-overview.md"
+  },
+  {
+    "title": "2. Authentication, Session & Security",
+    "file": "02-authentication-and-security.md"
+  },
+  {
+    "title": "3. Satellite Application Launcher",
+    "file": "03-application-launcher.md"
+  },
+  {
+    "title": "4. Global Company & Tenant Management",
+    "file": "04-company-and-tenant-management.md"
+  },
+  {
+    "title": "5. Satellite Integration & Import",
+    "file": "05-satellite-integration-and-import.md"
+  },
+  {
+    "title": "6. App Catalog, Settings & Maintenance",
+    "file": "06-application-catalog-and-settings.md"
+  },
+  {
+    "title": "7. Plans, Billing & Subscriptions",
+    "file": "07-plans-and-subscriptions.md"
+  },
+  {
+    "title": "8. Helpdesk & Support Tickets",
+    "file": "08-helpdesk-and-tickets.md"
+  },
+  {
+    "title": "9. Audit, Logs & Real-Time Events",
+    "file": "09-audit-and-system-events.md"
+  }
+]

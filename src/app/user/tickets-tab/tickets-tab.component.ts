@@ -7,6 +7,11 @@ import { ApplicationsService } from '../../core/services/applications.service';
 import { SocketService } from '../../core/services/socket.service';
 import { AuthService } from '../../core/services/auth.service';
 
+/**
+ * @description Componente de Mesa de Ayuda (Helpdesk) y Seguimiento de Tickets.
+ * Permite listar incidentes con filtros reactivos y paginación, redactar nuevos tickets
+ * con adjuntos serializados en Base64 y recibir actualizaciones colaborativas en tiempo real vía WebSockets.
+ */
 @Component({
   selector: 'app-tickets-tab',
   standalone: true,
@@ -16,34 +21,55 @@ import { AuthService } from '../../core/services/auth.service';
 })
 export class TicketsTabComponent implements OnInit, OnDestroy {
   // Estado de Tickets y Listados
+  /** @description Arreglo de tickets correspondientes a la página y filtros activos. */
   public tickets: any[] = [];
+  /** @description Catálogo de aplicaciones para el selector de sistema afectado. */
   public applications: any[] = [];
+  /** @description Indicador de carga de tickets. */
   public loadingTickets = false;
 
   // Estado de Paginación
+  /** @description Página actual de la consulta. */
   public page = 1;
+  /** @description Cantidad de tickets por página. */
   public perPage = 10;
+  /** @description Total general de tickets que cumplen el filtro. */
   public total = 0;
+  /** @description Total de páginas computadas. */
   public totalPages = 1;
+  /** @description Índice inicial del rango mostrado. */
   public showingFrom = 0;
+  /** @description Índice final del rango mostrado. */
   public showingTo = 0;
 
   // Filtros
+  /** @description Filtro por estado: OPEN, IN_PROGRESS, RESOLVED, CLOSED. */
   public selectedStatus = '';
+  /** @description Filtro por tipo: BUG, QUESTION, ENHANCEMENT. */
   public selectedType = '';
+  /** @description Filtro por aplicación satélite afectada. */
   public selectedAppUuid = '';
 
   // Formulario y Modales
+  /** @description Ticket seleccionado para visualización detallada o respuesta. */
   public selectedTicket: any = null;
+  /** @description Formulario reactivo para edición o respuesta de tickets. */
   public ticketForm!: FormGroup;
+  /** @description Indicador de guardado o envío de respuesta en progreso. */
   public submitting = false;
+  /** @description Mensaje de error para feedback visual. */
   public errorMessage = '';
+  /** @description Mensaje de confirmación temporal. */
   public successMessage = '';
+  /** @description URL en Base64 de la imagen activa en el modal de previsualización en pantalla completa. */
   public activePreviewImage: string | null = null;
 
   // Carga de Ticket
+  /** @description Modo de vista activo: 'list' (bandeja de entrada) o 'create' (nuevo ticket). */
   public ticketsViewMode: 'list' | 'create' = 'list';
+  /** @description Formulario reactivo para apertura de nuevos tickets de soporte. */
   public createForm!: FormGroup;
+  /** @description Colección de cadenas Base64 de imágenes adjuntadas al ticket. */
   public createBase64Images: string[] = [];
 
   private socketSubs: Subscription[] = [];

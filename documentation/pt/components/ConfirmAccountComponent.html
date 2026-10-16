@@ -1,0 +1,936 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ats-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/material.css">
+    
+<style id="compodoc-lang-custom-styles">
+  .compodoc-lang-container {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 15px;
+    margin-right: 15px;
+    z-index: 1050;
+  }
+  .compodoc-lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 28px 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: all 0.2s ease-in-out;
+  }
+  .compodoc-lang-select:hover {
+    border-color: #3b82f6;
+  }
+  body.dark .compodoc-lang-select,
+  [data-theme="dark"] .compodoc-lang-select {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  }
+</style>
+<script id="compodoc-lang-custom-script">
+  function onCompodocLanguageChange(event) {
+    var newLang = event.target.value;
+    if (!newLang) return;
+    localStorage.setItem('compodoc_lang', newLang);
+
+    var currentPath = window.location.pathname;
+    // Identificar el bloque /es/, /en/ o /pt/ en el path
+    var match = currentPath.match(/(.*?\/)(es|en|pt)(\/.*)?$/);
+    if (match) {
+      var basePath = match[1];
+      var restPath = match[3] || '/index.html';
+      window.location.href = basePath + newLang + restPath;
+    } else {
+      window.location.href = '../' + newLang + '/index.html';
+    }
+  }
+</script>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">ats-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Digite para pesquisar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  ConfirmAccountComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/auth/confirm-account/confirm-account.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+    <p class="comment">
+        <h3>Implementa</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-confirm-account</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./confirm-account.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./confirm-account.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./confirm-account.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>Nenhum resultado correspondente.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propriedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#status" >status</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#confirmToken" >confirmToken</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Construtor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(route: <a href="https://angular.dev/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>, authService: <a href="../injectables/AuthService.html" target="_self">AuthService</a>, router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="17" class="link-to-prism">src/app/auth/confirm-account/confirm-account.component.ts:17</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parâmetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nome</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>authService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/AuthService.html" target="_self" >AuthService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="confirmToken"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>confirmToken</b></span>
+                        <a href="#confirmToken"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>confirmToken(token: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="44"
+                                    class="link-to-prism">src/app/auth/confirm-account/confirm-account.component.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>token</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="25"
+                                    class="link-to-prism">src/app/auth/confirm-account/confirm-account.component.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propriedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="17" class="link-to-prism">src/app/auth/confirm-account/confirm-account.component.ts:17</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="status"></a>
+                    <span class="name">
+                        <span ><b>status</b></span>
+                        <a href="#status"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>&quot;loading&quot; | &quot;success&quot; | &quot;error&quot;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;loading&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="16" class="link-to-prism">src/app/auth/confirm-account/confirm-account.component.ts:16</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { ActivatedRoute, Router, RouterModule } from &#x27;@angular/router&#x27;;
+import { AuthService } from &#x27;../../core/services/auth.service&#x27;;
+
+@Component({
+  selector: &#x27;app-confirm-account&#x27;,
+  imports: [
+    CommonModule,
+    RouterModule
+  ],
+  templateUrl: &#x27;./confirm-account.component.html&#x27;,
+  styleUrl: &#x27;./confirm-account.component.scss&#x27;
+})
+export class ConfirmAccountComponent implements OnInit {
+  status: &#x27;loading&#x27; | &#x27;success&#x27; | &#x27;error&#x27; &#x3D; &#x27;loading&#x27;;
+  errorMessage &#x3D; &#x27;&#x27;;
+
+  constructor(
+    private route: ActivatedRoute,
+    private authService: AuthService,
+    private router: Router
+  ) {}
+
+  ngOnInit(): void {
+    this.route.params.subscribe(params &#x3D;&gt; {
+      let token &#x3D; params[&#x27;usr_ConfirmationToken&#x27;] || params[&#x27;token&#x27;];
+      if (token) {
+        this.confirmToken(token);
+      } else {
+        this.route.queryParams.subscribe(qParams &#x3D;&gt; {
+          token &#x3D; qParams[&#x27;usr_ConfirmationToken&#x27;] || qParams[&#x27;token&#x27;];
+          if (!token) {
+            this.status &#x3D; &#x27;error&#x27;;
+            this.errorMessage &#x3D; &#x27;El token de confirmación no fue proporcionado en la dirección web.&#x27;;
+            return;
+          }
+          this.confirmToken(token);
+        });
+      }
+    });
+  }
+
+  private confirmToken(token: string): void {
+    this.status &#x3D; &#x27;loading&#x27;;
+    this.authService.confirmAccount(token).subscribe({
+      next: (response) &#x3D;&gt; {
+        this.status &#x3D; &#x27;success&#x27;;
+      },
+      error: (error) &#x3D;&gt; {
+        this.status &#x3D; &#x27;error&#x27;;
+        this.errorMessage &#x3D; error.error?.error || error.error?.message || &#x27;El token de confirmación es inválido o ha expirado.&#x27;;
+      }
+    });
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;d-flex align-items-center justify-content-center min-vh-100 p-3 bg-light bg-opacity-25&quot; style&#x3D;&quot;background-color: #F8FAFC;&quot;&gt;
+  
+  &lt;div class&#x3D;&quot;card border-0 shadow-lg rounded-4 overflow-hidden w-100&quot; style&#x3D;&quot;max-width: 480px;&quot;&gt;
+    
+    &lt;div class&#x3D;&quot;card-body p-4 p-md-5 text-center&quot;&gt;
+      
+      &lt;!-- Logo central de ATS --&gt;
+      &lt;svg class&#x3D;&quot;mb-4 cursor-pointer&quot; routerLink&#x3D;&quot;/public/home&quot; width&#x3D;&quot;45&quot; height&#x3D;&quot;45&quot; viewBox&#x3D;&quot;0 0 100 100&quot; fill&#x3D;&quot;none&quot; xmlns&#x3D;&quot;http://www.w3.org/2000/svg&quot;&gt;
+        &lt;polygon points&#x3D;&quot;50,15 15,75 85,75&quot; stroke&#x3D;&quot;#0A2540&quot; stroke-width&#x3D;&quot;6&quot; stroke-linejoin&#x3D;&quot;round&quot;/&gt;
+        &lt;circle cx&#x3D;&quot;50&quot; cy&#x3D;&quot;15&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+        &lt;circle cx&#x3D;&quot;15&quot; cy&#x3D;&quot;75&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+        &lt;circle cx&#x3D;&quot;85&quot; cy&#x3D;&quot;75&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+        &lt;circle cx&#x3D;&quot;50&quot; cy&#x3D;&quot;55&quot; r&#x3D;&quot;14&quot; fill&#x3D;&quot;#0A2540&quot;/&gt;
+      &lt;/svg&gt;
+
+      &lt;!-- Estado: Cargando --&gt;
+      &lt;div *ngIf&#x3D;&quot;status &#x3D;&#x3D;&#x3D; &#x27;loading&#x27;&quot; class&#x3D;&quot;animate-fade-in py-4&quot;&gt;
+        &lt;div class&#x3D;&quot;spinner-border text-primary mb-4&quot; style&#x3D;&quot;width: 3rem; height: 3rem; color: #0A2540 !important;&quot; role&#x3D;&quot;status&quot;&gt;
+          &lt;span class&#x3D;&quot;visually-hidden&quot;&gt;Procesando...&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;h2 class&#x3D;&quot;h4 fw-extrabold mb-2&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;Verificando tu cuenta&lt;/h2&gt;
+        &lt;p class&#x3D;&quot;text-muted small px-3&quot;&gt;Estamos validando tu token de confirmación de correo. Por favor, aguardá un momento.&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Estado: Éxito --&gt;
+      &lt;div *ngIf&#x3D;&quot;status &#x3D;&#x3D;&#x3D; &#x27;success&#x27;&quot; class&#x3D;&quot;animate-fade-in py-3&quot;&gt;
+        &lt;!-- Checkmark animado --&gt;
+        &lt;div class&#x3D;&quot;mb-4 d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10&quot; style&#x3D;&quot;width: 72px; height: 72px;&quot;&gt;
+          &lt;svg class&#x3D;&quot;text-success animate-scale-up&quot; width&#x3D;&quot;36&quot; height&#x3D;&quot;36&quot; fill&#x3D;&quot;none&quot; viewBox&#x3D;&quot;0 0 24 24&quot; stroke&#x3D;&quot;currentColor&quot; stroke-width&#x3D;&quot;3&quot;&gt;
+            &lt;path stroke-linecap&#x3D;&quot;round&quot; stroke-linejoin&#x3D;&quot;round&quot; d&#x3D;&quot;M5 13l4 4L19 7&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;h2 class&#x3D;&quot;h4 fw-extrabold mb-2 text-success&quot;&gt;¡Cuenta Confirmada!&lt;/h2&gt;
+        &lt;p class&#x3D;&quot;text-muted small px-2 mb-4&quot;&gt;Tu cuenta de usuario ha sido verificada de forma exitosa. Ya podés acceder a todas tus plataformas.&lt;/p&gt;
+        
+        &lt;button routerLink&#x3D;&quot;/auth/login&quot; class&#x3D;&quot;btn text-white w-100 py-2.5 fw-semibold rounded-3 shadow hover-btn-cyan&quot; style&#x3D;&quot;background-color: #0A2540;&quot;&gt;
+          Iniciar Sesión
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Estado: Error --&gt;
+      &lt;div *ngIf&#x3D;&quot;status &#x3D;&#x3D;&#x3D; &#x27;error&#x27;&quot; class&#x3D;&quot;animate-fade-in py-3&quot;&gt;
+        &lt;!-- Cruz de error --&gt;
+        &lt;div class&#x3D;&quot;mb-4 d-inline-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10&quot; style&#x3D;&quot;width: 72px; height: 72px;&quot;&gt;
+          &lt;svg class&#x3D;&quot;text-danger animate-scale-up&quot; width&#x3D;&quot;36&quot; height&#x3D;&quot;36&quot; fill&#x3D;&quot;none&quot; viewBox&#x3D;&quot;0 0 24 24&quot; stroke&#x3D;&quot;currentColor&quot; stroke-width&#x3D;&quot;3&quot;&gt;
+            &lt;path stroke-linecap&#x3D;&quot;round&quot; stroke-linejoin&#x3D;&quot;round&quot; d&#x3D;&quot;M6 18L18 6M6 6l12 12&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;h2 class&#x3D;&quot;h4 fw-extrabold mb-2 text-danger&quot;&gt;Error de Confirmación&lt;/h2&gt;
+        &lt;p class&#x3D;&quot;text-muted small px-2 mb-4&quot;&gt;{{ errorMessage }}&lt;/p&gt;
+        
+        &lt;div class&#x3D;&quot;d-flex flex-column gap-2&quot;&gt;
+          &lt;button routerLink&#x3D;&quot;/auth/register&quot; class&#x3D;&quot;btn text-white w-100 py-2.5 fw-semibold rounded-3 shadow hover-btn-cyan&quot; style&#x3D;&quot;background-color: #0A2540;&quot;&gt;
+            Volver a Registrarse
+          &lt;/button&gt;
+          &lt;a routerLink&#x3D;&quot;/public/home&quot; class&#x3D;&quot;small text-decoration-none fw-semibold link-muted mt-2&quot; style&#x3D;&quot;color: #64748B;&quot;&gt;
+            Ir al Inicio
+          &lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./confirm-account.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">/* Botón con el acento celeste de la marca */
+.hover-btn-cyan {
+  transition: all 0.25s ease-in-out;
+  
+  &amp;:hover:not(:disabled) {
+    background-color: #00E5FF !important;
+    color: #0A2540 !important;
+    border-color: #00E5FF !important;
+  }
+}
+
+/* Link secundario con efecto hover */
+.link-muted:hover {
+  color: #0A2540 !important;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-scale-up {
+  animation: scaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento HTML</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento HTML com diretiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="d-flex align-items-center justify-content-center min-vh-100 p-3 bg-light bg-opacity-25" style="background-color: #F8FAFC;">    <div class="card border-0 shadow-lg rounded-4 overflow-hidden w-100" style="max-width: 480px;">        <div class="card-body p-4 p-md-5 text-center">            <!-- Logo central de ATS -->      <svg class="mb-4 cursor-pointer" routerLink="/public/home" width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">        <polygon points="50,15 15,75 85,75" stroke="#0A2540" stroke-width="6" stroke-linejoin="round"/>        <circle cx="50" cy="15" r="5" fill="#00E5FF"/>        <circle cx="15" cy="75" r="5" fill="#00E5FF"/>        <circle cx="85" cy="75" r="5" fill="#00E5FF"/>        <circle cx="50" cy="55" r="14" fill="#0A2540"/>      </svg>      <!-- Estado: Cargando -->      <div *ngIf="status === \'loading\'" class="animate-fade-in py-4">        <div class="spinner-border text-primary mb-4" style="width: 3rem; height: 3rem; color: #0A2540 !important;" role="status">          <span class="visually-hidden">Procesando...</span>        </div>        <h2 class="h4 fw-extrabold mb-2" style="color: #0A2540;">Verificando tu cuenta</h2>        <p class="text-muted small px-3">Estamos validando tu token de confirmación de correo. Por favor, aguardá un momento.</p>      </div>      <!-- Estado: Éxito -->      <div *ngIf="status === \'success\'" class="animate-fade-in py-3">        <!-- Checkmark animado -->        <div class="mb-4 d-inline-flex align-items-center justify-content-center rounded-circle bg-success bg-opacity-10" style="width: 72px; height: 72px;">          <svg class="text-success animate-scale-up" width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />          </svg>        </div>        <h2 class="h4 fw-extrabold mb-2 text-success">¡Cuenta Confirmada!</h2>        <p class="text-muted small px-2 mb-4">Tu cuenta de usuario ha sido verificada de forma exitosa. Ya podés acceder a todas tus plataformas.</p>                <button routerLink="/auth/login" class="btn text-white w-100 py-2.5 fw-semibold rounded-3 shadow hover-btn-cyan" style="background-color: #0A2540;">          Iniciar Sesión        </button>      </div>      <!-- Estado: Error -->      <div *ngIf="status === \'error\'" class="animate-fade-in py-3">        <!-- Cruz de error -->        <div class="mb-4 d-inline-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10" style="width: 72px; height: 72px;">          <svg class="text-danger animate-scale-up" width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />          </svg>        </div>        <h2 class="h4 fw-extrabold mb-2 text-danger">Error de Confirmación</h2>        <p class="text-muted small px-2 mb-4">{{ errorMessage }}</p>                <div class="d-flex flex-column gap-2">          <button routerLink="/auth/register" class="btn text-white w-100 py-2.5 fw-semibold rounded-3 shadow hover-btn-cyan" style="background-color: #0A2540;">            Volver a Registrarse          </button>          <a routerLink="/public/home" class="small text-decoration-none fw-semibold link-muted mt-2" style="color: #64748B;">            Ir al Inicio          </a>        </div>      </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'ApplicationMaintenanceTabComponent', 'selector': 'app-application-maintenance-tab'},{'name': 'ApplicationSettingsTabComponent', 'selector': 'app-application-settings-tab'},{'name': 'ApplicationsTabComponent', 'selector': 'app-applications-tab'},{'name': 'AuditTabComponent', 'selector': 'app-audit-tab'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'BackofficeSuiteComponent', 'selector': 'app-backoffice-suite'},{'name': 'CompaniesTabComponent', 'selector': 'app-companies-tab'},{'name': 'ConfirmAccountComponent', 'selector': 'app-confirm-account'},{'name': 'ForgotPasswordComponent', 'selector': 'app-forgot-password'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LauncherTabComponent', 'selector': 'app-launcher-tab'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PublicLayoutComponent', 'selector': 'app-public-layout'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResetPasswordComponent', 'selector': 'app-reset-password'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'SubscriptionsTabComponent', 'selector': 'app-subscriptions-tab'},{'name': 'SupportWidgetComponent', 'selector': 'app-support-widget'},{'name': 'TicketsTabComponent', 'selector': 'app-tickets-tab'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ConfirmAccountComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> resultados correspondentes "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">Nenhum resultado correspondente "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ConfirmAccountComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

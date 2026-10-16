@@ -4,6 +4,11 @@ import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angula
 import { RouterModule, Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 
+/**
+ * @description Componente de inicio de sesión de ATS.
+ * Permite la autenticación con credenciales locales o la generación y delegación
+ * de tokens Single Sign-On (SSO) cuando se accede con parámetros de redirección hacia aplicaciones satélites.
+ */
 @Component({
   selector: 'app-login',
   imports: [
@@ -15,11 +20,22 @@ import { AuthService } from '../../core/services/auth.service';
   styleUrl: './login.component.scss'
 })
 export class LoginComponent implements OnInit {
+  /** @description Formulario reactivo para captura y validación de credenciales. */
   loginForm!: FormGroup;
+  /** @description Indica si el formulario fue enviado para activar mensajes de validación. */
   submitted = false;
+  /** @description Mensaje de error retornado por la API o generado por validaciones locales. */
   errorMessage = '';
+  /** @description Indicador de carga durante la autenticación para mostrar spinner y bloquear botón. */
   loading = false;
 
+  /**
+   * @description Constructor del componente de login.
+   * @param fb Constructor de formularios FormBuilder.
+   * @param authService Servicio central de autenticación y SSO.
+   * @param router Enrutador de Angular para navegación post-login.
+   * @param route Instantánea de la ruta activa para capturar query params (redirect, app_cod).
+   */
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
@@ -27,10 +43,17 @@ export class LoginComponent implements OnInit {
     private route: ActivatedRoute
   ) {}
 
+  /**
+   * @description Inicializa el formulario al cargar el componente.
+   */
   ngOnInit(): void {
     this.initForm();
   }
 
+  /**
+   * @description Define la estructura y reglas de validación del formulario reactivo de login.
+   * @private
+   */
   private initForm(): void {
     this.loginForm = this.fb.group({
       usr_user: ['', [Validators.required]],
@@ -38,6 +61,11 @@ export class LoginComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Procesa el envío del formulario de login.
+   * Si existen parámetros `redirect` y `app_cod`, resuelve el SSO satélite y redirige al usuario;
+   * de lo contrario, navega hacia el backoffice suite (`/user/backoffice-suite`).
+   */
   public onSubmit(): void {
     this.submitted = true;
     this.errorMessage = '';
@@ -89,7 +117,7 @@ export class LoginComponent implements OnInit {
           });
         } else {
           this.loading = false;
-          // Redirigir a la landing page o al dashboard tras un login exitoso
+          // Redirigir al dashboard tras un login exitoso
           this.router.navigate(['/user/backoffice-suite']);
         }
       },

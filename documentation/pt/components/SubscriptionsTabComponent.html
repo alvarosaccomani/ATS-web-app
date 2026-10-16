@@ -1,0 +1,2208 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ats-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/material.css">
+    
+<style id="compodoc-lang-custom-styles">
+  .compodoc-lang-container {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 15px;
+    margin-right: 15px;
+    z-index: 1050;
+  }
+  .compodoc-lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 28px 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: all 0.2s ease-in-out;
+  }
+  .compodoc-lang-select:hover {
+    border-color: #3b82f6;
+  }
+  body.dark .compodoc-lang-select,
+  [data-theme="dark"] .compodoc-lang-select {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  }
+</style>
+<script id="compodoc-lang-custom-script">
+  function onCompodocLanguageChange(event) {
+    var newLang = event.target.value;
+    if (!newLang) return;
+    localStorage.setItem('compodoc_lang', newLang);
+
+    var currentPath = window.location.pathname;
+    // Identificar el bloque /es/, /en/ o /pt/ en el path
+    var match = currentPath.match(/(.*?\/)(es|en|pt)(\/.*)?$/);
+    if (match) {
+      var basePath = match[1];
+      var restPath = match[3] || '/index.html';
+      window.location.href = basePath + newLang + restPath;
+    } else {
+      window.location.href = '../' + newLang + '/index.html';
+    }
+  }
+</script>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">ats-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Digite para pesquisar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  SubscriptionsTabComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/user/subscriptions-tab/subscriptions-tab.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Descrição</h3>
+    </p>
+    <p class="comment">
+        <p>Componente para la administración de suscripciones, renovaciones y facturación en ATS.
+Reacciona al cambio de empresa activa (Tenant) mediante Angular Signals, permitiendo la contratación
+de nuevos módulos satélites, conmutación de débitos automáticos y visualización del libro de transacciones.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implementa</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Exemplo</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-subscriptions-tab</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./subscriptions-tab.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./subscriptions-tab.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./subscriptions-tab.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>Nenhum resultado correspondente.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propriedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#_authService" >_authService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#_companiesService" >_companiesService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#activeSubscriptions" >activeSubscriptions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#applicationsList" >applicationsList</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#availablePlans" >availablePlans</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadingApps" >loadingApps</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadingPlans" >loadingPlans</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadingSubscribe" >loadingSubscribe</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadingSubscriptions" >loadingSubscriptions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadingTransactions" >loadingTransactions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#subscribeError" >subscribeError</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#subscribeForm" >subscribeForm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#subscribeModalOpen" >subscribeModalOpen</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#subscribeSuccess" >subscribeSuccess</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#userTransactions" >userTransactions</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#closeSubscribeModal" >closeSubscribeModal</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#initSubscribeForm" >initSubscribeForm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadApplications" >loadApplications</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadSubscriptions" >loadSubscriptions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadTransactions" >loadTransactions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onAppChange" >onAppChange</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#openSubscribeModal" >openSubscribeModal</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#submitSubscription" >submitSubscription</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Construtor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_authService: <a href="../injectables/AuthService.html" target="_self">AuthService</a>, _companiesService: <a href="../injectables/CompaniesService.html" target="_self">CompaniesService</a>, _subscriptionsService: <a href="../injectables/SubscriptionsService.html" target="_self">SubscriptionsService</a>, _transactionsService: <a href="../injectables/TransactionsService.html" target="_self">TransactionsService</a>, _applicationsService: <a href="../injectables/ApplicationsService.html" target="_self">ApplicationsService</a>, _plansService: <a href="../injectables/PlansService.html" target="_self">PlansService</a>, fb: <a href="https://angular.dev/api/forms/FormBuilder" target="_blank">FormBuilder</a>, route: <a href="https://angular.dev/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>, cdr: <a href="https://angular.dev/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="53" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:53</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parâmetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nome</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_authService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/AuthService.html" target="_self" >AuthService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_companiesService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CompaniesService.html" target="_self" >CompaniesService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_subscriptionsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SubscriptionsService.html" target="_self" >SubscriptionsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_transactionsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/TransactionsService.html" target="_self" >TransactionsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_applicationsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ApplicationsService.html" target="_self" >ApplicationsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_plansService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/PlansService.html" target="_self" >PlansService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>fb</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/forms/FormBuilder" target="_blank" >FormBuilder</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="closeSubscribeModal"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>closeSubscribeModal</b></span>
+                        <a href="#closeSubscribeModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>closeSubscribeModal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="120"
+                                    class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:120</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initSubscribeForm"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>initSubscribeForm</b></span>
+                        <a href="#initSubscribeForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>initSubscribeForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="94"
+                                    class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:94</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadApplications"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadApplications</b></span>
+                        <a href="#loadApplications"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadApplications()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="125"
+                                    class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:125</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadSubscriptions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadSubscriptions</b></span>
+                        <a href="#loadSubscriptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadSubscriptions()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="208"
+                                    class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:208</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadTransactions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadTransactions</b></span>
+                        <a href="#loadTransactions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadTransactions()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="244"
+                                    class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:244</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="76"
+                                    class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:76</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onAppChange"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onAppChange</b></span>
+                        <a href="#onAppChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onAppChange(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="141"
+                                    class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:141</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openSubscribeModal"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>openSubscribeModal</b></span>
+                        <a href="#openSubscribeModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>openSubscribeModal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="104"
+                                    class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:104</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submitSubscription"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>submitSubscription</b></span>
+                        <a href="#submitSubscription"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>submitSubscription()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="165"
+                                    class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:165</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propriedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_authService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>_authService</b></span>
+                        <a href="#_authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../injectables/AuthService.html" target="_self" >AuthService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="56" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:56</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_companiesService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>_companiesService</b></span>
+                        <a href="#_companiesService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../injectables/CompaniesService.html" target="_self" >CompaniesService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="57" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="activeSubscriptions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>activeSubscriptions</b></span>
+                        <a href="#activeSubscriptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/SubscriptionItem.html" target="_self" >SubscriptionItem[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="27" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Listado de suscripciones activas del tenant o usuario en sesión.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="applicationsList"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>applicationsList</b></span>
+                        <a href="#applicationsList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="41" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Aplicaciones habilitadas para contratación.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="availablePlans"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>availablePlans</b></span>
+                        <a href="#availablePlans"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="43" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Planes comerciales disponibles para la aplicación seleccionada.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadingApps"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadingApps</b></span>
+                        <a href="#loadingApps"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="45" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:45</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicador de carga de aplicaciones.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadingPlans"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadingPlans</b></span>
+                        <a href="#loadingPlans"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="47" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:47</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicador de carga de planes.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadingSubscribe"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadingSubscribe</b></span>
+                        <a href="#loadingSubscribe"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="49" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicador de procesamiento del pago/suscripción.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadingSubscriptions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadingSubscriptions</b></span>
+                        <a href="#loadingSubscriptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="29" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicador de carga de suscripciones.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadingTransactions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadingTransactions</b></span>
+                        <a href="#loadingTransactions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="33" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicador de carga de transacciones.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="subscribeError"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>subscribeError</b></span>
+                        <a href="#subscribeError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="51" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:51</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Mensaje de error para el modal de suscripción.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="subscribeForm"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>subscribeForm</b></span>
+                        <a href="#subscribeForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://angular.dev/api/forms/FormGroup" target="_blank" >FormGroup</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="39" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Formulario reactivo para alta y pago de suscripción.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="subscribeModalOpen"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>subscribeModalOpen</b></span>
+                        <a href="#subscribeModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="37" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:37</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Controla la visibilidad del modal de contratación de planes.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="subscribeSuccess"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>subscribeSuccess</b></span>
+                        <a href="#subscribeSuccess"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="53" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:53</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Mensaje de confirmación de contratación exitosa.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userTransactions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>userTransactions</b></span>
+                        <a href="#userTransactions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/TransactionItem.html" target="_self" >TransactionItem[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="31" class="link-to-prism">src/app/user/subscriptions-tab/subscriptions-tab.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Historial de movimientos financieros y pagos del suscriptor.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef, effect } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from &#x27;@angular/forms&#x27;;
+import { AuthService } from &#x27;../../core/services/auth.service&#x27;;
+import { CompaniesService } from &#x27;../../core/services/companies.service&#x27;;
+import { SubscriptionsService, SubscriptionItem } from &#x27;../../core/services/subscriptions.service&#x27;;
+import { TransactionsService, TransactionItem } from &#x27;../../core/services/transactions.service&#x27;;
+import { ApplicationsService } from &#x27;../../core/services/applications.service&#x27;;
+import { PlansService } from &#x27;../../core/services/plans.service&#x27;;
+
+import { ActivatedRoute } from &#x27;@angular/router&#x27;;
+
+/**
+ * @description Componente para la administración de suscripciones, renovaciones y facturación en ATS.
+ * Reacciona al cambio de empresa activa (Tenant) mediante Angular Signals, permitiendo la contratación
+ * de nuevos módulos satélites, conmutación de débitos automáticos y visualización del libro de transacciones.
+ */
+@Component({
+  selector: &#x27;app-subscriptions-tab&#x27;,
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule],
+  templateUrl: &#x27;./subscriptions-tab.component.html&#x27;,
+  styleUrl: &#x27;./subscriptions-tab.component.scss&#x27;,
+})
+export class SubscriptionsTabComponent implements OnInit {
+  /** @description Listado de suscripciones activas del tenant o usuario en sesión. */
+  public activeSubscriptions: SubscriptionItem[] &#x3D; [];
+  /** @description Indicador de carga de suscripciones. */
+  public loadingSubscriptions &#x3D; false;
+  /** @description Historial de movimientos financieros y pagos del suscriptor. */
+  public userTransactions: TransactionItem[] &#x3D; [];
+  /** @description Indicador de carga de transacciones. */
+  public loadingTransactions &#x3D; false;
+
+  // Propiedades para Modal de Alta de Suscripción
+  /** @description Controla la visibilidad del modal de contratación de planes. */
+  public subscribeModalOpen &#x3D; false;
+  /** @description Formulario reactivo para alta y pago de suscripción. */
+  public subscribeForm!: FormGroup;
+  /** @description Aplicaciones habilitadas para contratación. */
+  public applicationsList: any[] &#x3D; [];
+  /** @description Planes comerciales disponibles para la aplicación seleccionada. */
+  public availablePlans: any[] &#x3D; [];
+  /** @description Indicador de carga de aplicaciones. */
+  public loadingApps &#x3D; false;
+  /** @description Indicador de carga de planes. */
+  public loadingPlans &#x3D; false;
+  /** @description Indicador de procesamiento del pago/suscripción. */
+  public loadingSubscribe &#x3D; false;
+  /** @description Mensaje de error para el modal de suscripción. */
+  public subscribeError &#x3D; &#x27;&#x27;;
+  /** @description Mensaje de confirmación de contratación exitosa. */
+  public subscribeSuccess &#x3D; &#x27;&#x27;;
+
+  constructor(
+    public _authService: AuthService,
+    public _companiesService: CompaniesService,
+    private _subscriptionsService: SubscriptionsService,
+    private _transactionsService: TransactionsService,
+    private _applicationsService: ApplicationsService,
+    private _plansService: PlansService,
+    private fb: FormBuilder,
+    private route: ActivatedRoute,
+    private cdr: ChangeDetectorRef
+  ) {
+    this.initSubscribeForm();
+
+    // Escuchar cambios reactivos en la empresa activa usando Angular Signals
+    effect(() &#x3D;&gt; {
+      const activeCmp &#x3D; this._companiesService.activeCompany();
+      this.loadSubscriptions();
+      this.loadTransactions();
+    });
+  }
+
+  ngOnInit(): void {
+    this.route.queryParams.subscribe(params &#x3D;&gt; {
+      const targetCmpUuid &#x3D; params[&#x27;cmp_uuid&#x27;];
+      if (targetCmpUuid) {
+        this._companiesService.getCompanyById(targetCmpUuid).subscribe({
+          next: (res: any) &#x3D;&gt; {
+            if (res.success &amp;&amp; res.data) {
+              this._companiesService.setActiveCompany(res.data);
+            }
+          }
+        });
+      }
+    });
+
+    this.loadSubscriptions();
+    this.loadTransactions();
+  }
+
+  private initSubscribeForm(): void {
+    const activeCmp &#x3D; this._companiesService.activeCompany();
+    this.subscribeForm &#x3D; this.fb.group({
+      app_uuid: [&#x27;&#x27;, [Validators.required]],
+      pla_uuid: [&#x27;&#x27;, [Validators.required]],
+      cmp_uuid: [activeCmp?.cmp_uuid || &#x27;&#x27;, [Validators.required]],
+      subscriber_type: [&#x27;COMPANY&#x27;, [Validators.required]]
+    });
+  }
+
+  public openSubscribeModal(): void {
+    this.subscribeModalOpen &#x3D; true;
+    this.subscribeError &#x3D; &#x27;&#x27;;
+    this.subscribeSuccess &#x3D; &#x27;&#x27;;
+    const activeCmp &#x3D; this._companiesService.activeCompany();
+    this.subscribeForm.reset({
+      app_uuid: &#x27;&#x27;,
+      pla_uuid: &#x27;&#x27;,
+      cmp_uuid: activeCmp?.cmp_uuid || &#x27;&#x27;,
+      subscriber_type: &#x27;COMPANY&#x27;
+    });
+    this.availablePlans &#x3D; [];
+    this.loadApplications();
+    this.cdr.detectChanges();
+  }
+
+  public closeSubscribeModal(): void {
+    this.subscribeModalOpen &#x3D; false;
+    this.cdr.detectChanges();
+  }
+
+  public loadApplications(): void {
+    this.loadingApps &#x3D; true;
+    this.cdr.detectChanges();
+    this._applicationsService.getApplications().subscribe({
+      next: (res: any) &#x3D;&gt; {
+        this.loadingApps &#x3D; false;
+        this.applicationsList &#x3D; (res.data || []).filter((app: any) &#x3D;&gt; app.app_active);
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; {
+        this.loadingApps &#x3D; false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  public onAppChange(event: any): void {
+    const selectedAppUuid &#x3D; event.target.value;
+    const selectedApp &#x3D; this.applicationsList.find(a &#x3D;&gt; a.app_uuid &#x3D;&#x3D;&#x3D; selectedAppUuid);
+    this.availablePlans &#x3D; [];
+    this.subscribeForm.patchValue({ pla_uuid: &#x27;&#x27; });
+
+    if (selectedApp?.app_cod) {
+      this.loadingPlans &#x3D; true;
+      this.cdr.detectChanges();
+      this._plansService.getPlansByAppCod(selectedApp.app_cod).subscribe({
+        next: (res: any) &#x3D;&gt; {
+          this.loadingPlans &#x3D; false;
+          const currentType &#x3D; this.subscribeForm.get(&#x27;subscriber_type&#x27;)?.value || &#x27;COMPANY&#x27;;
+          this.availablePlans &#x3D; (res.data || []).filter((p: any) &#x3D;&gt; p.pla_active &amp;&amp; (!p.pla_subscribertype || p.pla_subscribertype &#x3D;&#x3D;&#x3D; currentType));
+          this.cdr.detectChanges();
+        },
+        error: () &#x3D;&gt; {
+          this.loadingPlans &#x3D; false;
+          this.cdr.detectChanges();
+        }
+      });
+    }
+  }
+
+  public submitSubscription(): void {
+    this.subscribeError &#x3D; &#x27;&#x27;;
+    this.subscribeSuccess &#x3D; &#x27;&#x27;;
+
+    if (this.subscribeForm.invalid) {
+      return;
+    }
+
+    this.loadingSubscribe &#x3D; true;
+    this.cdr.detectChanges();
+
+    const formVal &#x3D; this.subscribeForm.value;
+    const selectedApp &#x3D; this.applicationsList.find(a &#x3D;&gt; a.app_uuid &#x3D;&#x3D;&#x3D; formVal.app_uuid);
+
+    if (selectedApp?.app_cod) {
+      this._subscriptionsService.subscribeNatively({
+        app_cod: selectedApp.app_cod,
+        pla_uuid: formVal.pla_uuid,
+        subscriber_type: formVal.subscriber_type,
+        subscriber_id: formVal.cmp_uuid
+      }).subscribe({
+        next: () &#x3D;&gt; {
+          this.loadingSubscribe &#x3D; false;
+          this.subscribeSuccess &#x3D; &#x27;Suscripción dada de alta exitosamente.&#x27;;
+          this.loadSubscriptions();
+          this.cdr.detectChanges();
+          setTimeout(() &#x3D;&gt; {
+            this.closeSubscribeModal();
+          }, 1200);
+        },
+        error: (err: any) &#x3D;&gt; {
+          this.loadingSubscribe &#x3D; false;
+          this.subscribeError &#x3D; err.error?.message || &#x27;Error al procesar la suscripción.&#x27;;
+          this.cdr.detectChanges();
+        }
+      });
+    } else {
+      this.loadingSubscribe &#x3D; false;
+      this.subscribeError &#x3D; &#x27;Aplicación no válida.&#x27;;
+      this.cdr.detectChanges();
+    }
+  }
+
+  public loadSubscriptions(): void {
+    this.loadingSubscriptions &#x3D; true;
+    this.cdr.detectChanges();
+    const activeCmp &#x3D; this._companiesService.activeCompany();
+    const user &#x3D; this._authService.currentUser();
+
+    if (activeCmp?.cmp_uuid) {
+      this._subscriptionsService.getSubscriptionsBySubscriber(&#x27;COMPANY&#x27;, activeCmp.cmp_uuid).subscribe({
+        next: (response: any) &#x3D;&gt; {
+          this.loadingSubscriptions &#x3D; false;
+          this.activeSubscriptions &#x3D; response.data || [];
+          this.cdr.detectChanges();
+        },
+        error: () &#x3D;&gt; {
+          this.loadingSubscriptions &#x3D; false;
+          this.cdr.detectChanges();
+        }
+      });
+    } else if (user?.usr_uuid) {
+      this._subscriptionsService.getSubscriptionsBySubscriber(&#x27;USER&#x27;, user.usr_uuid).subscribe({
+        next: (response: any) &#x3D;&gt; {
+          this.loadingSubscriptions &#x3D; false;
+          this.activeSubscriptions &#x3D; response.data || [];
+          this.cdr.detectChanges();
+        },
+        error: () &#x3D;&gt; {
+          this.loadingSubscriptions &#x3D; false;
+          this.cdr.detectChanges();
+        }
+      });
+    } else {
+      this.loadingSubscriptions &#x3D; false;
+      this.cdr.detectChanges();
+    }
+  }
+
+  public loadTransactions(): void {
+    this.loadingTransactions &#x3D; true;
+    this.cdr.detectChanges();
+    const activeCmp &#x3D; this._companiesService.activeCompany();
+    const user &#x3D; this._authService.currentUser();
+
+    if (activeCmp?.cmp_uuid) {
+      this._transactionsService.getTransactionsBySubscriber(&#x27;COMPANY&#x27;, activeCmp.cmp_uuid).subscribe({
+        next: (response: any) &#x3D;&gt; {
+          this.loadingTransactions &#x3D; false;
+          this.userTransactions &#x3D; response.data || [];
+          this.cdr.detectChanges();
+        },
+        error: () &#x3D;&gt; {
+          this.loadingTransactions &#x3D; false;
+          this.cdr.detectChanges();
+        }
+      });
+    } else if (user?.usr_uuid) {
+      this._transactionsService.getTransactionsBySubscriber(&#x27;USER&#x27;, user.usr_uuid).subscribe({
+        next: (response: any) &#x3D;&gt; {
+          this.loadingTransactions &#x3D; false;
+          this.userTransactions &#x3D; response.data || [];
+          this.cdr.detectChanges();
+        },
+        error: () &#x3D;&gt; {
+          this.loadingTransactions &#x3D; false;
+          this.cdr.detectChanges();
+        }
+      });
+    } else {
+      this.loadingTransactions &#x3D; false;
+      this.cdr.detectChanges();
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;animate-fade-in&quot; *ngIf&#x3D;&quot;_authService.currentUser() as user&quot;&gt;
+  &lt;section class&#x3D;&quot;mb-5&quot;&gt;
+    &lt;div class&#x3D;&quot;d-flex justify-content-between align-items-center mb-4&quot;&gt;
+      &lt;div&gt;
+        &lt;h2 class&#x3D;&quot;h5 fw-bold mb-1&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;💳 Suscripciones y Facturación&lt;/h2&gt;
+        &lt;p class&#x3D;&quot;text-muted small mb-0&quot;&gt;Gestión centralizada de planes contratados a nivel Usuario y Organización (Empresa).&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;d-flex align-items-center gap-3&quot;&gt;
+        &lt;span class&#x3D;&quot;badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill font-monospace small&quot;&gt;
+          Contexto: {{ _companiesService.activeCompany()?.cmp_name || &#x27;Personal&#x27; }}
+        &lt;/span&gt;
+        &lt;button (click)&#x3D;&quot;openSubscribeModal()&quot; class&#x3D;&quot;btn text-white px-3 py-2 rounded-3 fw-semibold small shadow-sm d-flex align-items-center gap-1.5&quot; style&#x3D;&quot;background-color: #0A2540;&quot;&gt;
+          &lt;span&gt;＋&lt;/span&gt; Nueva Suscripción
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div *ngIf&#x3D;&quot;loadingSubscriptions&quot; class&#x3D;&quot;text-center py-5&quot;&gt;
+      &lt;div class&#x3D;&quot;spinner-border text-primary&quot; role&#x3D;&quot;status&quot;&gt;
+        &lt;span class&#x3D;&quot;visually-hidden&quot;&gt;Cargando suscripciones...&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div *ngIf&#x3D;&quot;!loadingSubscriptions &amp;&amp; activeSubscriptions.length &#x3D;&#x3D;&#x3D; 0&quot; class&#x3D;&quot;card border-0 shadow-sm rounded-4 p-5 text-center bg-white&quot;&gt;
+      &lt;div class&#x3D;&quot;mb-3 display-6&quot;&gt;📦&lt;/div&gt;
+      &lt;h3 class&#x3D;&quot;h6 fw-bold text-dark mb-1&quot;&gt;Sin suscripciones activas registradas&lt;/h3&gt;
+      &lt;p class&#x3D;&quot;text-muted small mb-4&quot;&gt;Actualmente no tenés suscripciones activas asociadas a este contexto.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div *ngIf&#x3D;&quot;!loadingSubscriptions &amp;&amp; activeSubscriptions.length &gt; 0&quot; class&#x3D;&quot;row g-4&quot;&gt;
+      &lt;div class&#x3D;&quot;col-12 col-md-6 col-xl-4&quot; *ngFor&#x3D;&quot;let sub of activeSubscriptions&quot;&gt;
+        &lt;div class&#x3D;&quot;card h-100 border-0 shadow-sm rounded-4 p-4 position-relative overflow-hidden bg-white&quot;&gt;
+          &lt;div class&#x3D;&quot;d-flex justify-content-between align-items-center mb-3&quot;&gt;
+            &lt;span class&#x3D;&quot;badge bg-success bg-opacity-10 text-success border border-success border-opacity-20 rounded-pill px-2.5 py-1 small&quot;&gt;
+              {{ sub.sub_status }}
+            &lt;/span&gt;
+            &lt;span class&#x3D;&quot;badge bg-light text-muted font-monospace small&quot; style&#x3D;&quot;font-size: 0.65rem;&quot;&gt;
+              {{ sub.sub_subscribertype }}
+            &lt;/span&gt;
+          &lt;/div&gt;
+
+          &lt;h3 class&#x3D;&quot;h5 fw-bold text-dark mb-1&quot;&gt;
+            {{ sub.plan?.pla_name || &#x27;Plan Estándar&#x27; }}
+          &lt;/h3&gt;
+          &lt;p class&#x3D;&quot;text-muted small mb-3&quot;&gt;
+            {{ sub.application?.app_name || &#x27;Módulo ATS&#x27; }}
+          &lt;/p&gt;
+
+          &lt;div class&#x3D;&quot;border-top pt-3 mt-auto d-flex justify-content-between align-items-center text-muted small&quot;&gt;
+            &lt;span&gt;Renovación:&lt;/span&gt;
+            &lt;strong class&#x3D;&quot;text-dark font-monospace&quot;&gt;{{ sub.sub_renewsat ? (sub.sub_renewsat | date:&#x27;dd/MM/yyyy&#x27;) : &#x27;Indefinida&#x27; }}&lt;/strong&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- VISTA COMPLEMENTARIA: HISTORIAL DE PAGOS Y TRANSACCIONES --&gt;
+  &lt;section class&#x3D;&quot;mt-5 animate-fade-in&quot;&gt;
+    &lt;div class&#x3D;&quot;card border-0 shadow-sm rounded-4 bg-white overflow-hidden&quot;&gt;
+      &lt;div class&#x3D;&quot;p-4 border-bottom border-light d-flex justify-content-between align-items-center&quot;&gt;
+        &lt;div&gt;
+          &lt;h2 class&#x3D;&quot;h6 fw-bold mb-1&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;🧾 Historial de Transacciones Financieras&lt;/h2&gt;
+          &lt;p class&#x3D;&quot;text-muted small mb-0&quot;&gt;Detalle consolidado de cobros, comisiones de plataforma ATS y liquidaciones netas.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;button (click)&#x3D;&quot;loadTransactions()&quot; class&#x3D;&quot;btn btn-light btn-sm d-flex align-items-center gap-1.5 px-3 py-1.5 border rounded-3 fw-semibold text-secondary small&quot;&gt;
+          &lt;span&gt;🔄&lt;/span&gt; Actualizar Pagos
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div *ngIf&#x3D;&quot;loadingTransactions&quot; class&#x3D;&quot;text-center py-4&quot;&gt;
+        &lt;div class&#x3D;&quot;spinner-border spinner-border-sm text-primary&quot; role&#x3D;&quot;status&quot;&gt;&lt;/div&gt;
+        &lt;span class&#x3D;&quot;ms-2 small text-muted&quot;&gt;Cargando transacciones...&lt;/span&gt;
+      &lt;/div&gt;
+
+      &lt;div *ngIf&#x3D;&quot;!loadingTransactions &amp;&amp; userTransactions.length &#x3D;&#x3D;&#x3D; 0&quot; class&#x3D;&quot;p-4 text-center text-muted small&quot;&gt;
+        No se registran transacciones de pago en este contexto.
+      &lt;/div&gt;
+
+      &lt;div *ngIf&#x3D;&quot;!loadingTransactions &amp;&amp; userTransactions.length &gt; 0&quot; class&#x3D;&quot;table-responsive&quot;&gt;
+        &lt;table class&#x3D;&quot;table table-hover align-middle mb-0 text-sm&quot;&gt;
+          &lt;thead class&#x3D;&quot;bg-light text-muted font-monospace small&quot; style&#x3D;&quot;font-size: 0.75rem;&quot;&gt;
+            &lt;tr&gt;
+              &lt;th class&#x3D;&quot;ps-4&quot;&gt;FECHA&lt;/th&gt;
+              &lt;th&gt;DESCRIPCIÓN / APP&lt;/th&gt;
+              &lt;th&gt;MÉTODO / PROVEEDOR&lt;/th&gt;
+              &lt;th&gt;ESTADO&lt;/th&gt;
+              &lt;th&gt;MONTO BRUTO&lt;/th&gt;
+              &lt;th&gt;COMISIÓN ATS&lt;/th&gt;
+              &lt;th class&#x3D;&quot;pe-4 text-end&quot;&gt;MONTO NETO&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr *ngFor&#x3D;&quot;let txn of userTransactions&quot;&gt;
+              &lt;td class&#x3D;&quot;ps-4 font-monospace text-muted small&quot;&gt;
+                {{ txn.trn_createdat | date:&#x27;dd/MM/yyyy HH:mm&#x27; }}
+              &lt;/td&gt;
+              &lt;td&gt;
+                &lt;span class&#x3D;&quot;fw-semibold text-dark&quot;&gt;{{ txn.trn_description || &#x27;Pago de Suscripción&#x27; }}&lt;/span&gt;
+                &lt;small class&#x3D;&quot;d-block text-muted&quot; style&#x3D;&quot;font-size: 0.7rem;&quot;&gt;{{ txn.application?.app_name || &#x27;Kernel Suite&#x27; }}&lt;/small&gt;
+              &lt;/td&gt;
+              &lt;td&gt;
+                &lt;span class&#x3D;&quot;badge bg-light text-dark border rounded px-2.5 py-1 small text-uppercase&quot;&gt;
+                  {{ txn.trn_provider }}
+                &lt;/span&gt;
+                &lt;small class&#x3D;&quot;d-block text-muted font-monospace&quot; style&#x3D;&quot;font-size: 0.65rem;&quot;&gt;Ref: {{ txn.trn_providerid || &#x27;N/A&#x27; }}&lt;/small&gt;
+              &lt;/td&gt;
+              &lt;td&gt;
+                &lt;span class&#x3D;&quot;badge px-2.5 py-1 rounded-pill small&quot;
+                      [ngClass]&#x3D;&quot;{
+                        &#x27;bg-success bg-opacity-10 text-success border border-success border-opacity-20&#x27;: txn.trn_status &#x3D;&#x3D;&#x3D; &#x27;APPROVED&#x27;,
+                        &#x27;bg-warning bg-opacity-10 text-warning border border-warning border-opacity-20&#x27;: txn.trn_status &#x3D;&#x3D;&#x3D; &#x27;PENDING&#x27;,
+                        &#x27;bg-danger bg-opacity-10 text-danger border border-danger border-opacity-20&#x27;: txn.trn_status &#x3D;&#x3D;&#x3D; &#x27;REJECTED&#x27; || txn.trn_status &#x3D;&#x3D;&#x3D; &#x27;REFUNDED&#x27;
+                      }&quot;&gt;
+                  {{ txn.trn_status }}
+                &lt;/span&gt;
+              &lt;/td&gt;
+              &lt;td class&#x3D;&quot;font-monospace text-dark fw-bold&quot;&gt;
+                {{ txn.trn_amount | currency:txn.trn_currency:&#x27;symbol-narrow&#x27;:&#x27;1.2-2&#x27; }}
+              &lt;/td&gt;
+              &lt;td class&#x3D;&quot;font-monospace text-danger&quot;&gt;
+                -{{ txn.trn_platformfee | currency:txn.trn_currency:&#x27;symbol-narrow&#x27;:&#x27;1.2-2&#x27; }}
+              &lt;/td&gt;
+              &lt;td class&#x3D;&quot;pe-4 text-end font-monospace text-success fw-extrabold&quot;&gt;
+                {{ txn.trn_netamount | currency:txn.trn_currency:&#x27;symbol-narrow&#x27;:&#x27;1.2-2&#x27; }}
+              &lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- COLUMNA LATERAL ALTA DE SUSCRIPCIÓN PARA EMPRESA --&gt;
+  &lt;div *ngIf&#x3D;&quot;subscribeModalOpen&quot; class&#x3D;&quot;position-fixed top-0 end-0 h-100 bg-white shadow-lg border-start animate-fade-in&quot; style&#x3D;&quot;width: 480px; z-index: 1050; padding: 2rem; overflow-y: auto;&quot;&gt;
+    
+    &lt;!-- CABECERA --&gt;
+    &lt;div class&#x3D;&quot;d-flex justify-content-between align-items-center pb-3 border-bottom mb-4&quot;&gt;
+      &lt;div&gt;
+        &lt;h4 class&#x3D;&quot;h6 fw-bold mb-1 text-dark&quot;&gt;Nueva Suscripción para Empresa&lt;/h4&gt;
+        &lt;small class&#x3D;&quot;text-muted small&quot;&gt;Asignación directa de plan a la organización activa.&lt;/small&gt;
+      &lt;/div&gt;
+      &lt;button (click)&#x3D;&quot;closeSubscribeModal()&quot; class&#x3D;&quot;btn-close shadow-none&quot; style&#x3D;&quot;font-size: 0.8rem;&quot;&gt;&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;!-- ALERTAS --&gt;
+    &lt;div *ngIf&#x3D;&quot;subscribeError&quot; class&#x3D;&quot;alert alert-danger px-3 py-2 rounded-3 small mb-4&quot;&gt;
+      ⚠️ {{ subscribeError }}
+    &lt;/div&gt;
+    &lt;div *ngIf&#x3D;&quot;subscribeSuccess&quot; class&#x3D;&quot;alert alert-success px-3 py-2 rounded-3 small mb-4&quot;&gt;
+      ✅ {{ subscribeSuccess }}
+    &lt;/div&gt;
+
+    &lt;!-- FORMULARIO --&gt;
+    &lt;form [formGroup]&#x3D;&quot;subscribeForm&quot; (ngSubmit)&#x3D;&quot;submitSubscription()&quot;&gt;
+      
+      &lt;!-- EMPRESA OBJETIVO --&gt;
+      &lt;div class&#x3D;&quot;mb-3&quot;&gt;
+        &lt;label class&#x3D;&quot;form-label text-muted small fw-bold&quot; style&#x3D;&quot;font-size: 0.68rem;&quot;&gt;ORGANIZACIÓN / EMPRESA&lt;/label&gt;
+        &lt;input type&#x3D;&quot;text&quot; [value]&#x3D;&quot;_companiesService.activeCompany()?.cmp_name || &#x27;Organización Activa&#x27;&quot; readonly class&#x3D;&quot;form-control rounded-3 text-sm bg-light fw-semibold&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;!-- SELECCIÓN DE APLICACIÓN --&gt;
+      &lt;div class&#x3D;&quot;mb-3&quot;&gt;
+        &lt;label class&#x3D;&quot;form-label text-muted small fw-bold&quot; style&#x3D;&quot;font-size: 0.68rem;&quot;&gt;APLICACIÓN SATÉLITE&lt;/label&gt;
+        &lt;select formControlName&#x3D;&quot;app_uuid&quot; (change)&#x3D;&quot;onAppChange($event)&quot; class&#x3D;&quot;form-select rounded-3 text-sm&quot;&gt;
+          &lt;option value&#x3D;&quot;&quot; disabled selected&gt;Seleccioná una aplicación...&lt;/option&gt;
+          &lt;option *ngFor&#x3D;&quot;let app of applicationsList&quot; [value]&#x3D;&quot;app.app_uuid&quot;&gt;
+            {{ app.app_name }} ({{ app.app_cod }})
+          &lt;/option&gt;
+        &lt;/select&gt;
+        &lt;div *ngIf&#x3D;&quot;loadingApps&quot; class&#x3D;&quot;form-text small text-muted&quot;&gt;Cargando catálogo de aplicaciones...&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- SELECCIÓN DE PLAN --&gt;
+      &lt;div class&#x3D;&quot;mb-4&quot;&gt;
+        &lt;label class&#x3D;&quot;form-label text-muted small fw-bold&quot; style&#x3D;&quot;font-size: 0.68rem;&quot;&gt;PLAN DISPONIBLE&lt;/label&gt;
+        &lt;select formControlName&#x3D;&quot;pla_uuid&quot; class&#x3D;&quot;form-select rounded-3 text-sm&quot; [disabled]&#x3D;&quot;!subscribeForm.get(&#x27;app_uuid&#x27;)?.value || loadingPlans&quot;&gt;
+          &lt;option value&#x3D;&quot;&quot; disabled selected&gt;
+            {{ loadingPlans ? &#x27;Cargando planes...&#x27; : &#x27;Seleccioná un plan...&#x27; }}
+          &lt;/option&gt;
+          &lt;option *ngFor&#x3D;&quot;let plan of availablePlans&quot; [value]&#x3D;&quot;plan.pla_uuid&quot;&gt;
+            {{ plan.pla_name }} - {{ plan.pla_price | currency:(plan.pla_currency || &#x27;USD&#x27;) }} / {{ plan.pla_billingcycle }}
+          &lt;/option&gt;
+        &lt;/select&gt;
+        &lt;div *ngIf&#x3D;&quot;!loadingPlans &amp;&amp; subscribeForm.get(&#x27;app_uuid&#x27;)?.value &amp;&amp; availablePlans.length &#x3D;&#x3D;&#x3D; 0&quot; class&#x3D;&quot;form-text small text-warning&quot;&gt;
+          ⚠️ No hay planes activos cargados para esta aplicación.
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- BOTONES DE ACCIÓN --&gt;
+      &lt;div class&#x3D;&quot;d-flex gap-2 pt-3 border-top&quot;&gt;
+        &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;closeSubscribeModal()&quot; class&#x3D;&quot;btn btn-light px-4 py-2 rounded-3 fw-semibold small border w-50&quot;&gt;
+          Cancelar
+        &lt;/button&gt;
+        &lt;button type&#x3D;&quot;submit&quot; [disabled]&#x3D;&quot;loadingSubscribe || subscribeForm.invalid&quot; class&#x3D;&quot;btn text-white px-4 py-2 rounded-3 fw-semibold small shadow-sm w-50 d-flex align-items-center justify-content-center gap-1.5&quot; style&#x3D;&quot;background-color: #0A2540;&quot;&gt;
+          &lt;span *ngIf&#x3D;&quot;loadingSubscribe&quot; class&#x3D;&quot;spinner-border spinner-border-sm&quot; role&#x3D;&quot;status&quot;&gt;&lt;/span&gt;
+          Confirmar Alta
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./subscriptions-tab.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss"></code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento HTML</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento HTML com diretiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="animate-fade-in" *ngIf="_authService.currentUser() as user">  <section class="mb-5">    <div class="d-flex justify-content-between align-items-center mb-4">      <div>        <h2 class="h5 fw-bold mb-1" style="color: #0A2540;">💳 Suscripciones y Facturación</h2>        <p class="text-muted small mb-0">Gestión centralizada de planes contratados a nivel Usuario y Organización (Empresa).</p>      </div>      <div class="d-flex align-items-center gap-3">        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill font-monospace small">          Contexto: {{ _companiesService.activeCompany()?.cmp_name || \'Personal\' }}        </span>        <button (click)="openSubscribeModal()" class="btn text-white px-3 py-2 rounded-3 fw-semibold small shadow-sm d-flex align-items-center gap-1.5" style="background-color: #0A2540;">          <span>＋</span> Nueva Suscripción        </button>      </div>    </div>    <div *ngIf="loadingSubscriptions" class="text-center py-5">      <div class="spinner-border text-primary" role="status">        <span class="visually-hidden">Cargando suscripciones...</span>      </div>    </div>    <div *ngIf="!loadingSubscriptions && activeSubscriptions.length === 0" class="card border-0 shadow-sm rounded-4 p-5 text-center bg-white">      <div class="mb-3 display-6">📦</div>      <h3 class="h6 fw-bold text-dark mb-1">Sin suscripciones activas registradas</h3>      <p class="text-muted small mb-4">Actualmente no tenés suscripciones activas asociadas a este contexto.</p>    </div>    <div *ngIf="!loadingSubscriptions && activeSubscriptions.length > 0" class="row g-4">      <div class="col-12 col-md-6 col-xl-4" *ngFor="let sub of activeSubscriptions">        <div class="card h-100 border-0 shadow-sm rounded-4 p-4 position-relative overflow-hidden bg-white">          <div class="d-flex justify-content-between align-items-center mb-3">            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-20 rounded-pill px-2.5 py-1 small">              {{ sub.sub_status }}            </span>            <span class="badge bg-light text-muted font-monospace small" style="font-size: 0.65rem;">              {{ sub.sub_subscribertype }}            </span>          </div>          <h3 class="h5 fw-bold text-dark mb-1">            {{ sub.plan?.pla_name || \'Plan Estándar\' }}          </h3>          <p class="text-muted small mb-3">            {{ sub.application?.app_name || \'Módulo ATS\' }}          </p>          <div class="border-top pt-3 mt-auto d-flex justify-content-between align-items-center text-muted small">            <span>Renovación:</span>            <strong class="text-dark font-monospace">{{ sub.sub_renewsat ? (sub.sub_renewsat | date:\'dd/MM/yyyy\') : \'Indefinida\' }}</strong>          </div>        </div>      </div>    </div>  </section>  <!-- VISTA COMPLEMENTARIA: HISTORIAL DE PAGOS Y TRANSACCIONES -->  <section class="mt-5 animate-fade-in">    <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">      <div class="p-4 border-bottom border-light d-flex justify-content-between align-items-center">        <div>          <h2 class="h6 fw-bold mb-1" style="color: #0A2540;">🧾 Historial de Transacciones Financieras</h2>          <p class="text-muted small mb-0">Detalle consolidado de cobros, comisiones de plataforma ATS y liquidaciones netas.</p>        </div>        <button (click)="loadTransactions()" class="btn btn-light btn-sm d-flex align-items-center gap-1.5 px-3 py-1.5 border rounded-3 fw-semibold text-secondary small">          <span>🔄</span> Actualizar Pagos        </button>      </div>      <div *ngIf="loadingTransactions" class="text-center py-4">        <div class="spinner-border spinner-border-sm text-primary" role="status"></div>        <span class="ms-2 small text-muted">Cargando transacciones...</span>      </div>      <div *ngIf="!loadingTransactions && userTransactions.length === 0" class="p-4 text-center text-muted small">        No se registran transacciones de pago en este contexto.      </div>      <div *ngIf="!loadingTransactions && userTransactions.length > 0" class="table-responsive">        <table class="table table-hover align-middle mb-0 text-sm">          <thead class="bg-light text-muted font-monospace small" style="font-size: 0.75rem;">            <tr>              <th class="ps-4">FECHA</th>              <th>DESCRIPCIÓN / APP</th>              <th>MÉTODO / PROVEEDOR</th>              <th>ESTADO</th>              <th>MONTO BRUTO</th>              <th>COMISIÓN ATS</th>              <th class="pe-4 text-end">MONTO NETO</th>            </tr>          </thead>          <tbody>            <tr *ngFor="let txn of userTransactions">              <td class="ps-4 font-monospace text-muted small">                {{ txn.trn_createdat | date:\'dd/MM/yyyy HH:mm\' }}              </td>              <td>                <span class="fw-semibold text-dark">{{ txn.trn_description || \'Pago de Suscripción\' }}</span>                <small class="d-block text-muted" style="font-size: 0.7rem;">{{ txn.application?.app_name || \'Kernel Suite\' }}</small>              </td>              <td>                <span class="badge bg-light text-dark border rounded px-2.5 py-1 small text-uppercase">                  {{ txn.trn_provider }}                </span>                <small class="d-block text-muted font-monospace" style="font-size: 0.65rem;">Ref: {{ txn.trn_providerid || \'N/A\' }}</small>              </td>              <td>                <span class="badge px-2.5 py-1 rounded-pill small"                      [ngClass]="{                        \'bg-success bg-opacity-10 text-success border border-success border-opacity-20\': txn.trn_status === \'APPROVED\',                        \'bg-warning bg-opacity-10 text-warning border border-warning border-opacity-20\': txn.trn_status === \'PENDING\',                        \'bg-danger bg-opacity-10 text-danger border border-danger border-opacity-20\': txn.trn_status === \'REJECTED\' || txn.trn_status === \'REFUNDED\'                      }">                  {{ txn.trn_status }}                </span>              </td>              <td class="font-monospace text-dark fw-bold">                {{ txn.trn_amount | currency:txn.trn_currency:\'symbol-narrow\':\'1.2-2\' }}              </td>              <td class="font-monospace text-danger">                -{{ txn.trn_platformfee | currency:txn.trn_currency:\'symbol-narrow\':\'1.2-2\' }}              </td>              <td class="pe-4 text-end font-monospace text-success fw-extrabold">                {{ txn.trn_netamount | currency:txn.trn_currency:\'symbol-narrow\':\'1.2-2\' }}              </td>            </tr>          </tbody>        </table>      </div>    </div>  </section>  <!-- COLUMNA LATERAL ALTA DE SUSCRIPCIÓN PARA EMPRESA -->  <div *ngIf="subscribeModalOpen" class="position-fixed top-0 end-0 h-100 bg-white shadow-lg border-start animate-fade-in" style="width: 480px; z-index: 1050; padding: 2rem; overflow-y: auto;">        <!-- CABECERA -->    <div class="d-flex justify-content-between align-items-center pb-3 border-bottom mb-4">      <div>        <h4 class="h6 fw-bold mb-1 text-dark">Nueva Suscripción para Empresa</h4>        <small class="text-muted small">Asignación directa de plan a la organización activa.</small>      </div>      <button (click)="closeSubscribeModal()" class="btn-close shadow-none" style="font-size: 0.8rem;"></button>    </div>    <!-- ALERTAS -->    <div *ngIf="subscribeError" class="alert alert-danger px-3 py-2 rounded-3 small mb-4">      ⚠️ {{ subscribeError }}    </div>    <div *ngIf="subscribeSuccess" class="alert alert-success px-3 py-2 rounded-3 small mb-4">      ✅ {{ subscribeSuccess }}    </div>    <!-- FORMULARIO -->    <form [formGroup]="subscribeForm" (ngSubmit)="submitSubscription()">            <!-- EMPRESA OBJETIVO -->      <div class="mb-3">        <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">ORGANIZACIÓN / EMPRESA</label>        <input type="text" [value]="_companiesService.activeCompany()?.cmp_name || \'Organización Activa\'" readonly class="form-control rounded-3 text-sm bg-light fw-semibold">      </div>      <!-- SELECCIÓN DE APLICACIÓN -->      <div class="mb-3">        <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">APLICACIÓN SATÉLITE</label>        <select formControlName="app_uuid" (change)="onAppChange($event)" class="form-select rounded-3 text-sm">          <option value="" disabled selected>Seleccioná una aplicación...</option>          <option *ngFor="let app of applicationsList" [value]="app.app_uuid">            {{ app.app_name }} ({{ app.app_cod }})          </option>        </select>        <div *ngIf="loadingApps" class="form-text small text-muted">Cargando catálogo de aplicaciones...</div>      </div>      <!-- SELECCIÓN DE PLAN -->      <div class="mb-4">        <label class="form-label text-muted small fw-bold" style="font-size: 0.68rem;">PLAN DISPONIBLE</label>        <select formControlName="pla_uuid" class="form-select rounded-3 text-sm" [disabled]="!subscribeForm.get(\'app_uuid\')?.value || loadingPlans">          <option value="" disabled selected>            {{ loadingPlans ? \'Cargando planes...\' : \'Seleccioná un plan...\' }}          </option>          <option *ngFor="let plan of availablePlans" [value]="plan.pla_uuid">            {{ plan.pla_name }} - {{ plan.pla_price | currency:(plan.pla_currency || \'USD\') }} / {{ plan.pla_billingcycle }}          </option>        </select>        <div *ngIf="!loadingPlans && subscribeForm.get(\'app_uuid\')?.value && availablePlans.length === 0" class="form-text small text-warning">          ⚠️ No hay planes activos cargados para esta aplicación.        </div>      </div>      <!-- BOTONES DE ACCIÓN -->      <div class="d-flex gap-2 pt-3 border-top">        <button type="button" (click)="closeSubscribeModal()" class="btn btn-light px-4 py-2 rounded-3 fw-semibold small border w-50">          Cancelar        </button>        <button type="submit" [disabled]="loadingSubscribe || subscribeForm.invalid" class="btn text-white px-4 py-2 rounded-3 fw-semibold small shadow-sm w-50 d-flex align-items-center justify-content-center gap-1.5" style="background-color: #0A2540;">          <span *ngIf="loadingSubscribe" class="spinner-border spinner-border-sm" role="status"></span>          Confirmar Alta        </button>      </div>    </form>  </div></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'ApplicationMaintenanceTabComponent', 'selector': 'app-application-maintenance-tab'},{'name': 'ApplicationSettingsTabComponent', 'selector': 'app-application-settings-tab'},{'name': 'ApplicationsTabComponent', 'selector': 'app-applications-tab'},{'name': 'AuditTabComponent', 'selector': 'app-audit-tab'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'BackofficeSuiteComponent', 'selector': 'app-backoffice-suite'},{'name': 'CompaniesTabComponent', 'selector': 'app-companies-tab'},{'name': 'ConfirmAccountComponent', 'selector': 'app-confirm-account'},{'name': 'ForgotPasswordComponent', 'selector': 'app-forgot-password'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LauncherTabComponent', 'selector': 'app-launcher-tab'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PublicLayoutComponent', 'selector': 'app-public-layout'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResetPasswordComponent', 'selector': 'app-reset-password'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'SubscriptionsTabComponent', 'selector': 'app-subscriptions-tab'},{'name': 'SupportWidgetComponent', 'selector': 'app-support-widget'},{'name': 'TicketsTabComponent', 'selector': 'app-tickets-tab'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'SubscriptionsTabComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> resultados correspondentes "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">Nenhum resultado correspondente "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'SubscriptionsTabComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

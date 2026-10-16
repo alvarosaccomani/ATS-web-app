@@ -4,6 +4,10 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 
+/**
+ * @description Widget flotante de soporte y mesa de ayuda rápida embebible en cualquier vista de ATS.
+ * Permite a los usuarios reportar incidentes o consultar dudas operativas adjuntando capturas de pantalla en Base64.
+ */
 @Component({
   selector: 'app-support-widget',
   standalone: true,
@@ -12,14 +16,22 @@ import { environment } from '../../../../environments/environment';
   styleUrl: './support-widget.component.scss',
 })
 export class SupportWidgetComponent implements OnInit {
+  /** @description UUID de la aplicación para la cual se reporta el ticket de soporte (opcional). */
   @Input() appUuid: string = '';
+  /** @description URL base del endpoint de tickets de soporte técnico. */
   @Input() apiUrlTickets: string = environment.apiUrlTickets;
 
+  /** @description Controla si el drawer o modal flotante de asistencia se encuentra abierto. */
   public isOpen = false;
+  /** @description Indicador de envío de ticket en curso para deshabilitar botones. */
   public submitting = false;
+  /** @description Indica si el ticket fue enviado exitosamente para mostrar confirmación. */
   public isSuccess = false;
+  /** @description Mensaje de error para feedback visual ante problemas en la API de tickets. */
   public errorMessage = '';
+  /** @description Formulario reactivo para alta rápida de incidentes. */
   public supportForm!: FormGroup;
+  /** @description Colección de imágenes adjuntadas codificadas en Base64. */
   public base64Images: string[] = [];
 
   constructor(

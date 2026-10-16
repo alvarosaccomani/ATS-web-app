@@ -5,6 +5,11 @@ import { CompaniesService, CompanyItem } from '../../core/services/companies.ser
 import { ApplicationsService } from '../../core/services/applications.service';
 import { AuthService } from '../../core/services/auth.service';
 
+/**
+ * @description Componente administrativo para la gestión global de Empresas (Tenants) en el ecosistema ATS.
+ * Permite el alta, edición y baja de organizaciones, la administración de miembros con asignación de roles
+ * mediante interfaz de transferencia, y la sincronización/importación de empresas y usuarios desde aplicaciones satélites.
+ */
 @Component({
   selector: 'app-companies-tab',
   standalone: true,
@@ -17,45 +22,84 @@ import { AuthService } from '../../core/services/auth.service';
   styleUrl: './companies-tab.component.scss'
 })
 export class CompaniesTabComponent implements OnInit {
+  /** @description Sub-pestaña activa en la vista: 'all' (Catálogo Central) o 'import' (Importar desde Satélite). */
   public activeSubTab: 'all' | 'import' = 'all';
 
+  /** @description Listado maestro de empresas cargadas desde la API central de ATS. */
   public companies: CompanyItem[] = [];
+  /** @description Listado filtrado reactivamente según el término de búsqueda ingresado por el usuario. */
   public filteredCompanies: CompanyItem[] = [];
+  /** @description Cadena de texto utilizada para filtrar empresas por código, nombre, CUIT o email. */
   public searchTerm: string = '';
+  /** @description Indicador de carga de datos para mostrar spinners visuales en la tabla. */
   public loading: boolean = true;
+  /** @description Mensaje de error para feedback visual ante fallos de conexión o validación. */
   public errorMessage: string | null = null;
+  /** @description Mensaje temporal de éxito para notificaciones toast o alertas flash. */
   public successMessage: string | null = null;
 
   // Modal para Crear / Editar Empresa
+  /** @description Controla la visibilidad del modal de creación/edición de empresas. */
   public isCompanyModalOpen = false;
+  /** @description Indica si el modal se encuentra en modo edición (true) o creación (false). */
   public isEditing = false;
+  /** @description UUID de la empresa seleccionada para modificar en modo edición. */
   public selectedCompanyUuid: string | null = null;
+  /** @description Indicador de proceso de guardado para deshabilitar botones y mostrar spinner. */
   public loadingSave = false;
+  /** @description Formulario reactivo para alta y edición de empresas. */
   public companyForm: FormGroup;
 
   // Modal para Administrar Usuarios Asociados
+  /** @description Controla la visibilidad del modal de gestión de miembros vinculados al tenant. */
   public isUsersModalOpen = false;
+  /** @description Entidad de la empresa seleccionada cuyos miembros se están administrando. */
   public selectedCompanyForUsers: CompanyItem | null = null;
+  /** @description Relaciones de membresía activas para la empresa seleccionada. */
   public companyUserRelations: any[] = [];
+  /** @description Nómina global de usuarios registrados en el sistema ATS. */
   public systemUsers: any[] = [];
+  /** @description Indicador de carga de relaciones de usuarios. */
   public loadingUserRelations = false;
+  /** @description Formulario reactivo para vincular un usuario del sistema a la empresa. */
   public addUserForm: FormGroup;
+  /** @description Mensaje de error específico para operaciones dentro del modal de miembros. */
   public userRelationErrorMessage: string | null = null;
+  /** @description Término de búsqueda para filtrar usuarios disponibles en la columna de transferencia. */
   public availableUsersSearchTerm: string = '';
+  /** @description Rol por defecto seleccionado a asignar: OWNER, ADMIN, MEMBER o AUDITOR. */
   public selectedRoleForAdd: string = 'MEMBER';
+  /** @description Origen de usuarios en el modal: 'system' (locales de ATS) o 'remote' (satélites). */
   public usersSubTab: 'system' | 'remote' = 'system';
+  /** @description UUID de la aplicación satélite seleccionada para descubrir usuarios remotos. */
   public selectedSatelliteAppForUsers: string = '';
+  /** @description Lista de usuarios descubiertos en la base de datos de la aplicación satélite. */
   public remoteUsers: any[] = [];
+  /** @description Indicador de carga mientras se consultan usuarios en el satélite. */
   public loadingRemoteUsers: boolean = false;
+  /** @description Mapa de estados de importación individual por usuario para spinners específicos. */
   public importingUserMap: { [key: string]: boolean } = {};
 
   // --- IMPORTACIÓN DESDE APPS SATÉLITES ---
+  /** @description Arreglo de aplicaciones satélites habilitadas para gestión de empresas. */
   public satelliteApps: any[] = [];
+  /** @description UUID de la aplicación satélite seleccionada en la pestaña de importación. */
   public selectedAppUuid: string = '';
+  /** @description Indicador de carga de empresas remotas. */
   public loadingRemoteCompanies = false;
+  /** @description Empresas detectadas en el origen de datos de la aplicación satélite. */
   public remoteCompanies: any[] = [];
+  /** @description Mapa de control de carga para el botón 'Copiar a ATS' de cada empresa remota. */
   public importingMap: { [key: string]: boolean } = {};
 
+  /**
+   * @description Constructor del componente de empresas. Inicializa los formularios reactivos.
+   * @param _companiesService Servicio central de gestión de empresas y relaciones.
+   * @param _applicationsService Servicio de catálogo de aplicaciones satélites.
+   * @param _authService Servicio de autenticación para obtener el usuario en sesión.
+   * @param fb Constructor de formularios reactivos FormBuilder.
+   * @param cdr Detector de cambios de Angular para actualizaciones forzadas de vistas.
+   */
   constructor(
     public _companiesService: CompaniesService,
     private _applicationsService: ApplicationsService,
@@ -80,16 +124,26 @@ export class CompaniesTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Inicializa el componente cargando el catálogo de empresas, usuarios y apps satélites.
+   */
   ngOnInit(): void {
     this.loadCompanies();
     this.loadSystemUsers();
     this.loadSatelliteApps();
   }
 
+  /**
+   * @description Cambia la sub-pestaña activa entre el catálogo central y la importación satélite.
+   * @param tab Nombre de la sub-pestaña ('all' o 'import').
+   */
   public setSubTab(tab: 'all' | 'import'): void {
     this.activeSubTab = tab;
   }
 
+  /**
+   * @description Consulta el listado central de empresas desde la API de ATS y actualiza la tabla.
+   */
   public loadCompanies(): void {
     this.loading = true;
     this.errorMessage = null;
@@ -113,6 +167,9 @@ export class CompaniesTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Filtra en memoria el listado de empresas según el término ingresado en `searchTerm`.
+   */
   public filterCompanies(): void {
     if (!this.searchTerm.trim()) {
       this.filteredCompanies = [...this.companies];
@@ -127,6 +184,9 @@ export class CompaniesTabComponent implements OnInit {
     );
   }
 
+  /**
+   * @description Abre el modal para registrar una nueva empresa reseteando el formulario a valores limpios.
+   */
   public openCreateModal(): void {
     this.isEditing = false;
     this.selectedCompanyUuid = null;
@@ -143,6 +203,10 @@ export class CompaniesTabComponent implements OnInit {
     this.isCompanyModalOpen = true;
   }
 
+  /**
+   * @description Abre el modal de edición precargando los datos de la empresa seleccionada en el formulario.
+   * @param company Objeto de la empresa a editar.
+   */
   public openEditModal(company: CompanyItem): void {
     this.isEditing = true;
     this.selectedCompanyUuid = company.cmp_uuid;
@@ -159,11 +223,17 @@ export class CompaniesTabComponent implements OnInit {
     this.isCompanyModalOpen = true;
   }
 
+  /**
+   * @description Cierra el modal de creación/edición de empresas y resetea el formulario.
+   */
   public closeCompanyModal(): void {
     this.isCompanyModalOpen = false;
     this.companyForm.reset();
   }
 
+  /**
+   * @description Procesa el envío del formulario de empresa (creación o actualización según el modo).
+   */
   public submitCompanyForm(): void {
     if (this.companyForm.invalid) {
       this.companyForm.markAllAsTouched();
@@ -220,6 +290,10 @@ export class CompaniesTabComponent implements OnInit {
     }
   }
 
+  /**
+   * @description Solicita confirmación y elimina la empresa especificada del catálogo central.
+   * @param company Objeto de la empresa a eliminar.
+   */
   public deleteCompany(company: CompanyItem): void {
     if (!confirm(`¿Estás seguro de eliminar la empresa "${company.cmp_name}" (${company.cmp_cod})? Esta acción es irreversible.`)) {
       return;
@@ -243,6 +317,10 @@ export class CompaniesTabComponent implements OnInit {
   }
 
   // --- GESTIÓN DE USUARIOS VINCULADOS A UNA EMPRESA ---
+  /**
+   * @description Abre el modal de administración de miembros asociados para una empresa determinada.
+   * @param company Empresa seleccionada.
+   */
   public openUsersModal(company: CompanyItem): void {
     this.selectedCompanyForUsers = company;
     this.isUsersModalOpen = true;
@@ -253,6 +331,10 @@ export class CompaniesTabComponent implements OnInit {
     }
   }
 
+  /**
+   * @description Cambia la sub-pestaña de origen de usuarios en el modal de miembros ('system' o 'remote').
+   * @param tab Subpestaña elegida.
+   */
   public setUsersSubTab(tab: 'system' | 'remote'): void {
     this.usersSubTab = tab;
     if (tab === 'remote' && this.remoteUsers.length === 0 && this.selectedSatelliteAppForUsers) {
@@ -260,12 +342,18 @@ export class CompaniesTabComponent implements OnInit {
     }
   }
 
+  /**
+   * @description Manejador ejecutado al conmutar la aplicación satélite en el selector de usuarios remotos.
+   */
   public onSelectUsersAppChange(): void {
     if (this.selectedSatelliteAppForUsers) {
       this.fetchRemoteUsers();
     }
   }
 
+  /**
+   * @description Consulta la lista de usuarios remotos registrados en la aplicación satélite seleccionada.
+   */
   public fetchRemoteUsers(): void {
     if (!this.selectedSatelliteAppForUsers) return;
     this.loadingRemoteUsers = true;
@@ -288,6 +376,11 @@ export class CompaniesTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Determina si un usuario remoto ya existe en el sistema local ATS y si está vinculado a la empresa.
+   * @param ru Objeto del usuario remoto.
+   * @returns Objeto con booleanos de existencia y referencia al usuario local coincidente.
+   */
   public getRemoteUserMatchStatus(ru: any): { existsInSystem: boolean; isLinked: boolean; systemUser: any } {
     const email = (ru.usr_email || ru.email || '').toLowerCase().trim();
     const uuid = ru.usr_uuid || ru.uuid;
@@ -304,6 +397,10 @@ export class CompaniesTabComponent implements OnInit {
     return { existsInSystem, isLinked, systemUser };
   }
 
+  /**
+   * @description Importa una cuenta de usuario remoto al catálogo de ATS y la vincula con la empresa activa.
+   * @param ru Usuario remoto a importar.
+   */
   public importAndLinkRemoteUser(ru: any): void {
     if (!this.selectedCompanyForUsers) return;
 
@@ -348,6 +445,9 @@ export class CompaniesTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Cierra el modal de administración de miembros y limpia variables de contexto.
+   */
   public closeUsersModal(): void {
     this.isUsersModalOpen = false;
     this.selectedCompanyForUsers = null;
@@ -361,16 +461,30 @@ export class CompaniesTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Busca un usuario en la nómina general de ATS según su UUID.
+   * @param usr_uuid Identificador del usuario.
+   * @returns Objeto del usuario o null si no se encuentra.
+   */
   public getUserByUuid(usr_uuid: string): any {
     return this.systemUsers.find((u: any) => u.usr_uuid === usr_uuid) || null;
   }
 
+  /**
+   * @description Normaliza y extrae el rol en mayúsculas de una relación usuario-empresa.
+   * @param rel Objeto de relación.
+   * @returns Cadena con el rol (ej. 'OWNER', 'ADMIN', 'MEMBER', 'AUDITOR').
+   */
   public getRelationRole(rel: any): string {
     if (!rel) return 'MEMBER';
     const role = rel.usrcmp_role || rel.role || rel.usrcm_role || rel.usr_role || '';
     return role ? String(role).toUpperCase() : 'MEMBER';
   }
 
+  /**
+   * @description Devuelve los usuarios del sistema ATS disponibles para ser vinculados a la empresa activa.
+   * @returns Arreglo filtrado de usuarios candidatos.
+   */
   public getAvailableUsers(): any[] {
     const linkedUserUuids = new Set(this.companyUserRelations.map((r: any) => r.usr_uuid));
     let available = this.systemUsers.filter((u: any) => !linkedUserUuids.has(u.usr_uuid));
@@ -385,6 +499,10 @@ export class CompaniesTabComponent implements OnInit {
     return available;
   }
 
+  /**
+   * @description Acción rápida para vincular directamente un usuario a la empresa con el rol preseleccionado.
+   * @param usr_uuid UUID del usuario a vincular.
+   */
   public quickAddUserRelation(usr_uuid: string): void {
     if (!this.selectedCompanyForUsers) return;
 
@@ -415,6 +533,10 @@ export class CompaniesTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Carga las relaciones de usuarios y roles correspondientes a la empresa indicada.
+   * @param cmp_uuid UUID de la empresa.
+   */
   public loadCompanyUsers(cmp_uuid: string): void {
     this.loadingUserRelations = true;
     this.userRelationErrorMessage = null;
@@ -437,6 +559,9 @@ export class CompaniesTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Carga la nómina global de usuarios de ATS para el selector de candidatos.
+   */
   public loadSystemUsers(): void {
     this._companiesService.getUsers().subscribe({
       next: (res: any) => {
@@ -450,6 +575,9 @@ export class CompaniesTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Envía el formulario para vincular un usuario a la empresa activa.
+   */
   public submitAddUserRelation(): void {
     if (this.addUserForm.invalid || !this.selectedCompanyForUsers) {
       this.addUserForm.markAllAsTouched();
@@ -483,6 +611,10 @@ export class CompaniesTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Desvincula a un usuario de la empresa eliminando su relación de membresía.
+   * @param usrcmp_uuid UUID de la relación a eliminar.
+   */
   public removeUserRelation(usrcmp_uuid: string): void {
     if (!confirm('¿Eliminar la vinculación de este usuario con la empresa?')) {
       return;
@@ -508,6 +640,9 @@ export class CompaniesTabComponent implements OnInit {
   }
 
   // --- MÓDULO IMPORTADOR DESDE APPS SATÉLITES ---
+  /**
+   * @description Consulta el catálogo de aplicaciones y filtra aquellas con permiso para gestionar empresas (COMPANY).
+   */
   public loadSatelliteApps(): void {
     this._applicationsService.getApplications().subscribe({
       next: (res: any) => {
@@ -536,12 +671,18 @@ export class CompaniesTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Manejador ejecutado al conmutar la aplicación en el selector de empresas satélites.
+   */
   public onSelectAppChange(): void {
     if (this.selectedAppUuid) {
       this.fetchRemoteCompanies();
     }
   }
 
+  /**
+   * @description Consulta las empresas remotas registradas en la base de datos de la app satélite seleccionada.
+   */
   public fetchRemoteCompanies(): void {
     if (!this.selectedAppUuid) return;
 
@@ -565,6 +706,10 @@ export class CompaniesTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Copia una empresa detectada en un satélite hacia la base de datos central de ATS.
+   * @param remoteCmp Objeto de la empresa remota a ingerir.
+   */
   public importRemoteCompany(remoteCmp: any): void {
     const user = this._authService.currentUser();
     const payload = {
@@ -601,6 +746,11 @@ export class CompaniesTabComponent implements OnInit {
     });
   }
 
+  /**
+   * @description Despliega un mensaje de éxito temporal que desaparece automáticamente a los 4 segundos.
+   * @param msg Texto del mensaje de confirmación.
+   * @private
+   */
   private showSuccess(msg: string): void {
     this.successMessage = msg;
     setTimeout(() => {

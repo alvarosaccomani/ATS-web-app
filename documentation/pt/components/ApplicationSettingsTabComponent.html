@@ -1,0 +1,1996 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ats-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/material.css">
+    
+<style id="compodoc-lang-custom-styles">
+  .compodoc-lang-container {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 15px;
+    margin-right: 15px;
+    z-index: 1050;
+  }
+  .compodoc-lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 28px 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: all 0.2s ease-in-out;
+  }
+  .compodoc-lang-select:hover {
+    border-color: #3b82f6;
+  }
+  body.dark .compodoc-lang-select,
+  [data-theme="dark"] .compodoc-lang-select {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  }
+</style>
+<script id="compodoc-lang-custom-script">
+  function onCompodocLanguageChange(event) {
+    var newLang = event.target.value;
+    if (!newLang) return;
+    localStorage.setItem('compodoc_lang', newLang);
+
+    var currentPath = window.location.pathname;
+    // Identificar el bloque /es/, /en/ o /pt/ en el path
+    var match = currentPath.match(/(.*?\/)(es|en|pt)(\/.*)?$/);
+    if (match) {
+      var basePath = match[1];
+      var restPath = match[3] || '/index.html';
+      window.location.href = basePath + newLang + restPath;
+    } else {
+      window.location.href = '../' + newLang + '/index.html';
+    }
+  }
+</script>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">ats-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Digite para pesquisar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  ApplicationSettingsTabComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/user/application-settings-tab/application-settings-tab.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+    <p class="comment">
+        <h3>Implementa</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-application-settings-tab</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./application-settings-tab.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./application-settings-tab.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./application-settings-tab.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>Nenhum resultado correspondente.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propriedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#app_uuid" >app_uuid</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#appName" >appName</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#groupedSettings" >groupedSettings</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#isLoading" >isLoading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadingSave" >loadingSave</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#settings" >settings</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#successMessage" >successMessage</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#getBooleanValue" >getBooleanValue</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#getOptions" >getOptions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#getSettingsSchema" >getSettingsSchema</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#groupSettingsByCategory" >groupSettingsByCategory</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#loadAppName" >loadAppName</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#loadSettings" >loadSettings</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#mergeSettings" >mergeSettings</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onCancel" >onCancel</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onSave" >onSave</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#setBooleanValue" >setBooleanValue</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Construtor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_route: <a href="https://angular.dev/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>, _settingsService: <a href="../injectables/ApplicationSettingsService.html" target="_self">ApplicationSettingsService</a>, _applicationsService: <a href="../injectables/ApplicationsService.html" target="_self">ApplicationsService</a>, _location: <a href="https://angular.dev/api/common/Location" target="_blank">Location</a>, cdr: <a href="https://angular.dev/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="23" class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:23</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parâmetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nome</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_settingsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ApplicationSettingsService.html" target="_self" >ApplicationSettingsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_applicationsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ApplicationsService.html" target="_self" >ApplicationsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_location</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/common/Location" target="_blank" >Location</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getBooleanValue"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getBooleanValue</b></span>
+                        <a href="#getBooleanValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getBooleanValue(val: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="119"
+                                    class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:119</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>val</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getOptions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getOptions</b></span>
+                        <a href="#getOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getOptions(optionsString: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="110"
+                                    class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:110</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>optionsString</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>    <code>string[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getSettingsSchema"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getSettingsSchema</b></span>
+                        <a href="#getSettingsSchema"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getSettingsSchema()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="127"
+                                    class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:127</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="../interfaces/ApplicationSettingInterface.html" target="_self" >ApplicationSettingInterface[]</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="groupSettingsByCategory"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>groupSettingsByCategory</b></span>
+                        <a href="#groupSettingsByCategory"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>groupSettingsByCategory()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="93"
+                                    class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:93</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadAppName"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>loadAppName</b></span>
+                        <a href="#loadAppName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadAppName()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="43"
+                                    class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadSettings"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>loadSettings</b></span>
+                        <a href="#loadSettings"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadSettings()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="55"
+                                    class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mergeSettings"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>mergeSettings</b></span>
+                        <a href="#mergeSettings"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>mergeSettings(dbSettings: <a href="../interfaces/ApplicationSettingInterface.html" target="_self">ApplicationSettingInterface[]</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="74"
+                                    class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:74</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>dbSettings</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ApplicationSettingInterface.html" target="_self" >ApplicationSettingInterface[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="33"
+                                    class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onCancel"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onCancel</b></span>
+                        <a href="#onCancel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onCancel()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="294"
+                                    class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:294</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSave"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onSave</b></span>
+                        <a href="#onSave"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onSave()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="262"
+                                    class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:262</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setBooleanValue"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>setBooleanValue</b></span>
+                        <a href="#setBooleanValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>setBooleanValue(setting: <a href="../interfaces/ApplicationSettingInterface.html" target="_self">ApplicationSettingInterface</a>, val: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="123"
+                                    class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:123</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parâmetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nome</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>setting</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ApplicationSettingInterface.html" target="_self" >ApplicationSettingInterface</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>val</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Não
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propriedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="app_uuid"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>app_uuid</b></span>
+                        <a href="#app_uuid"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="20" class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:20</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="appName"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>appName</b></span>
+                        <a href="#appName"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="21" class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:21</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="23" class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:23</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="groupedSettings"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>groupedSettings</b></span>
+                        <a href="#groupedSettings"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/ApplicationSettingInterface.html" target="_self" >{ groupName: string; items: ApplicationSettingInterface[] }[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="17" class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:17</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoading"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isLoading</b></span>
+                        <a href="#isLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="18" class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:18</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadingSave"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadingSave</b></span>
+                        <a href="#loadingSave"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="19" class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="settings"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>settings</b></span>
+                        <a href="#settings"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/ApplicationSettingInterface.html" target="_self" >ApplicationSettingInterface[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="16" class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:16</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="successMessage"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>successMessage</b></span>
+                        <a href="#successMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="22" class="link-to-prism">src/app/user/application-settings-tab/application-settings-tab.component.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { CommonModule, Location } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { ActivatedRoute, RouterModule } from &#x27;@angular/router&#x27;;
+import { ApplicationSettingsService, ApplicationSettingInterface } from &#x27;../../core/services/application-settings.service&#x27;;
+import { ApplicationsService } from &#x27;../../core/services/applications.service&#x27;;
+
+@Component({
+  selector: &#x27;app-application-settings-tab&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule],
+  templateUrl: &#x27;./application-settings-tab.component.html&#x27;,
+  styleUrl: &#x27;./application-settings-tab.component.scss&#x27;,
+})
+export class ApplicationSettingsTabComponent implements OnInit {
+  public settings: ApplicationSettingInterface[] &#x3D; [];
+  public groupedSettings: { groupName: string, items: ApplicationSettingInterface[] }[] &#x3D; [];
+  public isLoading &#x3D; true;
+  public loadingSave &#x3D; false;
+  public app_uuid &#x3D; &#x27;&#x27;;
+  public appName &#x3D; &#x27;&#x27;;
+  public successMessage &#x3D; &#x27;&#x27;;
+  public errorMessage &#x3D; &#x27;&#x27;;
+
+  constructor(
+    private _route: ActivatedRoute,
+    private _settingsService: ApplicationSettingsService,
+    private _applicationsService: ApplicationsService,
+    private _location: Location,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
+    this._route.params.subscribe(params &#x3D;&gt; {
+      this.app_uuid &#x3D; params[&#x27;app_uuid&#x27;];
+      if (this.app_uuid) {
+        this.loadSettings();
+        this.loadAppName();
+      }
+    });
+  }
+
+  private loadAppName(): void {
+    this._applicationsService.getApplicationById(this.app_uuid).subscribe({
+      next: (response: any) &#x3D;&gt; {
+        if (response.success &amp;&amp; response.data) {
+          this.appName &#x3D; response.data.app_name;
+          this.cdr.detectChanges();
+        }
+      },
+      error: () &#x3D;&gt; {}
+    });
+  }
+
+  private loadSettings(): void {
+    this.isLoading &#x3D; true;
+    this.cdr.detectChanges();
+    this._settingsService.getApplicationsSettings(this.app_uuid).subscribe({
+      next: (response) &#x3D;&gt; {
+        const dbSettings: ApplicationSettingInterface[] &#x3D; response?.data || [];
+        this.mergeSettings(dbSettings);
+        this.isLoading &#x3D; false;
+        this.cdr.detectChanges();
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(&#x27;Error al cargar settings&#x27;, err);
+        this.mergeSettings([]);
+        this.isLoading &#x3D; false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  private mergeSettings(dbSettings: ApplicationSettingInterface[]): void {
+    const schema &#x3D; this.getSettingsSchema();
+    this.settings &#x3D; schema.map(schemaItem &#x3D;&gt; {
+      const existing &#x3D; dbSettings.find(db &#x3D;&gt; db.apps_key &#x3D;&#x3D;&#x3D; schemaItem.apps_key);
+      if (existing) {
+        return {
+          ...existing,
+          apps_parameter: schemaItem.apps_parameter,
+          apps_description: schemaItem.apps_description,
+          apps_group: schemaItem.apps_group,
+          apps_options: schemaItem.apps_options
+        };
+      }
+      return { ...schemaItem };
+    });
+
+    this.groupSettingsByCategory();
+  }
+
+  private groupSettingsByCategory(): void {
+    const groupsMap &#x3D; new Map&lt;string, ApplicationSettingInterface[]&gt;();
+
+    for (const setting of this.settings) {
+      const group &#x3D; setting.apps_group || &#x27;General&#x27;;
+      if (!groupsMap.has(group)) {
+        groupsMap.set(group, []);
+      }
+      groupsMap.get(group)!.push(setting);
+    }
+
+    this.groupedSettings &#x3D; Array.from(groupsMap.entries()).map(([groupName, items]) &#x3D;&gt; ({
+      groupName,
+      items
+    }));
+  }
+
+  public getOptions(optionsString: string): string[] {
+    if (!optionsString) return [];
+    try {
+      const parsed &#x3D; JSON.parse(optionsString);
+      if (Array.isArray(parsed)) return parsed;
+    } catch (e) {}
+    return optionsString.split(&#x27;,&#x27;).map(s &#x3D;&gt; s.trim());
+  }
+
+  public getBooleanValue(val: string): boolean {
+    return val &#x3D;&#x3D;&#x3D; &#x27;true&#x27;;
+  }
+
+  public setBooleanValue(setting: ApplicationSettingInterface, val: boolean): void {
+    setting.apps_value &#x3D; val ? &#x27;true&#x27; : &#x27;false&#x27;;
+  }
+
+  private getSettingsSchema(): ApplicationSettingInterface[] {
+    return [
+      {
+        app_uuid: this.app_uuid,
+        apps_uuid: &#x27;1&#x27;,
+        apps_key: &#x27;email_header_bg&#x27;,
+        apps_parameter: &#x27;Color de Fondo Cabecera Email&#x27;,
+        apps_description: &#x27;Color hexadecimal o gradiente CSS para el fondo del banner superior de los correos.&#x27;,
+        apps_datatype: &#x27;color&#x27;,
+        apps_value: &#x27;#0f172a&#x27;,
+        apps_group: &#x27;Emails y Notificaciones&#x27;,
+        apps_options: &#x27;&#x27;,
+        apps_updatedat: new Date(),
+        apps_createdat: new Date()
+      },
+      {
+        app_uuid: this.app_uuid,
+        apps_uuid: &#x27;2&#x27;,
+        apps_key: &#x27;email_header_text&#x27;,
+        apps_parameter: &#x27;Color de Texto Cabecera Email&#x27;,
+        apps_description: &#x27;Color hexadecimal para el título del ecosistema de la app en la cabecera del correo.&#x27;,
+        apps_datatype: &#x27;color&#x27;,
+        apps_value: &#x27;#ffffff&#x27;,
+        apps_group: &#x27;Emails y Notificaciones&#x27;,
+        apps_options: &#x27;&#x27;,
+        apps_updatedat: new Date(),
+        apps_createdat: new Date()
+      },
+      {
+        app_uuid: this.app_uuid,
+        apps_uuid: &#x27;3&#x27;,
+        apps_key: &#x27;email_logo_url&#x27;,
+        apps_parameter: &#x27;URL del Logotipo del Email&#x27;,
+        apps_description: &#x27;Dirección web pública absoluta del logotipo a incluir sobre el encabezado del mail.&#x27;,
+        apps_datatype: &#x27;string&#x27;,
+        apps_value: &#x27;&#x27;,
+        apps_group: &#x27;Emails y Notificaciones&#x27;,
+        apps_options: &#x27;&#x27;,
+        apps_updatedat: new Date(),
+        apps_createdat: new Date()
+      },
+      {
+        app_uuid: this.app_uuid,
+        apps_uuid: &#x27;4&#x27;,
+        apps_key: &#x27;email_signature_name&#x27;,
+        apps_parameter: &#x27;Nombre de la Firma del Email&#x27;,
+        apps_description: &#x27;Firma a pie de página incluida en las notificaciones transaccionales automáticas.&#x27;,
+        apps_datatype: &#x27;string&#x27;,
+        apps_value: &#x27;&#x27;,
+        apps_group: &#x27;Emails y Notificaciones&#x27;,
+        apps_options: &#x27;&#x27;,
+        apps_updatedat: new Date(),
+        apps_createdat: new Date()
+      },
+      {
+        app_uuid: this.app_uuid,
+        apps_uuid: &#x27;5&#x27;,
+        apps_key: &#x27;app_port&#x27;,
+        apps_parameter: &#x27;Puerto de la Aplicación&#x27;,
+        apps_description: &#x27;Puerto local o de contenedor donde escucha el servicio (ej: 80, 3000, 8080).&#x27;,
+        apps_datatype: &#x27;number&#x27;,
+        apps_value: &#x27;80&#x27;,
+        apps_group: &#x27;Infraestructura y Red (Frontend)&#x27;,
+        apps_options: &#x27;&#x27;,
+        apps_updatedat: new Date(),
+        apps_createdat: new Date()
+      },
+      {
+        app_uuid: this.app_uuid,
+        apps_uuid: &#x27;6&#x27;,
+        apps_key: &#x27;app_domain&#x27;,
+        apps_parameter: &#x27;Dominio o URL de Acceso&#x27;,
+        apps_description: &#x27;Dirección o dominio público configurado para acceder a la aplicación.&#x27;,
+        apps_datatype: &#x27;string&#x27;,
+        apps_value: &#x27;&#x27;,
+        apps_group: &#x27;Infraestructura y Red (Frontend)&#x27;,
+        apps_options: &#x27;&#x27;,
+        apps_updatedat: new Date(),
+        apps_createdat: new Date()
+      },
+      {
+        app_uuid: this.app_uuid,
+        apps_uuid: &#x27;7&#x27;,
+        apps_key: &#x27;app_domain_expiration&#x27;,
+        apps_parameter: &#x27;Vencimiento del Dominio&#x27;,
+        apps_description: &#x27;Fecha límite de expiración del dominio configurado.&#x27;,
+        apps_datatype: &#x27;date&#x27;,
+        apps_value: &#x27;&#x27;,
+        apps_group: &#x27;Infraestructura y Red (Frontend)&#x27;,
+        apps_options: &#x27;&#x27;,
+        apps_updatedat: new Date(),
+        apps_createdat: new Date()
+      },
+      {
+        app_uuid: this.app_uuid,
+        apps_uuid: &#x27;5&#x27;,
+        apps_key: &#x27;api_port&#x27;,
+        apps_parameter: &#x27;Puerto de la Aplicación&#x27;,
+        apps_description: &#x27;Puerto local o de contenedor donde escucha el servicio (ej: 80, 3000, 8080).&#x27;,
+        apps_datatype: &#x27;number&#x27;,
+        apps_value: &#x27;80&#x27;,
+        apps_group: &#x27;Infraestructura y Red (Backend)&#x27;,
+        apps_options: &#x27;&#x27;,
+        apps_updatedat: new Date(),
+        apps_createdat: new Date()
+      },
+      {
+        app_uuid: this.app_uuid,
+        apps_uuid: &#x27;6&#x27;,
+        apps_key: &#x27;api_domain&#x27;,
+        apps_parameter: &#x27;Dominio o URL de Acceso&#x27;,
+        apps_description: &#x27;Dirección o dominio público configurado para acceder a la aplicación.&#x27;,
+        apps_datatype: &#x27;string&#x27;,
+        apps_value: &#x27;&#x27;,
+        apps_group: &#x27;Infraestructura y Red (Backend)&#x27;,
+        apps_options: &#x27;&#x27;,
+        apps_updatedat: new Date(),
+        apps_createdat: new Date()
+      },
+      {
+        app_uuid: this.app_uuid,
+        apps_uuid: &#x27;7&#x27;,
+        apps_key: &#x27;api_domain_expiration&#x27;,
+        apps_parameter: &#x27;Vencimiento del Dominio&#x27;,
+        apps_description: &#x27;Fecha límite de expiración del dominio configurado.&#x27;,
+        apps_datatype: &#x27;date&#x27;,
+        apps_value: &#x27;&#x27;,
+        apps_group: &#x27;Infraestructura y Red (Backend)&#x27;,
+        apps_options: &#x27;&#x27;,
+        apps_updatedat: new Date(),
+        apps_createdat: new Date()
+      }
+    ];
+  }
+
+  public onSave(): void {
+    this.loadingSave &#x3D; true;
+    this.successMessage &#x3D; &#x27;&#x27;;
+    this.errorMessage &#x3D; &#x27;&#x27;;
+    this.cdr.detectChanges();
+
+    const payloadSettings &#x3D; this.settings.map(s &#x3D;&gt; {
+      const isNew &#x3D; !s.apps_uuid || s.apps_uuid.length &lt; 5;
+      return {
+        ...s,
+        app_uuid: this.app_uuid,
+        apps_uuid: isNew ? &#x27;&#x27; : s.apps_uuid
+      };
+    });
+
+    this._settingsService.adjustApplicationSettings(this.app_uuid, payloadSettings).subscribe({
+      next: () &#x3D;&gt; {
+        this.loadingSave &#x3D; false;
+        this.successMessage &#x3D; &#x27;Las configuraciones se guardaron correctamente.&#x27;;
+        this.cdr.detectChanges();
+        this.loadSettings();
+        setTimeout(() &#x3D;&gt; this.onCancel(), 1500);
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(&#x27;Error al guardar ajustes:&#x27;, err);
+        this.loadingSave &#x3D; false;
+        this.errorMessage &#x3D; err.error?.message || &#x27;Hubo un error al procesar el guardado de configuraciones.&#x27;;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  public onCancel(): void {
+    this._location.back();
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;container-fluid animate-fade-in p-0&quot;&gt;
+  
+  &lt;!-- Breadcrumbs &amp; Header --&gt;
+  &lt;div class&#x3D;&quot;d-flex flex-column mb-4&quot;&gt;
+    &lt;nav aria-label&#x3D;&quot;breadcrumb&quot; class&#x3D;&quot;mb-2&quot;&gt;
+      &lt;ol class&#x3D;&quot;breadcrumb text-muted small mb-0 font-monospace&quot; style&#x3D;&quot;font-size: 0.75rem;&quot;&gt;
+        &lt;li class&#x3D;&quot;breadcrumb-item&quot;&gt;&lt;a routerLink&#x3D;&quot;/user/backoffice-suite/applications&quot; class&#x3D;&quot;text-decoration-none text-primary cursor-pointer&quot;&gt;Ecosistema&lt;/a&gt;&lt;/li&gt;
+        &lt;li class&#x3D;&quot;breadcrumb-item active text-dark&quot; aria-current&#x3D;&quot;page&quot;&gt;Configuración de Satélite&lt;/li&gt;
+        &lt;li class&#x3D;&quot;breadcrumb-item active text-dark fw-bold&quot; aria-current&#x3D;&quot;page&quot; *ngIf&#x3D;&quot;appName&quot;&gt;{{ appName }}&lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/nav&gt;
+    &lt;div class&#x3D;&quot;d-flex align-items-center gap-2&quot;&gt;
+      &lt;h1 class&#x3D;&quot;h4 fw-extrabold mb-0&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;Ajustes de Ecosistema: {{ appName || &#x27;Cargando...&#x27; }}&lt;/h1&gt;
+      &lt;span class&#x3D;&quot;badge bg-light text-secondary border rounded-pill font-monospace&quot; style&#x3D;&quot;font-size: 0.7rem;&quot;&gt;ID: {{ app_uuid }}&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;p class&#x3D;&quot;text-muted small mb-0&quot;&gt;Gestión de parámetros visuales, logos e identidades corporativas del satélite.&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Alertas de estado --&gt;
+  &lt;div *ngIf&#x3D;&quot;successMessage&quot; class&#x3D;&quot;alert alert-success rounded-3 small p-3 mb-4 animate-fade-in&quot; role&#x3D;&quot;alert&quot;&gt;
+    &lt;strong&gt;¡Éxito!&lt;/strong&gt; {{ successMessage }}
+  &lt;/div&gt;
+  &lt;div *ngIf&#x3D;&quot;errorMessage&quot; class&#x3D;&quot;alert alert-danger rounded-3 small p-3 mb-4 animate-fade-in&quot; role&#x3D;&quot;alert&quot;&gt;
+    &lt;strong&gt;Error:&lt;/strong&gt; {{ errorMessage }}
+  &lt;/div&gt;
+
+  &lt;!-- Loading State --&gt;
+  &lt;div *ngIf&#x3D;&quot;isLoading&quot; class&#x3D;&quot;d-flex flex-column align-items-center justify-content-center p-5 bg-white rounded-4 shadow-sm border border-light&quot;&gt;
+    &lt;div class&#x3D;&quot;spinner-border text-primary mb-3&quot; style&#x3D;&quot;width: 2.5rem; height: 2.5rem;&quot; role&#x3D;&quot;status&quot;&gt;&lt;/div&gt;
+    &lt;span class&#x3D;&quot;text-muted small fw-medium&quot;&gt;Cargando esquema de configuraciones...&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Configuraciones agrupadas --&gt;
+  &lt;div *ngIf&#x3D;&quot;!isLoading&quot; class&#x3D;&quot;pb-5 mb-5&quot;&gt;
+    &lt;div *ngFor&#x3D;&quot;let group of groupedSettings&quot; class&#x3D;&quot;card border-0 shadow-sm rounded-4 bg-white overflow-hidden mb-4 border border-light&quot;&gt;
+      
+      &lt;div class&#x3D;&quot;card-header bg-white p-4 border-bottom border-light&quot;&gt;
+        &lt;h3 class&#x3D;&quot;h6 fw-bold mb-0 d-flex align-items-center gap-2&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;
+          &lt;span&gt;⚙️&lt;/span&gt; Ajustes de {{ group.groupName }}
+        &lt;/h3&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;card-body p-0&quot;&gt;
+        &lt;div class&#x3D;&quot;list-group list-group-flush&quot;&gt;
+          &lt;div *ngFor&#x3D;&quot;let setting of group.items&quot; class&#x3D;&quot;list-group-item p-4 border-bottom border-light d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4 transition-all&quot;&gt;
+            
+            &lt;!-- Metadata del Ajuste --&gt;
+            &lt;div class&#x3D;&quot;flex-grow-1 min-w-0&quot;&gt;
+              &lt;div class&#x3D;&quot;d-flex align-items-center gap-2 mb-1&quot;&gt;
+                &lt;span class&#x3D;&quot;fw-bold text-dark text-sm&quot;&gt;{{ setting.apps_parameter }}&lt;/span&gt;
+                &lt;code class&#x3D;&quot;badge bg-light text-secondary font-monospace&quot; style&#x3D;&quot;font-size: 0.65rem;&quot;&gt;{{ setting.apps_key }}&lt;/code&gt;
+              &lt;/div&gt;
+              &lt;small class&#x3D;&quot;text-muted d-block&quot; style&#x3D;&quot;font-size: 0.75rem;&quot;&gt;{{ setting.apps_description }}&lt;/small&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Control del Ajuste --&gt;
+            &lt;div class&#x3D;&quot;d-flex align-items-center justify-content-md-end style-control-col&quot;&gt;
+              
+              &lt;!-- Boolean (Toggle Switch) --&gt;
+              &lt;div *ngIf&#x3D;&quot;setting.apps_datatype &#x3D;&#x3D;&#x3D; &#x27;boolean&#x27;&quot; class&#x3D;&quot;form-check form-switch p-0 m-0&quot;&gt;
+                &lt;input class&#x3D;&quot;form-check-input ms-0 cursor-pointer&quot; type&#x3D;&quot;checkbox&quot; role&#x3D;&quot;switch&quot;
+                       [checked]&#x3D;&quot;getBooleanValue(setting.apps_value)&quot;
+                       (change)&#x3D;&quot;setBooleanValue(setting, $any($event.target).checked)&quot;
+                       style&#x3D;&quot;width: 2.8em; height: 1.4em;&quot;&gt;
+              &lt;/div&gt;
+
+              &lt;!-- Select Dropdown --&gt;
+              &lt;select *ngIf&#x3D;&quot;setting.apps_datatype &#x3D;&#x3D;&#x3D; &#x27;select&#x27;&quot; [(ngModel)]&#x3D;&quot;setting.apps_value&quot; 
+                      class&#x3D;&quot;form-select px-3 py-2 rounded-3 text-sm&quot; style&#x3D;&quot;width: 260px; font-size: 0.8rem;&quot;&gt;
+                &lt;option *ngFor&#x3D;&quot;let opt of getOptions(setting.apps_options)&quot; [value]&#x3D;&quot;opt&quot;&gt;{{ opt }}&lt;/option&gt;
+              &lt;/select&gt;
+
+              &lt;!-- Color Picker --&gt;
+              &lt;div *ngIf&#x3D;&quot;setting.apps_datatype &#x3D;&#x3D;&#x3D; &#x27;color&#x27;&quot; class&#x3D;&quot;d-flex align-items-center gap-2 border px-2 py-1.5 rounded-3 bg-light&quot; style&#x3D;&quot;width: 160px;&quot;&gt;
+                &lt;input type&#x3D;&quot;color&quot; class&#x3D;&quot;form-control form-control-color border-0 p-0 cursor-pointer&quot; 
+                       [(ngModel)]&#x3D;&quot;setting.apps_value&quot; style&#x3D;&quot;width: 32px; height: 32px; border-radius: 4px; background: transparent;&quot;&gt;
+                &lt;span class&#x3D;&quot;font-monospace text-uppercase small text-secondary&quot; style&#x3D;&quot;font-size: 0.8rem;&quot;&gt;{{ setting.apps_value }}&lt;/span&gt;
+              &lt;/div&gt;
+
+              &lt;!-- Number --&gt;
+              &lt;input *ngIf&#x3D;&quot;setting.apps_datatype &#x3D;&#x3D;&#x3D; &#x27;number&#x27;&quot; type&#x3D;&quot;number&quot; [(ngModel)]&#x3D;&quot;setting.apps_value&quot;
+                     class&#x3D;&quot;form-control px-3 py-2 rounded-3 text-sm&quot; style&#x3D;&quot;width: 140px; font-size: 0.8rem;&quot; min&#x3D;&quot;0&quot;&gt;
+
+              &lt;!-- Date --&gt;
+              &lt;input *ngIf&#x3D;&quot;setting.apps_datatype &#x3D;&#x3D;&#x3D; &#x27;date&#x27;&quot; type&#x3D;&quot;date&quot; [(ngModel)]&#x3D;&quot;setting.apps_value&quot;
+                     class&#x3D;&quot;form-control px-3 py-2 rounded-3 text-sm&quot; style&#x3D;&quot;width: 200px; font-size: 0.8rem;&quot;&gt;
+
+              &lt;!-- String (Text Input) --&gt;
+              &lt;input *ngIf&#x3D;&quot;setting.apps_datatype &#x3D;&#x3D;&#x3D; &#x27;string&#x27;&quot; type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;setting.apps_value&quot;
+                     class&#x3D;&quot;form-control px-3 py-2 rounded-3 text-sm&quot; style&#x3D;&quot;width: 280px; font-size: 0.8rem;&quot; placeholder&#x3D;&quot;Completar valor...&quot;&gt;
+
+            &lt;/div&gt;
+
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Footer de Acciones Sticky --&gt;
+  &lt;div *ngIf&#x3D;&quot;!isLoading&quot; class&#x3D;&quot;sticky-bottom bg-white border p-4 shadow-sm d-flex justify-content-end align-items-center gap-3 rounded-4 mt-4 mb-4&quot;&gt;
+    &lt;button (click)&#x3D;&quot;onCancel()&quot; class&#x3D;&quot;btn btn-outline-secondary px-4 py-2.5 fw-semibold rounded-3 text-sm&quot; style&#x3D;&quot;font-size: 0.85rem;&quot; [disabled]&#x3D;&quot;loadingSave&quot;&gt;
+      Descartar Cambios
+    &lt;/button&gt;
+    &lt;button (click)&#x3D;&quot;onSave()&quot; class&#x3D;&quot;btn text-white px-4 py-2.5 fw-semibold transition-all rounded-3 shadow hover-btn-cyan d-flex align-items-center gap-2&quot; style&#x3D;&quot;background-color: #0A2540; font-size: 0.85rem;&quot; [disabled]&#x3D;&quot;loadingSave&quot;&gt;
+      &lt;span *ngIf&#x3D;&quot;loadingSave&quot; class&#x3D;&quot;spinner-border spinner-border-sm&quot; role&#x3D;&quot;status&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt;
+      {{ loadingSave ? &#x27;Guardando...&#x27; : &#x27;Guardar Configuraciones&#x27; }}
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./application-settings-tab.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.list-group-item {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  
+  &amp;:hover {
+    background-color: #fafbfc;
+  }
+}
+
+.style-control-col {
+  min-width: 280px;
+}
+
+.form-control-color {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  
+  &amp;::-webkit-color-swatch-wrapper {
+    padding: 0;
+  }
+  
+  &amp;::-webkit-color-swatch {
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+  }
+}
+
+/* Animación fade-in */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ajustes responsivos para el Sticky Footer */
+@media (max-width: 991.98px) {
+  .position-fixed.bottom-0.end-0.start-0 {
+    margin-left: 0 !important;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento HTML</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento HTML com diretiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="container-fluid animate-fade-in p-0">    <!-- Breadcrumbs & Header -->  <div class="d-flex flex-column mb-4">    <nav aria-label="breadcrumb" class="mb-2">      <ol class="breadcrumb text-muted small mb-0 font-monospace" style="font-size: 0.75rem;">        <li class="breadcrumb-item"><a routerLink="/user/backoffice-suite/applications" class="text-decoration-none text-primary cursor-pointer">Ecosistema</a></li>        <li class="breadcrumb-item active text-dark" aria-current="page">Configuración de Satélite</li>        <li class="breadcrumb-item active text-dark fw-bold" aria-current="page" *ngIf="appName">{{ appName }}</li>      </ol>    </nav>    <div class="d-flex align-items-center gap-2">      <h1 class="h4 fw-extrabold mb-0" style="color: #0A2540;">Ajustes de Ecosistema: {{ appName || \'Cargando...\' }}</h1>      <span class="badge bg-light text-secondary border rounded-pill font-monospace" style="font-size: 0.7rem;">ID: {{ app_uuid }}</span>    </div>    <p class="text-muted small mb-0">Gestión de parámetros visuales, logos e identidades corporativas del satélite.</p>  </div>  <!-- Alertas de estado -->  <div *ngIf="successMessage" class="alert alert-success rounded-3 small p-3 mb-4 animate-fade-in" role="alert">    <strong>¡Éxito!</strong> {{ successMessage }}  </div>  <div *ngIf="errorMessage" class="alert alert-danger rounded-3 small p-3 mb-4 animate-fade-in" role="alert">    <strong>Error:</strong> {{ errorMessage }}  </div>  <!-- Loading State -->  <div *ngIf="isLoading" class="d-flex flex-column align-items-center justify-content-center p-5 bg-white rounded-4 shadow-sm border border-light">    <div class="spinner-border text-primary mb-3" style="width: 2.5rem; height: 2.5rem;" role="status"></div>    <span class="text-muted small fw-medium">Cargando esquema de configuraciones...</span>  </div>  <!-- Configuraciones agrupadas -->  <div *ngIf="!isLoading" class="pb-5 mb-5">    <div *ngFor="let group of groupedSettings" class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden mb-4 border border-light">            <div class="card-header bg-white p-4 border-bottom border-light">        <h3 class="h6 fw-bold mb-0 d-flex align-items-center gap-2" style="color: #0A2540;">          <span>⚙️</span> Ajustes de {{ group.groupName }}        </h3>      </div>      <div class="card-body p-0">        <div class="list-group list-group-flush">          <div *ngFor="let setting of group.items" class="list-group-item p-4 border-bottom border-light d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4 transition-all">                        <!-- Metadata del Ajuste -->            <div class="flex-grow-1 min-w-0">              <div class="d-flex align-items-center gap-2 mb-1">                <span class="fw-bold text-dark text-sm">{{ setting.apps_parameter }}</span>                <code class="badge bg-light text-secondary font-monospace" style="font-size: 0.65rem;">{{ setting.apps_key }}</code>              </div>              <small class="text-muted d-block" style="font-size: 0.75rem;">{{ setting.apps_description }}</small>            </div>            <!-- Control del Ajuste -->            <div class="d-flex align-items-center justify-content-md-end style-control-col">                            <!-- Boolean (Toggle Switch) -->              <div *ngIf="setting.apps_datatype === \'boolean\'" class="form-check form-switch p-0 m-0">                <input class="form-check-input ms-0 cursor-pointer" type="checkbox" role="switch"                       [checked]="getBooleanValue(setting.apps_value)"                       (change)="setBooleanValue(setting, $any($event.target).checked)"                       style="width: 2.8em; height: 1.4em;">              </div>              <!-- Select Dropdown -->              <select *ngIf="setting.apps_datatype === \'select\'" [(ngModel)]="setting.apps_value"                       class="form-select px-3 py-2 rounded-3 text-sm" style="width: 260px; font-size: 0.8rem;">                <option *ngFor="let opt of getOptions(setting.apps_options)" [value]="opt">{{ opt }}</option>              </select>              <!-- Color Picker -->              <div *ngIf="setting.apps_datatype === \'color\'" class="d-flex align-items-center gap-2 border px-2 py-1.5 rounded-3 bg-light" style="width: 160px;">                <input type="color" class="form-control form-control-color border-0 p-0 cursor-pointer"                        [(ngModel)]="setting.apps_value" style="width: 32px; height: 32px; border-radius: 4px; background: transparent;">                <span class="font-monospace text-uppercase small text-secondary" style="font-size: 0.8rem;">{{ setting.apps_value }}</span>              </div>              <!-- Number -->              <input *ngIf="setting.apps_datatype === \'number\'" type="number" [(ngModel)]="setting.apps_value"                     class="form-control px-3 py-2 rounded-3 text-sm" style="width: 140px; font-size: 0.8rem;" min="0">              <!-- Date -->              <input *ngIf="setting.apps_datatype === \'date\'" type="date" [(ngModel)]="setting.apps_value"                     class="form-control px-3 py-2 rounded-3 text-sm" style="width: 200px; font-size: 0.8rem;">              <!-- String (Text Input) -->              <input *ngIf="setting.apps_datatype === \'string\'" type="text" [(ngModel)]="setting.apps_value"                     class="form-control px-3 py-2 rounded-3 text-sm" style="width: 280px; font-size: 0.8rem;" placeholder="Completar valor...">            </div>          </div>        </div>      </div>    </div>  </div>  <!-- Footer de Acciones Sticky -->  <div *ngIf="!isLoading" class="sticky-bottom bg-white border p-4 shadow-sm d-flex justify-content-end align-items-center gap-3 rounded-4 mt-4 mb-4">    <button (click)="onCancel()" class="btn btn-outline-secondary px-4 py-2.5 fw-semibold rounded-3 text-sm" style="font-size: 0.85rem;" [disabled]="loadingSave">      Descartar Cambios    </button>    <button (click)="onSave()" class="btn text-white px-4 py-2.5 fw-semibold transition-all rounded-3 shadow hover-btn-cyan d-flex align-items-center gap-2" style="background-color: #0A2540; font-size: 0.85rem;" [disabled]="loadingSave">      <span *ngIf="loadingSave" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>      {{ loadingSave ? \'Guardando...\' : \'Guardar Configuraciones\' }}    </button>  </div></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'ApplicationMaintenanceTabComponent', 'selector': 'app-application-maintenance-tab'},{'name': 'ApplicationSettingsTabComponent', 'selector': 'app-application-settings-tab'},{'name': 'ApplicationsTabComponent', 'selector': 'app-applications-tab'},{'name': 'AuditTabComponent', 'selector': 'app-audit-tab'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'BackofficeSuiteComponent', 'selector': 'app-backoffice-suite'},{'name': 'CompaniesTabComponent', 'selector': 'app-companies-tab'},{'name': 'ConfirmAccountComponent', 'selector': 'app-confirm-account'},{'name': 'ForgotPasswordComponent', 'selector': 'app-forgot-password'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LauncherTabComponent', 'selector': 'app-launcher-tab'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PublicLayoutComponent', 'selector': 'app-public-layout'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResetPasswordComponent', 'selector': 'app-reset-password'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'SubscriptionsTabComponent', 'selector': 'app-subscriptions-tab'},{'name': 'SupportWidgetComponent', 'selector': 'app-support-widget'},{'name': 'TicketsTabComponent', 'selector': 'app-tickets-tab'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ApplicationSettingsTabComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> resultados correspondentes "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">Nenhum resultado correspondente "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ApplicationSettingsTabComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

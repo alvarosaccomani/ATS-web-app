@@ -1,0 +1,1901 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ats-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/material.css">
+    
+<style id="compodoc-lang-custom-styles">
+  .compodoc-lang-container {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 15px;
+    margin-right: 15px;
+    z-index: 1050;
+  }
+  .compodoc-lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 28px 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: all 0.2s ease-in-out;
+  }
+  .compodoc-lang-select:hover {
+    border-color: #3b82f6;
+  }
+  body.dark .compodoc-lang-select,
+  [data-theme="dark"] .compodoc-lang-select {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  }
+</style>
+<script id="compodoc-lang-custom-script">
+  function onCompodocLanguageChange(event) {
+    var newLang = event.target.value;
+    if (!newLang) return;
+    localStorage.setItem('compodoc_lang', newLang);
+
+    var currentPath = window.location.pathname;
+    // Identificar el bloque /es/, /en/ o /pt/ en el path
+    var match = currentPath.match(/(.*?\/)(es|en|pt)(\/.*)?$/);
+    if (match) {
+      var basePath = match[1];
+      var restPath = match[3] || '/index.html';
+      window.location.href = basePath + newLang + restPath;
+    } else {
+      window.location.href = '../' + newLang + '/index.html';
+    }
+  }
+</script>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">ats-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Escribe para buscar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  BackofficeSuiteComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/user/backoffice-suite/backoffice-suite.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+    <p class="comment">
+        <h3>Implementa</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Meta datos</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-backoffice-suite</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./backoffice-suite.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./backoffice-suite.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./backoffice-suite.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No hay resultados que coincidan.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Índice</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propiedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#_authService" >_authService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#_companiesService" >_companiesService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#companyErrorMessage" >companyErrorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#companyForm" >companyForm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#createCompanyModalOpen" >createCompanyModalOpen</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#isMobileMenuOpen" >isMobileMenuOpen</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadingSaveCompany" >loadingSaveCompany</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#userCompanies" >userCompanies</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#closeCreateCompanyModal" >closeCreateCompanyModal</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#closeMobileMenu" >closeMobileMenu</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadUserCompanies" >loadUserCompanies</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#logout" >logout</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#openCreateCompanyModal" >openCreateCompanyModal</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#selectCompany" >selectCompany</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#submitCreateCompany" >submitCreateCompany</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#toggleMobileMenu" >toggleMobileMenu</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_authService: <a href="../injectables/AuthService.html" target="_self">AuthService</a>, _companiesService: <a href="../injectables/CompaniesService.html" target="_self">CompaniesService</a>, router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>, cdr: <a href="https://angular.dev/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>, fb: <a href="https://angular.dev/api/forms/FormBuilder" target="_blank">FormBuilder</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="26" class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:26</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parámetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nombre</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_authService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/AuthService.html" target="_self" >AuthService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>_companiesService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CompaniesService.html" target="_self" >CompaniesService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>fb</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/forms/FormBuilder" target="_blank" >FormBuilder</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="closeCreateCompanyModal"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>closeCreateCompanyModal</b></span>
+                        <a href="#closeCreateCompanyModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>closeCreateCompanyModal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="91"
+                                    class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:91</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="closeMobileMenu"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>closeMobileMenu</b></span>
+                        <a href="#closeMobileMenu"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>closeMobileMenu()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="50"
+                                    class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:50</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadUserCompanies"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadUserCompanies</b></span>
+                        <a href="#loadUserCompanies"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadUserCompanies()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="58"
+                                    class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="logout"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>logout</b></span>
+                        <a href="#logout"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>logout()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="132"
+                                    class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:132</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="54"
+                                    class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:54</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openCreateCompanyModal"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>openCreateCompanyModal</b></span>
+                        <a href="#openCreateCompanyModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>openCreateCompanyModal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="84"
+                                    class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:84</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectCompany"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>selectCompany</b></span>
+                        <a href="#selectCompany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>selectCompany(company: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="79"
+                                    class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:79</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>company</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submitCreateCompany"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>submitCreateCompany</b></span>
+                        <a href="#submitCreateCompany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>submitCreateCompany()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="96"
+                                    class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:96</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleMobileMenu"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>toggleMobileMenu</b></span>
+                        <a href="#toggleMobileMenu"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>toggleMobileMenu()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="46"
+                                    class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propiedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_authService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>_authService</b></span>
+                        <a href="#_authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../injectables/AuthService.html" target="_self" >AuthService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="29" class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_companiesService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>_companiesService</b></span>
+                        <a href="#_companiesService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../injectables/CompaniesService.html" target="_self" >CompaniesService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="30" class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="companyErrorMessage"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>companyErrorMessage</b></span>
+                        <a href="#companyErrorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>string | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="25" class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="companyForm"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>companyForm</b></span>
+                        <a href="#companyForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://angular.dev/api/forms/FormGroup" target="_blank" >FormGroup</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="26" class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createCompanyModalOpen"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>createCompanyModalOpen</b></span>
+                        <a href="#createCompanyModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="23" class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:23</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isMobileMenuOpen"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>isMobileMenuOpen</b></span>
+                        <a href="#isMobileMenuOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="21" class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:21</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadingSaveCompany"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadingSaveCompany</b></span>
+                        <a href="#loadingSaveCompany"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="24" class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:24</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="userCompanies"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>userCompanies</b></span>
+                        <a href="#userCompanies"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/UserCompanyRelationItem.html" target="_self" >UserCompanyRelationItem[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="20" class="link-to-prism">src/app/user/backoffice-suite/backoffice-suite.component.ts:20</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { RouterModule, Router } from &#x27;@angular/router&#x27;;
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from &#x27;@angular/forms&#x27;;
+import { AuthService } from &#x27;../../core/services/auth.service&#x27;;
+import { CompaniesService, UserCompanyRelationItem } from &#x27;../../core/services/companies.service&#x27;;
+
+@Component({
+  selector: &#x27;app-backoffice-suite&#x27;,
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    ReactiveFormsModule
+  ],
+  templateUrl: &#x27;./backoffice-suite.component.html&#x27;,
+  styleUrl: &#x27;./backoffice-suite.component.scss&#x27;,
+})
+export class BackofficeSuiteComponent implements OnInit {
+  public userCompanies: UserCompanyRelationItem[] &#x3D; [];
+  public isMobileMenuOpen &#x3D; false;
+
+  public createCompanyModalOpen &#x3D; false;
+  public loadingSaveCompany &#x3D; false;
+  public companyErrorMessage: string | null &#x3D; null;
+  public companyForm: FormGroup;
+
+  constructor(
+    public _authService: AuthService,
+    public _companiesService: CompaniesService,
+    private router: Router,
+    private cdr: ChangeDetectorRef,
+    private fb: FormBuilder
+  ) {
+    this.companyForm &#x3D; this.fb.group({
+      cmp_cod: [&#x27;&#x27;, [Validators.required]],
+      cmp_name: [&#x27;&#x27;, [Validators.required]],
+      cmp_cuit: [&#x27;&#x27;],
+      cmp_address: [&#x27;&#x27;],
+      cmp_phone: [&#x27;&#x27;],
+      cmp_email: [&#x27;&#x27;, [Validators.email]],
+      cmp_description: [&#x27;&#x27;]
+    });
+  }
+
+  public toggleMobileMenu(): void {
+    this.isMobileMenuOpen &#x3D; !this.isMobileMenuOpen;
+  }
+
+  public closeMobileMenu(): void {
+    this.isMobileMenuOpen &#x3D; false;
+  }
+
+  ngOnInit(): void {
+    this.loadUserCompanies();
+  }
+
+  public loadUserCompanies(): void {
+    const user &#x3D; this._authService.currentUser();
+    if (user?.usr_uuid) {
+      this._companiesService.getUserCompanies(user.usr_uuid).subscribe({
+        next: (response: any) &#x3D;&gt; {
+          if (response.success &amp;&amp; Array.isArray(response.data)) {
+            this.userCompanies &#x3D; response.data;
+            if (response.data.length &gt; 0 &amp;&amp; !this._companiesService.activeCompany()) {
+              const firstCompany &#x3D; response.data[0].company || response.data[0];
+              this._companiesService.setActiveCompany(firstCompany);
+            }
+            this.cdr.detectChanges();
+          }
+        },
+        error: (error: any) &#x3D;&gt; {
+          console.error(&#x27;Error al cargar empresas del usuario:&#x27;, error);
+        }
+      });
+    }
+  }
+
+  public selectCompany(company: any): void {
+    this._companiesService.setActiveCompany(company);
+    this.cdr.detectChanges();
+  }
+
+  public openCreateCompanyModal(): void {
+    this.companyForm.reset();
+    this.companyErrorMessage &#x3D; null;
+    this.createCompanyModalOpen &#x3D; true;
+    this.closeMobileMenu();
+  }
+
+  public closeCreateCompanyModal(): void {
+    this.createCompanyModalOpen &#x3D; false;
+    this.companyErrorMessage &#x3D; null;
+  }
+
+  public submitCreateCompany(): void {
+    if (this.companyForm.invalid) {
+      this.companyForm.markAllAsTouched();
+      return;
+    }
+
+    this.loadingSaveCompany &#x3D; true;
+    this.companyErrorMessage &#x3D; null;
+
+    const user &#x3D; this._authService.currentUser();
+    const payload &#x3D; {
+      ...this.companyForm.value,
+      usr_uuid: user?.usr_uuid
+    };
+
+    this._companiesService.saveCompany(payload).subscribe({
+      next: (res: any) &#x3D;&gt; {
+        this.loadingSaveCompany &#x3D; false;
+        if (res.success &amp;&amp; res.data) {
+          const newCompany &#x3D; res.data;
+          this.closeCreateCompanyModal();
+          this.loadUserCompanies();
+          this._companiesService.setActiveCompany(newCompany);
+        } else {
+          this.companyErrorMessage &#x3D; res.message || &#x27;No se pudo registrar la empresa.&#x27;;
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) &#x3D;&gt; {
+        this.loadingSaveCompany &#x3D; false;
+        this.companyErrorMessage &#x3D; err.error?.message || err.message || &#x27;Error al registrar la empresa.&#x27;;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  public logout(): void {
+    this._authService.logout();
+    this.router.navigate([&#x27;/auth/login&#x27;]);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;d-flex flex-column flex-md-row bg-light min-vh-screen text-dark font-sans&quot; *ngIf&#x3D;&quot;_authService.currentUser() as user&quot;&gt;
+  
+  &lt;!-- BARRA SUPERIOR MOBILE (Sólo visible en &lt; md) --&gt;
+  &lt;header class&#x3D;&quot;d-flex d-md-none align-items-center justify-content-between bg-white border-bottom px-3 py-2 sticky-top shadow-sm&quot; style&#x3D;&quot;z-index: 1030;&quot;&gt;
+    &lt;div class&#x3D;&quot;d-flex align-items-center gap-2&quot;&gt;
+      &lt;button class&#x3D;&quot;btn btn-light border-0 p-2 d-flex align-items-center justify-content-center rounded-3&quot; 
+              type&#x3D;&quot;button&quot; 
+              (click)&#x3D;&quot;toggleMobileMenu()&quot; 
+              aria-label&#x3D;&quot;Abrir menú&quot;&gt;
+        &lt;svg width&#x3D;&quot;22&quot; height&#x3D;&quot;22&quot; viewBox&#x3D;&quot;0 0 24 24&quot; fill&#x3D;&quot;none&quot; stroke&#x3D;&quot;currentColor&quot; stroke-width&#x3D;&quot;2&quot; stroke-linecap&#x3D;&quot;round&quot; stroke-linejoin&#x3D;&quot;round&quot;&gt;
+          &lt;line x1&#x3D;&quot;3&quot; y1&#x3D;&quot;12&quot; x2&#x3D;&quot;21&quot; y2&#x3D;&quot;12&quot;&gt;&lt;/line&gt;
+          &lt;line x1&#x3D;&quot;3&quot; y1&#x3D;&quot;6&quot; x2&#x3D;&quot;21&quot; y2&#x3D;&quot;6&quot;&gt;&lt;/line&gt;
+          &lt;line x1&#x3D;&quot;3&quot; y1&#x3D;&quot;18&quot; x2&#x3D;&quot;21&quot; y2&#x3D;&quot;18&quot;&gt;&lt;/line&gt;
+        &lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;div class&#x3D;&quot;d-flex align-items-center&quot;&gt;
+        &lt;svg class&#x3D;&quot;me-2&quot; width&#x3D;&quot;24&quot; height&#x3D;&quot;24&quot; viewBox&#x3D;&quot;0 0 100 100&quot; fill&#x3D;&quot;none&quot; xmlns&#x3D;&quot;http://www.w3.org/2000/svg&quot;&gt;
+          &lt;polygon points&#x3D;&quot;50,15 15,75 85,75&quot; stroke&#x3D;&quot;#0A2540&quot; stroke-width&#x3D;&quot;6&quot; stroke-linejoin&#x3D;&quot;round&quot;/&gt;
+          &lt;circle cx&#x3D;&quot;50&quot; cy&#x3D;&quot;15&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+          &lt;circle cx&#x3D;&quot;15&quot; cy&#x3D;&quot;75&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+          &lt;circle cx&#x3D;&quot;85&quot; cy&#x3D;&quot;75&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+          &lt;circle cx&#x3D;&quot;50&quot; cy&#x3D;&quot;55&quot; r&#x3D;&quot;14&quot; fill&#x3D;&quot;#0A2540&quot;/&gt;
+        &lt;/svg&gt;
+        &lt;div class&#x3D;&quot;d-flex flex-column&quot;&gt;
+          &lt;span class&#x3D;&quot;fw-bold text-dark mb-0 lh-1 small&quot;&gt;ATS Suite&lt;/span&gt;
+          &lt;small class&#x3D;&quot;text-uppercase text-muted style-title&quot; style&#x3D;&quot;font-size: 0.55rem;&quot;&gt;Backoffice&lt;/small&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class&#x3D;&quot;d-flex align-items-center gap-2&quot;&gt;
+      &lt;span class&#x3D;&quot;badge d-inline-flex align-items-center gap-1 px-2.5 py-1 text-dark bg-white border rounded-pill small shadow-sm&quot; style&#x3D;&quot;font-size: 0.7rem;&quot;&gt;
+        &lt;span class&#x3D;&quot;spinner-grow spinner-grow-sm text-success&quot; style&#x3D;&quot;width: 6px; height: 6px;&quot;&gt;&lt;/span&gt;
+        SSO
+      &lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;!-- TELÓN / BACKDROP EN MOBILE --&gt;
+  &lt;div class&#x3D;&quot;sidebar-backdrop d-md-none&quot; [class.show]&#x3D;&quot;isMobileMenuOpen&quot; (click)&#x3D;&quot;closeMobileMenu()&quot;&gt;&lt;/div&gt;
+
+  &lt;!-- BARRA LATERAL (SIDEBAR DRAWER) --&gt;
+  &lt;aside class&#x3D;&quot;sidebar-drawer bg-white border-end d-flex flex-column justify-content-between p-3&quot; [class.show]&#x3D;&quot;isMobileMenuOpen&quot;&gt;
+    &lt;div&gt;
+      &lt;!-- Marca y Botón de cierre en mobile --&gt;
+      &lt;div class&#x3D;&quot;d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom&quot;&gt;
+        &lt;div class&#x3D;&quot;d-flex align-items-center&quot;&gt;
+          &lt;svg class&#x3D;&quot;me-2&quot; width&#x3D;&quot;28&quot; height&#x3D;&quot;28&quot; viewBox&#x3D;&quot;0 0 100 100&quot; fill&#x3D;&quot;none&quot; xmlns&#x3D;&quot;http://www.w3.org/2000/svg&quot;&gt;
+            &lt;polygon points&#x3D;&quot;50,15 15,75 85,75&quot; stroke&#x3D;&quot;#0A2540&quot; stroke-width&#x3D;&quot;6&quot; stroke-linejoin&#x3D;&quot;round&quot;/&gt;
+            &lt;circle cx&#x3D;&quot;50&quot; cy&#x3D;&quot;15&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+            &lt;circle cx&#x3D;&quot;15&quot; cy&#x3D;&quot;75&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+            &lt;circle cx&#x3D;&quot;85&quot; cy&#x3D;&quot;75&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+            &lt;circle cx&#x3D;&quot;50&quot; cy&#x3D;&quot;55&quot; r&#x3D;&quot;14&quot; fill&#x3D;&quot;#0A2540&quot;/&gt;
+          &lt;/svg&gt;
+          &lt;div class&#x3D;&quot;d-flex flex-column&quot;&gt;
+            &lt;span class&#x3D;&quot;fw-bold text-dark mb-0 lh-1&quot;&gt;ATS Suite&lt;/span&gt;
+            &lt;small class&#x3D;&quot;text-uppercase text-muted tracking-widest style-title&quot;&gt;Backoffice&lt;/small&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;button class&#x3D;&quot;btn-close d-md-none shadow-none&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;closeMobileMenu()&quot; aria-label&#x3D;&quot;Cerrar menú&quot;&gt;&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Menú de Navegación con routerLink --&gt;
+      &lt;ul class&#x3D;&quot;nav nav-pills flex-column gap-1 small fw-semibold&quot;&gt;
+        &lt;li class&#x3D;&quot;nav-item&quot;&gt;
+          &lt;a [routerLink]&#x3D;&quot;[&#x27;/user/backoffice-suite/launcher&#x27;]&quot; 
+             routerLinkActive&#x3D;&quot;active-menu-btn text-white&quot;
+             [routerLinkActiveOptions]&#x3D;&quot;{ exact: true }&quot;
+             (click)&#x3D;&quot;closeMobileMenu()&quot;
+             class&#x3D;&quot;btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent&quot;&gt;
+            &lt;span&gt;🏠&lt;/span&gt; Inicio / Launcher
+          &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class&#x3D;&quot;nav-item&quot;&gt;
+          &lt;a [routerLink]&#x3D;&quot;[&#x27;/user/backoffice-suite/subscriptions&#x27;]&quot; 
+             routerLinkActive&#x3D;&quot;active-menu-btn text-white&quot;
+             (click)&#x3D;&quot;closeMobileMenu()&quot;
+             class&#x3D;&quot;btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent&quot;&gt;
+            &lt;span&gt;💳&lt;/span&gt; Mis Suscripciones
+          &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;!-- Solapa visible sólo para administradores del sistema --&gt;
+        &lt;li class&#x3D;&quot;nav-item&quot; *ngIf&#x3D;&quot;user.usr_sysadmin&quot;&gt;
+          &lt;a [routerLink]&#x3D;&quot;[&#x27;/user/backoffice-suite/audit&#x27;]&quot;
+             routerLinkActive&#x3D;&quot;active-menu-btn text-white&quot;
+             (click)&#x3D;&quot;closeMobileMenu()&quot;
+             class&#x3D;&quot;btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent&quot;&gt;
+            &lt;span&gt;🛡️&lt;/span&gt; Auditoría Global
+          &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class&#x3D;&quot;nav-item&quot; *ngIf&#x3D;&quot;user.usr_sysadmin&quot;&gt;
+          &lt;a [routerLink]&#x3D;&quot;[&#x27;/user/backoffice-suite/applications&#x27;]&quot;
+             routerLinkActive&#x3D;&quot;active-menu-btn text-white&quot;
+             (click)&#x3D;&quot;closeMobileMenu()&quot;
+             class&#x3D;&quot;btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent&quot;&gt;
+            &lt;span&gt;⚙️&lt;/span&gt; Aplicaciones
+          &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class&#x3D;&quot;nav-item&quot; *ngIf&#x3D;&quot;user.usr_sysadmin&quot;&gt;
+          &lt;a [routerLink]&#x3D;&quot;[&#x27;/user/backoffice-suite/companies&#x27;]&quot;
+             routerLinkActive&#x3D;&quot;active-menu-btn text-white&quot;
+             (click)&#x3D;&quot;closeMobileMenu()&quot;
+             class&#x3D;&quot;btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent&quot;&gt;
+            &lt;span&gt;🏢&lt;/span&gt; Empresas Globales
+          &lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li class&#x3D;&quot;nav-item&quot;&gt;
+          &lt;a [routerLink]&#x3D;&quot;[&#x27;/user/backoffice-suite/tickets&#x27;]&quot;
+             routerLinkActive&#x3D;&quot;active-menu-btn text-white&quot;
+             (click)&#x3D;&quot;closeMobileMenu()&quot;
+             class&#x3D;&quot;btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent&quot;&gt;
+            &lt;span&gt;🎫&lt;/span&gt; Soporte / Tickets
+          &lt;/a&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Perfil de usuario en el Footer de Sidebar --&gt;
+    &lt;div class&#x3D;&quot;border-top pt-3 d-flex align-items-center justify-content-between&quot;&gt;
+      &lt;div class&#x3D;&quot;d-flex align-items-center min-w-0 me-2&quot;&gt;
+        &lt;div class&#x3D;&quot;rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-2 shadow-sm&quot; 
+             style&#x3D;&quot;width: 36px; height: 36px; flex-shrink: 0; background-color: #0A2540; font-size: 0.8rem;&quot;&gt;
+          {{ user.usr_name.charAt(0) }}{{ user.usr_surname.charAt(0) }}
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;d-flex flex-column min-w-0&quot;&gt;
+          &lt;span class&#x3D;&quot;fw-bold small text-dark text-truncate lh-1&quot;&gt;{{ user.usr_name }} {{ user.usr_surname }}&lt;/span&gt;
+          &lt;small class&#x3D;&quot;text-muted text-truncate&quot; style&#x3D;&quot;font-size: 0.7rem;&quot;&gt;{{ user.usr_email }}&lt;/small&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button class&#x3D;&quot;btn btn-sm btn-link text-danger p-0 text-decoration-none fw-bold small&quot; (click)&#x3D;&quot;logout()&quot;&gt;
+        Salir
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/aside&gt;
+
+  &lt;!-- CONTENEDOR PRINCIPAL --&gt;
+  &lt;main class&#x3D;&quot;flex-grow-1 p-3 p-md-5&quot; style&#x3D;&quot;max-width: 1400px; overflow-x: hidden;&quot;&gt;
+    
+    &lt;!-- Encabezado superior --&gt;
+    &lt;header class&#x3D;&quot;d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 mb-md-5&quot;&gt;
+      &lt;div&gt;
+        &lt;h1 class&#x3D;&quot;h3 fw-extrabold tracking-tight mb-1&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;Hola de nuevo, {{ user.usr_name }}&lt;/h1&gt;
+        &lt;p class&#x3D;&quot;text-muted small mb-0&quot;&gt;Gestioná tus plataformas autorizadas y monitoreá el estado del Shared Kernel.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;d-flex align-items-center gap-2&quot;&gt;
+        &lt;!-- SELECTOR DE EMPRESA ACTIVA (TENANT SWITCHER) --&gt;
+        &lt;div class&#x3D;&quot;dropdown&quot;&gt;
+          &lt;button class&#x3D;&quot;btn btn-sm btn-white border rounded-pill px-3 py-2 dropdown-toggle d-flex align-items-center gap-2 shadow-sm text-dark small&quot; type&#x3D;&quot;button&quot; data-bs-toggle&#x3D;&quot;dropdown&quot; aria-expanded&#x3D;&quot;false&quot;&gt;
+            &lt;span class&#x3D;&quot;badge bg-primary bg-opacity-10 text-primary rounded-circle p-1&quot;&gt;🏢&lt;/span&gt;
+            &lt;span class&#x3D;&quot;fw-bold&quot;&gt;{{ _companiesService.activeCompany()?.cmp_name || &#x27;Sin Empresa&#x27; }}&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;ul class&#x3D;&quot;dropdown-menu dropdown-menu-end shadow border-0 rounded-3 p-2&quot; style&#x3D;&quot;min-width: 220px;&quot;&gt;
+            &lt;li&gt;&lt;h6 class&#x3D;&quot;dropdown-header text-uppercase small text-muted font-monospace&quot; style&#x3D;&quot;font-size: 0.65rem;&quot;&gt;Empresas Asociadas&lt;/h6&gt;&lt;/li&gt;
+            &lt;li *ngFor&#x3D;&quot;let item of userCompanies&quot;&gt;
+              &lt;button class&#x3D;&quot;dropdown-item rounded-2 small d-flex justify-content-between align-items-center py-2&quot; 
+                      (click)&#x3D;&quot;selectCompany(item.company || item)&quot;&gt;
+                &lt;span class&#x3D;&quot;fw-semibold&quot;&gt;{{ (item.company?.cmp_name || &#x27;Empresa&#x27;) }}&lt;/span&gt;
+                &lt;span class&#x3D;&quot;badge bg-light text-secondary ms-2 small&quot; style&#x3D;&quot;font-size: 0.65rem;&quot;&gt;{{ item.usrcmp_role || &#x27;MIEMBRO&#x27; }}&lt;/span&gt;
+              &lt;/button&gt;
+            &lt;/li&gt;
+            &lt;li *ngIf&#x3D;&quot;userCompanies.length &#x3D;&#x3D;&#x3D; 0&quot; class&#x3D;&quot;dropdown-item text-muted small py-2&quot;&gt;
+              &lt;small class&#x3D;&quot;fst-italic&quot;&gt;Sin empresas vinculadas&lt;/small&gt;
+            &lt;/li&gt;
+            &lt;li&gt;&lt;hr class&#x3D;&quot;dropdown-divider my-1&quot;&gt;&lt;/li&gt;
+            &lt;li&gt;
+              &lt;button class&#x3D;&quot;dropdown-item rounded-2 small text-primary fw-semibold d-flex align-items-center gap-2 py-2&quot; (click)&#x3D;&quot;openCreateCompanyModal()&quot;&gt;
+                &lt;span&gt;＋&lt;/span&gt; Registrar Nueva Empresa
+              &lt;/button&gt;
+            &lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+
+        &lt;!-- BOTÓN DIRECTO REGISTRAR EMPRESA --&gt;
+        &lt;button class&#x3D;&quot;btn btn-sm btn-outline-primary rounded-pill px-3 py-2 d-flex align-items-center gap-1.5 shadow-sm small fw-semibold&quot; (click)&#x3D;&quot;openCreateCompanyModal()&quot;&gt;
+          &lt;span&gt;＋&lt;/span&gt; Registrar Empresa
+        &lt;/button&gt;
+
+        &lt;span class&#x3D;&quot;badge d-none d-md-inline-flex align-items-center gap-1.5 px-3 py-2 text-dark bg-white border rounded-pill small shadow-sm&quot;&gt;
+          &lt;span class&#x3D;&quot;spinner-grow spinner-grow-sm text-success&quot; style&#x3D;&quot;width: 8px; height: 8px;&quot;&gt;&lt;/span&gt;
+          SSO Activo
+        &lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;!-- Renderizado dinámico de la subruta activa --&gt;
+    &lt;router-outlet&gt;&lt;/router-outlet&gt;
+
+  &lt;/main&gt;
+
+  &lt;!-- MODAL DE REGISTRO DE NUEVA EMPRESA --&gt;
+  &lt;div class&#x3D;&quot;modal fade show d-block&quot; tabindex&#x3D;&quot;-1&quot; *ngIf&#x3D;&quot;createCompanyModalOpen&quot; style&#x3D;&quot;background-color: rgba(0,0,0,0.5); z-index: 1055;&quot;&gt;
+    &lt;div class&#x3D;&quot;modal-dialog modal-dialog-centered modal-lg&quot;&gt;
+      &lt;div class&#x3D;&quot;modal-content border-0 shadow-lg rounded-4 overflow-hidden&quot;&gt;
+        &lt;div class&#x3D;&quot;modal-header border-bottom px-4 py-3 bg-light&quot;&gt;
+          &lt;div class&#x3D;&quot;d-flex align-items-center gap-2&quot;&gt;
+            &lt;span class&#x3D;&quot;fs-4&quot;&gt;🏢&lt;/span&gt;
+            &lt;div&gt;
+              &lt;h5 class&#x3D;&quot;modal-title fw-bold mb-0 text-dark&quot;&gt;Registrar Nueva Empresa&lt;/h5&gt;
+              &lt;small class&#x3D;&quot;text-muted&quot;&gt;Completá los datos para crear tu organización y vincularte como Administrador (OWNER).&lt;/small&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn-close&quot; (click)&#x3D;&quot;closeCreateCompanyModal()&quot; aria-label&#x3D;&quot;Close&quot;&gt;&lt;/button&gt;
+        &lt;/div&gt;
+        
+        &lt;form [formGroup]&#x3D;&quot;companyForm&quot; (ngSubmit)&#x3D;&quot;submitCreateCompany()&quot;&gt;
+          &lt;div class&#x3D;&quot;modal-body p-4&quot;&gt;
+            
+            &lt;div class&#x3D;&quot;alert alert-danger d-flex align-items-center gap-2 rounded-3&quot; *ngIf&#x3D;&quot;companyErrorMessage&quot;&gt;
+              &lt;span&gt;⚠️&lt;/span&gt;
+              &lt;span class&#x3D;&quot;small&quot;&gt;{{ companyErrorMessage }}&lt;/span&gt;
+            &lt;/div&gt;
+
+            &lt;div class&#x3D;&quot;row g-3&quot;&gt;
+              &lt;div class&#x3D;&quot;col-md-4&quot;&gt;
+                &lt;label class&#x3D;&quot;form-label fw-semibold small text-dark&quot;&gt;Código / Sigla &lt;span class&#x3D;&quot;text-danger&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+                &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control form-control-sm rounded-2&quot; formControlName&#x3D;&quot;cmp_cod&quot; placeholder&#x3D;&quot;Ej: ACME&quot;&gt;
+                &lt;div class&#x3D;&quot;text-danger small mt-1&quot; *ngIf&#x3D;&quot;companyForm.get(&#x27;cmp_cod&#x27;)?.touched &amp;&amp; companyForm.get(&#x27;cmp_cod&#x27;)?.errors?.[&#x27;required&#x27;]&quot;&gt;
+                  El código es obligatorio.
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              &lt;div class&#x3D;&quot;col-md-8&quot;&gt;
+                &lt;label class&#x3D;&quot;form-label fw-semibold small text-dark&quot;&gt;Nombre de la Empresa &lt;span class&#x3D;&quot;text-danger&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+                &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control form-control-sm rounded-2&quot; formControlName&#x3D;&quot;cmp_name&quot; placeholder&#x3D;&quot;Ej: Acme Corporation S.A.&quot;&gt;
+                &lt;div class&#x3D;&quot;text-danger small mt-1&quot; *ngIf&#x3D;&quot;companyForm.get(&#x27;cmp_name&#x27;)?.touched &amp;&amp; companyForm.get(&#x27;cmp_name&#x27;)?.errors?.[&#x27;required&#x27;]&quot;&gt;
+                  El nombre es obligatorio.
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              &lt;div class&#x3D;&quot;col-md-6&quot;&gt;
+                &lt;label class&#x3D;&quot;form-label fw-semibold small text-dark&quot;&gt;CUIT / Identificación Fiscal&lt;/label&gt;
+                &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control form-control-sm rounded-2&quot; formControlName&#x3D;&quot;cmp_cuit&quot; placeholder&#x3D;&quot;Ej: 30-12345678-9&quot;&gt;
+              &lt;/div&gt;
+
+              &lt;div class&#x3D;&quot;col-md-6&quot;&gt;
+                &lt;label class&#x3D;&quot;form-label fw-semibold small text-dark&quot;&gt;Email de Contacto&lt;/label&gt;
+                &lt;input type&#x3D;&quot;email&quot; class&#x3D;&quot;form-control form-control-sm rounded-2&quot; formControlName&#x3D;&quot;cmp_email&quot; placeholder&#x3D;&quot;contacto@acme.com&quot;&gt;
+                &lt;div class&#x3D;&quot;text-danger small mt-1&quot; *ngIf&#x3D;&quot;companyForm.get(&#x27;cmp_email&#x27;)?.touched &amp;&amp; companyForm.get(&#x27;cmp_email&#x27;)?.errors?.[&#x27;email&#x27;]&quot;&gt;
+                  Formato de email inválido.
+                &lt;/div&gt;
+              &lt;/div&gt;
+
+              &lt;div class&#x3D;&quot;col-md-6&quot;&gt;
+                &lt;label class&#x3D;&quot;form-label fw-semibold small text-dark&quot;&gt;Teléfono&lt;/label&gt;
+                &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control form-control-sm rounded-2&quot; formControlName&#x3D;&quot;cmp_phone&quot; placeholder&#x3D;&quot;Ej: +54 11 4444-5555&quot;&gt;
+              &lt;/div&gt;
+
+              &lt;div class&#x3D;&quot;col-md-6&quot;&gt;
+                &lt;label class&#x3D;&quot;form-label fw-semibold small text-dark&quot;&gt;Dirección&lt;/label&gt;
+                &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;form-control form-control-sm rounded-2&quot; formControlName&#x3D;&quot;cmp_address&quot; placeholder&#x3D;&quot;Ej: Av. Corrientes 1234, CABA&quot;&gt;
+              &lt;/div&gt;
+
+              &lt;div class&#x3D;&quot;col-12&quot;&gt;
+                &lt;label class&#x3D;&quot;form-label fw-semibold small text-dark&quot;&gt;Descripción / Actividad&lt;/label&gt;
+                &lt;textarea class&#x3D;&quot;form-control form-control-sm rounded-2&quot; formControlName&#x3D;&quot;cmp_description&quot; rows&#x3D;&quot;2&quot; placeholder&#x3D;&quot;Breve descripción de la empresa o rubro...&quot;&gt;&lt;/textarea&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;modal-footer bg-light border-top px-4 py-3&quot;&gt;
+            &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-sm btn-outline-secondary rounded-pill px-3&quot; (click)&#x3D;&quot;closeCreateCompanyModal()&quot; [disabled]&#x3D;&quot;loadingSaveCompany&quot;&gt;
+              Cancelar
+            &lt;/button&gt;
+            &lt;button type&#x3D;&quot;submit&quot; class&#x3D;&quot;btn btn-sm btn-primary rounded-pill px-4 fw-semibold&quot; [disabled]&#x3D;&quot;loadingSaveCompany&quot;&gt;
+              &lt;span class&#x3D;&quot;spinner-border spinner-border-sm me-1&quot; *ngIf&#x3D;&quot;loadingSaveCompany&quot;&gt;&lt;/span&gt;
+              Registrar Empresa
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./backoffice-suite.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">/* Tipografía auxiliar */
+.style-title {
+  font-size: 0.65rem; 
+  letter-spacing: 1.5px;
+}
+
+/* Hover de links limpios en Bootstrap */
+.text-dark-hover:hover {
+  color: #0A2540 !important;
+  background-color: rgba(15, 23, 42, 0.04);
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Botón activo del menú lateral */
+.active-menu-btn {
+  background-color: #0A2540 !important;
+  box-shadow: 0 4px 12px rgba(10, 37, 64, 0.15);
+}
+
+/* Efecto suave para las tarjetas del App Launcher */
+.transition-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.transition-card:hover:not(.opacity-75) {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Estado bloqueado para apps no suscritas */
+.bg-light-disable {
+  background-color: #F8FAFC;
+  border: 1px dashed #E2E8F0 !important;
+}
+
+/* Botón con el acento celeste de la marca */
+.hover-btn-cyan {
+  transition: all 0.25s ease-in-out;
+  
+  &amp;:hover:not(:disabled) {
+    background-color: #00E5FF !important;
+    color: #0A2540 !important;
+    border-color: #00E5FF !important;
+  }
+}
+
+/* Botón de ancho automático basado en contenido */
+.w-fit {
+  width: fit-content;
+}
+
+/* Terminal de Logs internos */
+.text-cyan { color: #00E5FF; }
+
+/* cursor pointer auxiliar */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* --- ESTILO DE TABLA PLANA CLOUDFLARE --- */
+.table {
+  border-collapse: separate;
+  border-spacing: 0;
+  
+  thead th {
+    background-color: #F8FAFC;
+    color: #475569;
+    border-bottom: 1px solid #E2E8F0;
+    font-weight: 600;
+  }
+  
+  tbody tr {
+    transition: background-color 0.15s ease-in-out;
+    
+    &amp;:hover {
+      background-color: rgba(248, 250, 252, 0.8) !important;
+    }
+    
+    td {
+      border-bottom: 1px solid #F1F5F9;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+  }
+}
+
+/* --- FORMULARIOS --- */
+.form-control {
+  border-color: #E2E8F0;
+  transition: all 0.2s ease-in-out;
+  
+  &amp;:focus {
+    border-color: rgba(0, 229, 255, 0.5);
+    box-shadow: 0 0 0 0.25rem rgba(0, 229, 255, 0.15);
+    outline: 0;
+  }
+}
+
+/* Switch personalizado */
+.form-check-input:checked {
+  background-color: #00E5FF;
+  border-color: #00E5FF;
+}
+
+/* --- ANIMACIONES DE ENTRADA --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* --- RESPONSIVE SIDEBAR DRAWER --- */
+@media (max-width: 767.98px) {
+  .sidebar-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    height: 100vh;
+    width: 280px;
+    z-index: 1045;
+    transform: translateX(-100%);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+
+    &amp;.show {
+      transform: translateX(0);
+    }
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(10, 37, 64, 0.5);
+    backdrop-filter: blur(2px);
+    z-index: 1040;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease-in-out;
+
+    &amp;.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .sidebar-drawer {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 260px;
+    flex-shrink: 0;
+    transform: none !important;
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Leyenda</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento Html</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento Html con directiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="d-flex flex-column flex-md-row bg-light min-vh-screen text-dark font-sans" *ngIf="_authService.currentUser() as user">    <!-- BARRA SUPERIOR MOBILE (Sólo visible en < md) -->  <header class="d-flex d-md-none align-items-center justify-content-between bg-white border-bottom px-3 py-2 sticky-top shadow-sm" style="z-index: 1030;">    <div class="d-flex align-items-center gap-2">      <button class="btn btn-light border-0 p-2 d-flex align-items-center justify-content-center rounded-3"               type="button"               (click)="toggleMobileMenu()"               aria-label="Abrir menú">        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">          <line x1="3" y1="12" x2="21" y2="12"></line>          <line x1="3" y1="6" x2="21" y2="6"></line>          <line x1="3" y1="18" x2="21" y2="18"></line>        </svg>      </button>      <div class="d-flex align-items-center">        <svg class="me-2" width="24" height="24" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">          <polygon points="50,15 15,75 85,75" stroke="#0A2540" stroke-width="6" stroke-linejoin="round"/>          <circle cx="50" cy="15" r="5" fill="#00E5FF"/>          <circle cx="15" cy="75" r="5" fill="#00E5FF"/>          <circle cx="85" cy="75" r="5" fill="#00E5FF"/>          <circle cx="50" cy="55" r="14" fill="#0A2540"/>        </svg>        <div class="d-flex flex-column">          <span class="fw-bold text-dark mb-0 lh-1 small">ATS Suite</span>          <small class="text-uppercase text-muted style-title" style="font-size: 0.55rem;">Backoffice</small>        </div>      </div>    </div>        <div class="d-flex align-items-center gap-2">      <span class="badge d-inline-flex align-items-center gap-1 px-2.5 py-1 text-dark bg-white border rounded-pill small shadow-sm" style="font-size: 0.7rem;">        <span class="spinner-grow spinner-grow-sm text-success" style="width: 6px; height: 6px;"></span>        SSO      </span>    </div>  </header>  <!-- TELÓN / BACKDROP EN MOBILE -->  <div class="sidebar-backdrop d-md-none" [class.show]="isMobileMenuOpen" (click)="closeMobileMenu()"></div>  <!-- BARRA LATERAL (SIDEBAR DRAWER) -->  <aside class="sidebar-drawer bg-white border-end d-flex flex-column justify-content-between p-3" [class.show]="isMobileMenuOpen">    <div>      <!-- Marca y Botón de cierre en mobile -->      <div class="d-flex align-items-center justify-content-between mb-4 pb-2 border-bottom">        <div class="d-flex align-items-center">          <svg class="me-2" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">            <polygon points="50,15 15,75 85,75" stroke="#0A2540" stroke-width="6" stroke-linejoin="round"/>            <circle cx="50" cy="15" r="5" fill="#00E5FF"/>            <circle cx="15" cy="75" r="5" fill="#00E5FF"/>            <circle cx="85" cy="75" r="5" fill="#00E5FF"/>            <circle cx="50" cy="55" r="14" fill="#0A2540"/>          </svg>          <div class="d-flex flex-column">            <span class="fw-bold text-dark mb-0 lh-1">ATS Suite</span>            <small class="text-uppercase text-muted tracking-widest style-title">Backoffice</small>          </div>        </div>        <button class="btn-close d-md-none shadow-none" type="button" (click)="closeMobileMenu()" aria-label="Cerrar menú"></button>      </div>      <!-- Menú de Navegación con routerLink -->      <ul class="nav nav-pills flex-column gap-1 small fw-semibold">        <li class="nav-item">          <a [routerLink]="[\'/user/backoffice-suite/launcher\']"              routerLinkActive="active-menu-btn text-white"             [routerLinkActiveOptions]="{ exact: true }"             (click)="closeMobileMenu()"             class="btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent">            <span>🏠</span> Inicio / Launcher          </a>        </li>        <li class="nav-item">          <a [routerLink]="[\'/user/backoffice-suite/subscriptions\']"              routerLinkActive="active-menu-btn text-white"             (click)="closeMobileMenu()"             class="btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent">            <span>💳</span> Mis Suscripciones          </a>        </li>        <!-- Solapa visible sólo para administradores del sistema -->        <li class="nav-item" *ngIf="user.usr_sysadmin">          <a [routerLink]="[\'/user/backoffice-suite/audit\']"             routerLinkActive="active-menu-btn text-white"             (click)="closeMobileMenu()"             class="btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent">            <span>🛡️</span> Auditoría Global          </a>        </li>        <li class="nav-item" *ngIf="user.usr_sysadmin">          <a [routerLink]="[\'/user/backoffice-suite/applications\']"             routerLinkActive="active-menu-btn text-white"             (click)="closeMobileMenu()"             class="btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent">            <span>⚙️</span> Aplicaciones          </a>        </li>        <li class="nav-item" *ngIf="user.usr_sysadmin">          <a [routerLink]="[\'/user/backoffice-suite/companies\']"             routerLinkActive="active-menu-btn text-white"             (click)="closeMobileMenu()"             class="btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent">            <span>🏢</span> Empresas Globales          </a>        </li>        <li class="nav-item">          <a [routerLink]="[\'/user/backoffice-suite/tickets\']"             routerLinkActive="active-menu-btn text-white"             (click)="closeMobileMenu()"             class="btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent">            <span>🎫</span> Soporte / Tickets          </a>        </li>      </ul>    </div>    <!-- Perfil de usuario en el Footer de Sidebar -->    <div class="border-top pt-3 d-flex align-items-center justify-content-between">      <div class="d-flex align-items-center min-w-0 me-2">        <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-2 shadow-sm"              style="width: 36px; height: 36px; flex-shrink: 0; background-color: #0A2540; font-size: 0.8rem;">          {{ user.usr_name.charAt(0) }}{{ user.usr_surname.charAt(0) }}        </div>        <div class="d-flex flex-column min-w-0">          <span class="fw-bold small text-dark text-truncate lh-1">{{ user.usr_name }} {{ user.usr_surname }}</span>          <small class="text-muted text-truncate" style="font-size: 0.7rem;">{{ user.usr_email }}</small>        </div>      </div>      <button class="btn btn-sm btn-link text-danger p-0 text-decoration-none fw-bold small" (click)="logout()">        Salir      </button>    </div>  </aside>  <!-- CONTENEDOR PRINCIPAL -->  <main class="flex-grow-1 p-3 p-md-5" style="max-width: 1400px; overflow-x: hidden;">        <!-- Encabezado superior -->    <header class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 mb-md-5">      <div>        <h1 class="h3 fw-extrabold tracking-tight mb-1" style="color: #0A2540;">Hola de nuevo, {{ user.usr_name }}</h1>        <p class="text-muted small mb-0">Gestioná tus plataformas autorizadas y monitoreá el estado del Shared Kernel.</p>      </div>      <div class="d-flex align-items-center gap-2">        <!-- SELECTOR DE EMPRESA ACTIVA (TENANT SWITCHER) -->        <div class="dropdown">          <button class="btn btn-sm btn-white border rounded-pill px-3 py-2 dropdown-toggle d-flex align-items-center gap-2 shadow-sm text-dark small" type="button" data-bs-toggle="dropdown" aria-expanded="false">            <span class="badge bg-primary bg-opacity-10 text-primary rounded-circle p-1">🏢</span>            <span class="fw-bold">{{ _companiesService.activeCompany()?.cmp_name || \'Sin Empresa\' }}</span>          </button>          <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 p-2" style="min-width: 220px;">            <li><h6 class="dropdown-header text-uppercase small text-muted font-monospace" style="font-size: 0.65rem;">Empresas Asociadas</h6></li>            <li *ngFor="let item of userCompanies">              <button class="dropdown-item rounded-2 small d-flex justify-content-between align-items-center py-2"                       (click)="selectCompany(item.company || item)">                <span class="fw-semibold">{{ (item.company?.cmp_name || \'Empresa\') }}</span>                <span class="badge bg-light text-secondary ms-2 small" style="font-size: 0.65rem;">{{ item.usrcmp_role || \'MIEMBRO\' }}</span>              </button>            </li>            <li *ngIf="userCompanies.length === 0" class="dropdown-item text-muted small py-2">              <small class="fst-italic">Sin empresas vinculadas</small>            </li>            <li><hr class="dropdown-divider my-1"></li>            <li>              <button class="dropdown-item rounded-2 small text-primary fw-semibold d-flex align-items-center gap-2 py-2" (click)="openCreateCompanyModal()">                <span>＋</span> Registrar Nueva Empresa              </button>            </li>          </ul>        </div>        <!-- BOTÓN DIRECTO REGISTRAR EMPRESA -->        <button class="btn btn-sm btn-outline-primary rounded-pill px-3 py-2 d-flex align-items-center gap-1.5 shadow-sm small fw-semibold" (click)="openCreateCompanyModal()">          <span>＋</span> Registrar Empresa        </button>        <span class="badge d-none d-md-inline-flex align-items-center gap-1.5 px-3 py-2 text-dark bg-white border rounded-pill small shadow-sm">          <span class="spinner-grow spinner-grow-sm text-success" style="width: 8px; height: 8px;"></span>          SSO Activo        </span>      </div>    </header>    <!-- Renderizado dinámico de la subruta activa -->    <router-outlet></router-outlet>  </main>  <!-- MODAL DE REGISTRO DE NUEVA EMPRESA -->  <div class="modal fade show d-block" tabindex="-1" *ngIf="createCompanyModalOpen" style="background-color: rgba(0,0,0,0.5); z-index: 1055;">    <div class="modal-dialog modal-dialog-centered modal-lg">      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">        <div class="modal-header border-bottom px-4 py-3 bg-light">          <div class="d-flex align-items-center gap-2">            <span class="fs-4">🏢</span>            <div>              <h5 class="modal-title fw-bold mb-0 text-dark">Registrar Nueva Empresa</h5>              <small class="text-muted">Completá los datos para crear tu organización y vincularte como Administrador (OWNER).</small>            </div>          </div>          <button type="button" class="btn-close" (click)="closeCreateCompanyModal()" aria-label="Close"></button>        </div>                <form [formGroup]="companyForm" (ngSubmit)="submitCreateCompany()">          <div class="modal-body p-4">                        <div class="alert alert-danger d-flex align-items-center gap-2 rounded-3" *ngIf="companyErrorMessage">              <span>⚠️</span>              <span class="small">{{ companyErrorMessage }}</span>            </div>            <div class="row g-3">              <div class="col-md-4">                <label class="form-label fw-semibold small text-dark">Código / Sigla <span class="text-danger">*</span></label>                <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_cod" placeholder="Ej: ACME">                <div class="text-danger small mt-1" *ngIf="companyForm.get(\'cmp_cod\')?.touched && companyForm.get(\'cmp_cod\')?.errors?.[\'required\']">                  El código es obligatorio.                </div>              </div>              <div class="col-md-8">                <label class="form-label fw-semibold small text-dark">Nombre de la Empresa <span class="text-danger">*</span></label>                <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_name" placeholder="Ej: Acme Corporation S.A.">                <div class="text-danger small mt-1" *ngIf="companyForm.get(\'cmp_name\')?.touched && companyForm.get(\'cmp_name\')?.errors?.[\'required\']">                  El nombre es obligatorio.                </div>              </div>              <div class="col-md-6">                <label class="form-label fw-semibold small text-dark">CUIT / Identificación Fiscal</label>                <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_cuit" placeholder="Ej: 30-12345678-9">              </div>              <div class="col-md-6">                <label class="form-label fw-semibold small text-dark">Email de Contacto</label>                <input type="email" class="form-control form-control-sm rounded-2" formControlName="cmp_email" placeholder="contacto@acme.com">                <div class="text-danger small mt-1" *ngIf="companyForm.get(\'cmp_email\')?.touched && companyForm.get(\'cmp_email\')?.errors?.[\'email\']">                  Formato de email inválido.                </div>              </div>              <div class="col-md-6">                <label class="form-label fw-semibold small text-dark">Teléfono</label>                <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_phone" placeholder="Ej: +54 11 4444-5555">              </div>              <div class="col-md-6">                <label class="form-label fw-semibold small text-dark">Dirección</label>                <input type="text" class="form-control form-control-sm rounded-2" formControlName="cmp_address" placeholder="Ej: Av. Corrientes 1234, CABA">              </div>              <div class="col-12">                <label class="form-label fw-semibold small text-dark">Descripción / Actividad</label>                <textarea class="form-control form-control-sm rounded-2" formControlName="cmp_description" rows="2" placeholder="Breve descripción de la empresa o rubro..."></textarea>              </div>            </div>          </div>          <div class="modal-footer bg-light border-top px-4 py-3">            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" (click)="closeCreateCompanyModal()" [disabled]="loadingSaveCompany">              Cancelar            </button>            <button type="submit" class="btn btn-sm btn-primary rounded-pill px-4 fw-semibold" [disabled]="loadingSaveCompany">              <span class="spinner-border spinner-border-sm me-1" *ngIf="loadingSaveCompany"></span>              Registrar Empresa            </button>          </div>        </form>      </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'ApplicationMaintenanceTabComponent', 'selector': 'app-application-maintenance-tab'},{'name': 'ApplicationSettingsTabComponent', 'selector': 'app-application-settings-tab'},{'name': 'ApplicationsTabComponent', 'selector': 'app-applications-tab'},{'name': 'AuditTabComponent', 'selector': 'app-audit-tab'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'BackofficeSuiteComponent', 'selector': 'app-backoffice-suite'},{'name': 'CompaniesTabComponent', 'selector': 'app-companies-tab'},{'name': 'ConfirmAccountComponent', 'selector': 'app-confirm-account'},{'name': 'ForgotPasswordComponent', 'selector': 'app-forgot-password'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LauncherTabComponent', 'selector': 'app-launcher-tab'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PublicLayoutComponent', 'selector': 'app-public-layout'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResetPasswordComponent', 'selector': 'app-reset-password'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'SubscriptionsTabComponent', 'selector': 'app-subscriptions-tab'},{'name': 'SupportWidgetComponent', 'selector': 'app-support-widget'},{'name': 'TicketsTabComponent', 'selector': 'app-tickets-tab'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'BackofficeSuiteComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> comparación de resultados "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No hay resultados que coincidan "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'BackofficeSuiteComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -10,6 +10,11 @@ import { PlansService } from '../../core/services/plans.service';
 
 import { ActivatedRoute } from '@angular/router';
 
+/**
+ * @description Componente para la administración de suscripciones, renovaciones y facturación en ATS.
+ * Reacciona al cambio de empresa activa (Tenant) mediante Angular Signals, permitiendo la contratación
+ * de nuevos módulos satélites, conmutación de débitos automáticos y visualización del libro de transacciones.
+ */
 @Component({
   selector: 'app-subscriptions-tab',
   standalone: true,
@@ -18,20 +23,33 @@ import { ActivatedRoute } from '@angular/router';
   styleUrl: './subscriptions-tab.component.scss',
 })
 export class SubscriptionsTabComponent implements OnInit {
+  /** @description Listado de suscripciones activas del tenant o usuario en sesión. */
   public activeSubscriptions: SubscriptionItem[] = [];
+  /** @description Indicador de carga de suscripciones. */
   public loadingSubscriptions = false;
+  /** @description Historial de movimientos financieros y pagos del suscriptor. */
   public userTransactions: TransactionItem[] = [];
+  /** @description Indicador de carga de transacciones. */
   public loadingTransactions = false;
 
   // Propiedades para Modal de Alta de Suscripción
+  /** @description Controla la visibilidad del modal de contratación de planes. */
   public subscribeModalOpen = false;
+  /** @description Formulario reactivo para alta y pago de suscripción. */
   public subscribeForm!: FormGroup;
+  /** @description Aplicaciones habilitadas para contratación. */
   public applicationsList: any[] = [];
+  /** @description Planes comerciales disponibles para la aplicación seleccionada. */
   public availablePlans: any[] = [];
+  /** @description Indicador de carga de aplicaciones. */
   public loadingApps = false;
+  /** @description Indicador de carga de planes. */
   public loadingPlans = false;
+  /** @description Indicador de procesamiento del pago/suscripción. */
   public loadingSubscribe = false;
+  /** @description Mensaje de error para el modal de suscripción. */
   public subscribeError = '';
+  /** @description Mensaje de confirmación de contratación exitosa. */
   public subscribeSuccess = '';
 
   constructor(

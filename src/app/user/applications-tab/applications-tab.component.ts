@@ -10,6 +10,11 @@ import { ApplicationResponsiblesService } from '../../core/services/application-
 import { UsersService } from '../../core/services/users.service';
 import { PlansService } from '../../core/services/plans.service';
 
+/**
+ * @description Componente para la administración general del catálogo de Aplicaciones Satélites.
+ * Gestiona el alta, edición y baja de apps, la configuración de parámetros y endpoints,
+ * la asignación de responsables técnicos y el modelado de planes comerciales y suscripciones.
+ */
 @Component({
   selector: 'app-applications-tab',
   standalone: true,
@@ -19,38 +24,66 @@ import { PlansService } from '../../core/services/plans.service';
 })
 export class ApplicationsTabComponent implements OnInit {
   // ABM de Aplicaciones
+  /** @description Listado de aplicaciones registradas en la base central de ATS. */
   public applicationsList: any[] = [];
+  /** @description Indicador de carga durante la consulta de aplicaciones. */
   public loadingApplicationsList = false;
+  /** @description Modo de vista activo: 'list' (grilla/tabla), 'edit' (edición) o 'create' (nueva app). */
   public appsViewMode: 'list' | 'edit' | 'create' = 'list';
+  /** @description Aplicación seleccionada actualmente para edición o administración de dependencias. */
   public selectedApp: any | null = null;
+  /** @description Formulario reactivo para alta y edición de aplicaciones. */
   public appForm!: FormGroup;
+  /** @description Catálogo de tipos de aplicación disponibles para clasificar el software. */
   public typeApplicationsList: any[] = [];
+  /** @description Indicador de carga de tipos de aplicación. */
   public loadingTypeApps = false;
 
+  /** @description Indicador de proceso de guardado de aplicación. */
   public loadingSave = false;
+  /** @description Bandera de envío del formulario de aplicación. */
   public submitted = false;
+  /** @description Mensaje de error para feedback visual. */
   public errorMessage = '';
+  /** @description Mensaje de éxito temporal. */
   public successMessage = '';
 
   // Gestión de Responsables (Sysadmin Only)
+  /** @description Aplicación sobre la cual se están administrando los responsables técnicos. */
   public selectedAppForResponsibles: any | null = null;
+  /** @description Listado de usuarios responsables asignados a la aplicación. */
   public responsiblesList: any[] = [];
+  /** @description Indicador de carga de la lista de responsables. */
   public loadingResponsibles = false;
+  /** @description Nómina de usuarios del sistema disponibles para asignar como responsables. */
   public usersList: any[] = [];
+  /** @description Catálogo de roles técnicos disponibles. */
   public rolesList: any[] = [];
+  /** @description Formulario reactivo para asignación de nuevos responsables. */
   public responsibleForm!: FormGroup;
+  /** @description Indicador de proceso en acciones sobre responsables. */
   public loadingResponsibleAction = false;
+  /** @description Mensaje de error para el módulo de responsables. */
   public responsibleErrorMessage = '';
+  /** @description Mensaje de éxito para el módulo de responsables. */
   public responsibleSuccessMessage = '';
 
   // Gestión de Planes (Sysadmin / App Manager)
+  /** @description Aplicación sobre la cual se gestionan los planes comerciales. */
   public selectedAppForPlans: any | null = null;
+  /** @description Lista de planes asociados a la aplicación. */
   public plansList: any[] = [];
+  /** @description Indicador de carga de planes. */
   public loadingPlans = false;
+  /** @description Formulario reactivo para alta y modificación de planes. */
   public planForm!: FormGroup;
+  /** @description Plan en proceso de edición o null si es creación. */
   public editingPlan: any | null = null;
+  /** @description Indicador de guardado del formulario de planes. */
   public loadingPlanSave = false;
+  /** @description Mensaje de error para el módulo de planes. */
   public planErrorMessage = '';
+  /** @description Mensaje de éxito para el módulo de planes. */
   public planSuccessMessage = '';
 
   constructor(

@@ -1,0 +1,1804 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ats-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/material.css">
+    
+<style id="compodoc-lang-custom-styles">
+  .compodoc-lang-container {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 15px;
+    margin-right: 15px;
+    z-index: 1050;
+  }
+  .compodoc-lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 28px 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: all 0.2s ease-in-out;
+  }
+  .compodoc-lang-select:hover {
+    border-color: #3b82f6;
+  }
+  body.dark .compodoc-lang-select,
+  [data-theme="dark"] .compodoc-lang-select {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  }
+</style>
+<script id="compodoc-lang-custom-script">
+  function onCompodocLanguageChange(event) {
+    var newLang = event.target.value;
+    if (!newLang) return;
+    localStorage.setItem('compodoc_lang', newLang);
+
+    var currentPath = window.location.pathname;
+    // Identificar el bloque /es/, /en/ o /pt/ en el path
+    var match = currentPath.match(/(.*?\/)(es|en|pt)(\/.*)?$/);
+    if (match) {
+      var basePath = match[1];
+      var restPath = match[3] || '/index.html';
+      window.location.href = basePath + newLang + restPath;
+    } else {
+      window.location.href = '../' + newLang + '/index.html';
+    }
+  }
+</script>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">ats-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  HomeComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/public/home/home.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-home</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./home.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./home.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./home.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No results matching.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#_authService" >_authService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#activeModule" >activeModule</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#activeModuleTitle" >activeModuleTitle</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#isDropdownOpen" >isDropdownOpen</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#suiteModules" >suiteModules</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier"></span>
+                                    <span class="modifier">Public</span>
+                                <a href="#closeDropdown" >closeDropdown</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#getUserInitials" >getUserInitials</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#logout" >logout</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#setActiveModule" >setActiveModule</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#toggleDropdown" >toggleDropdown</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>HostListeners</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">HL</span><a href="#document:click" >document:click</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_authService: <a href="../injectables/AuthService.html" target="_self">AuthService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="89" class="link-to-prism">src/app/public/home/home.component.ts:89</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_authService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/AuthService.html" target="_self" >AuthService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+    <section data-compodoc="block-methods">
+    <h3>HostListeners</h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="document:click"></a>
+                    <span class="name">
+                        <span ><b>document:click</b></span>
+                        <a href="#document:click"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>document:click()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">src/app/public/home/home.component.ts:117</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="closeDropdown"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                            <span class="modifier">Public</span>
+                        <span ><b>closeDropdown</b></span>
+                        <a href="#closeDropdown"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>closeDropdown()</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <b>Decorators : </b>
+                    <br />
+                    <code>@HostListener(&#x27;document:click&#x27;)<br /></code>
+                </td>
+            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">src/app/public/home/home.component.ts:117</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getUserInitials"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>getUserInitials</b></span>
+                        <a href="#getUserInitials"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getUserInitials()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="98"
+                                    class="link-to-prism">src/app/public/home/home.component.ts:98</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="logout"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>logout</b></span>
+                        <a href="#logout"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>logout()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="106"
+                                    class="link-to-prism">src/app/public/home/home.component.ts:106</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="95"
+                                    class="link-to-prism">src/app/public/home/home.component.ts:95</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setActiveModule"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>setActiveModule</b></span>
+                        <a href="#setActiveModule"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>setActiveModule(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="122"
+                                    class="link-to-prism">src/app/public/home/home.component.ts:122</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleDropdown"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>toggleDropdown</b></span>
+                        <a href="#toggleDropdown"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>toggleDropdown(event: <a href="https://angular.dev/api/router/Event" target="_blank">Event</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="111"
+                                    class="link-to-prism">src/app/public/home/home.component.ts:111</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.dev/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_authService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>_authService</b></span>
+                        <a href="#_authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/AuthService.html" target="_self" >AuthService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="92" class="link-to-prism">src/app/public/home/home.component.ts:92</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="activeModule"></a>
+                    <span class="name">
+                        <span ><b>activeModule</b></span>
+                        <a href="#activeModule"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Central&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/public/home/home.component.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="activeModuleTitle"></a>
+                    <span class="name">
+                        <span ><b>activeModuleTitle</b></span>
+                        <a href="#activeModuleTitle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;ATS Core Central&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/public/home/home.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isDropdownOpen"></a>
+                    <span class="name">
+                        <span ><b>isDropdownOpen</b></span>
+                        <a href="#isDropdownOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/public/home/home.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="suiteModules"></a>
+                    <span class="name">
+                        <span ><b>suiteModules</b></span>
+                        <a href="#suiteModules"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/ATSModule.html" target="_self" >ATSModule[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    {
+      id: &#x27;Central&#x27;,
+      name: &#x27;ATS Core Central&#x27;,
+      type: &#x27;Core&#x27;,
+      monetization: &#x27;Infraestructura&#x27;,
+      badgeClass: &#x27;bg-slate-100 text-slate-800&#x27;,
+      description: &#x27;El corazón lógico del ecosistema. Administra la pasarela unificada de identidades (SSO), auditoría global de accesos, esquemas compartidos y la estrategia de suscripciones centralizadas.&#x27;,
+      features: [&#x27;Portal único de perfil&#x27;, &#x27;Gestión de planes cruzados&#x27;, &#x27;Métricas de facturación consolidadas&#x27;]
+    },
+    {
+      id: &#x27;Community&#x27;,
+      name: &#x27;ATS Community&#x27;,
+      type: &#x27;B2B&#x27;,
+      monetization: &#x27;SaaS por Volumen&#x27;,
+      badgeClass: &#x27;bg-emerald-50 text-emerald-700 border border-emerald-200&#x27;,
+      description: &#x27;Plataforma integral orientada a la administración de unidades funcionales, reserva automatizada de áreas comunes y canalización de reclamos para clubes de campo, consorcios y asociaciones cerradas.&#x27;,
+      features: [&#x27;Gestión de espacios y reservas&#x27;, &#x27;Tratamiento de incidencias y reclamos&#x27;, &#x27;Anclaje estratégico B2B2C&#x27;]
+    },
+    {
+      id: &#x27;Works&#x27;,
+      name: &#x27;ATS Works&#x27;,
+      type: &#x27;B2B&#x27;,
+      monetization: &#x27;SaaS por Planillas&#x27;,
+      badgeClass: &#x27;bg-blue-50 text-blue-700 border border-blue-200&#x27;,
+      description: &#x27;Control de procesos técnicos de mantenimiento mediante planillas estructuradas e ítems dinámicos. Ideal para equipos operativos internos o contratistas externos vinculados a incidentes del consorcio.&#x27;,
+      features: [&#x27;Planillas de control operacionales&#x27;, &#x27;Asignación de operarios en tiempo real&#x27;, &#x27;Automatización ante alertas de Community&#x27;]
+    },
+    {
+      id: &#x27;Market&#x27;,
+      name: &#x27;ATS Market&#x27;,
+      type: &#x27;B2C&#x27;,
+      monetization: &#x27;Comisión por Transacción&#x27;,
+      badgeClass: &#x27;bg-purple-50 text-purple-700 border border-purple-200&#x27;,
+      description: &#x27;E-commerce interactivo con carrito de compras integrado. Actúa como canal de suministro de materiales e insumos tanto para administraciones como para consumidores finales de la suite.&#x27;,
+      features: [&#x27;Gestión avanzada de stock&#x27;, &#x27;Sincronización de inventario con obras&#x27;, &#x27;Soporte multilocal y dropshipping&#x27;]
+    },
+    {
+      id: &#x27;Management&#x27;,
+      name: &#x27;ATS Management&#x27;,
+      type: &#x27;Fintech&#x27;,
+      monetization: &#x27;Freemium + Insights&#x27;,
+      badgeClass: &#x27;bg-amber-50 text-amber-700 border border-amber-200&#x27;,
+      description: &#x27;El cerebro financiero del ecosistema. Diseñado originalmente para procesar y conciliar comprobantes y cupones de tarjetas de crédito para auditoría de egresos o cobros de expensas.&#x27;,
+      features: [&#x27;Conciliación automática de cupones&#x27;, &#x27;Alertas tempranas de cierres de cuenta&#x27;, &#x27;Reportes contables avanzados&#x27;]
+    },
+    {
+      id: &#x27;GUVA&#x27;,
+      name: &#x27;GUVA&#x27;,
+      type: &#x27;B2C&#x27;,
+      monetization: &#x27;Lead Gen / Destacados&#x27;,
+      badgeClass: &#x27;bg-cyan-50 text-cyan-700 border border-cyan-200&#x27;,
+      description: &#x27;Motor inteligente e indexado enfocado en la búsqueda y contratación de servicios profesionales validados, vinculándose dinámicamente con los flujos de resolución de incidentes de la suite.&#x27;,
+      features: [&#x27;Búsqueda inteligente por cercanía&#x27;, &#x27;Sugerencia de perfiles en reclamos&#x27;, &#x27;Monetización por posicionamiento&#x27;]
+    }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/public/home/home.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, HostListener } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { RouterModule } from &#x27;@angular/router&#x27;;
+import { AuthService } from &#x27;../../core/services/auth.service&#x27;;
+
+interface ATSModule {
+  id: string;
+  name: string;
+  type: &#x27;Core&#x27; | &#x27;B2B&#x27; | &#x27;B2C&#x27; | &#x27;Fintech&#x27;;
+  monetization: string;
+  badgeClass: string;
+  description: string;
+  features: string[];
+}
+
+@Component({
+  selector: &#x27;app-home&#x27;,
+  imports: [
+    CommonModule,
+    RouterModule
+  ],
+  templateUrl: &#x27;./home.component.html&#x27;,
+  styleUrl: &#x27;./home.component.scss&#x27;,
+})
+export class HomeComponent implements OnInit {
+
+  isDropdownOpen &#x3D; false;
+
+  // Módulo por defecto seleccionado/resaltado en el Hero
+  activeModule: string &#x3D; &#x27;Central&#x27;;
+  activeModuleTitle: string &#x3D; &#x27;ATS Core Central&#x27;;
+
+  // Colección de datos correspondientes a las especificaciones de tu suite
+  suiteModules: ATSModule[] &#x3D; [
+    {
+      id: &#x27;Central&#x27;,
+      name: &#x27;ATS Core Central&#x27;,
+      type: &#x27;Core&#x27;,
+      monetization: &#x27;Infraestructura&#x27;,
+      badgeClass: &#x27;bg-slate-100 text-slate-800&#x27;,
+      description: &#x27;El corazón lógico del ecosistema. Administra la pasarela unificada de identidades (SSO), auditoría global de accesos, esquemas compartidos y la estrategia de suscripciones centralizadas.&#x27;,
+      features: [&#x27;Portal único de perfil&#x27;, &#x27;Gestión de planes cruzados&#x27;, &#x27;Métricas de facturación consolidadas&#x27;]
+    },
+    {
+      id: &#x27;Community&#x27;,
+      name: &#x27;ATS Community&#x27;,
+      type: &#x27;B2B&#x27;,
+      monetization: &#x27;SaaS por Volumen&#x27;,
+      badgeClass: &#x27;bg-emerald-50 text-emerald-700 border border-emerald-200&#x27;,
+      description: &#x27;Plataforma integral orientada a la administración de unidades funcionales, reserva automatizada de áreas comunes y canalización de reclamos para clubes de campo, consorcios y asociaciones cerradas.&#x27;,
+      features: [&#x27;Gestión de espacios y reservas&#x27;, &#x27;Tratamiento de incidencias y reclamos&#x27;, &#x27;Anclaje estratégico B2B2C&#x27;]
+    },
+    {
+      id: &#x27;Works&#x27;,
+      name: &#x27;ATS Works&#x27;,
+      type: &#x27;B2B&#x27;,
+      monetization: &#x27;SaaS por Planillas&#x27;,
+      badgeClass: &#x27;bg-blue-50 text-blue-700 border border-blue-200&#x27;,
+      description: &#x27;Control de procesos técnicos de mantenimiento mediante planillas estructuradas e ítems dinámicos. Ideal para equipos operativos internos o contratistas externos vinculados a incidentes del consorcio.&#x27;,
+      features: [&#x27;Planillas de control operacionales&#x27;, &#x27;Asignación de operarios en tiempo real&#x27;, &#x27;Automatización ante alertas de Community&#x27;]
+    },
+    {
+      id: &#x27;Market&#x27;,
+      name: &#x27;ATS Market&#x27;,
+      type: &#x27;B2C&#x27;,
+      monetization: &#x27;Comisión por Transacción&#x27;,
+      badgeClass: &#x27;bg-purple-50 text-purple-700 border border-purple-200&#x27;,
+      description: &#x27;E-commerce interactivo con carrito de compras integrado. Actúa como canal de suministro de materiales e insumos tanto para administraciones como para consumidores finales de la suite.&#x27;,
+      features: [&#x27;Gestión avanzada de stock&#x27;, &#x27;Sincronización de inventario con obras&#x27;, &#x27;Soporte multilocal y dropshipping&#x27;]
+    },
+    {
+      id: &#x27;Management&#x27;,
+      name: &#x27;ATS Management&#x27;,
+      type: &#x27;Fintech&#x27;,
+      monetization: &#x27;Freemium + Insights&#x27;,
+      badgeClass: &#x27;bg-amber-50 text-amber-700 border border-amber-200&#x27;,
+      description: &#x27;El cerebro financiero del ecosistema. Diseñado originalmente para procesar y conciliar comprobantes y cupones de tarjetas de crédito para auditoría de egresos o cobros de expensas.&#x27;,
+      features: [&#x27;Conciliación automática de cupones&#x27;, &#x27;Alertas tempranas de cierres de cuenta&#x27;, &#x27;Reportes contables avanzados&#x27;]
+    },
+    {
+      id: &#x27;GUVA&#x27;,
+      name: &#x27;GUVA&#x27;,
+      type: &#x27;B2C&#x27;,
+      monetization: &#x27;Lead Gen / Destacados&#x27;,
+      badgeClass: &#x27;bg-cyan-50 text-cyan-700 border border-cyan-200&#x27;,
+      description: &#x27;Motor inteligente e indexado enfocado en la búsqueda y contratación de servicios profesionales validados, vinculándose dinámicamente con los flujos de resolución de incidentes de la suite.&#x27;,
+      features: [&#x27;Búsqueda inteligente por cercanía&#x27;, &#x27;Sugerencia de perfiles en reclamos&#x27;, &#x27;Monetización por posicionamiento&#x27;]
+    }
+  ];
+
+  constructor(
+    public _authService: AuthService
+  ) { }
+
+  ngOnInit(): void {
+  }
+
+  public getUserInitials(): string {
+    const user &#x3D; this._authService.currentUser();
+    if (!user) return &#x27;&#x27;;
+    const nameInitial &#x3D; user.usr_name ? user.usr_name.charAt(0).toUpperCase() : &#x27;&#x27;;
+    const surnameInitial &#x3D; user.usr_surname ? user.usr_surname.charAt(0).toUpperCase() : &#x27;&#x27;;
+    return &#x60;${nameInitial}${surnameInitial}&#x60;;
+  }
+
+  public logout(): void {
+    this._authService.logout();
+    this.isDropdownOpen &#x3D; false;
+  }
+
+  public toggleDropdown(event: Event): void {
+    event.stopPropagation();
+    this.isDropdownOpen &#x3D; !this.isDropdownOpen;
+  }
+
+  @HostListener(&#x27;document:click&#x27;)
+  public closeDropdown(): void {
+    this.isDropdownOpen &#x3D; false;
+  }
+
+  // Permite interactuar con los nodos del SVG cambiando los detalles descriptivos de la pantalla
+  public setActiveModule(id: string): void {
+    this.activeModule &#x3D; id;
+    const match &#x3D; this.suiteModules.find(m &#x3D;&gt; m.id &#x3D;&#x3D;&#x3D; id);
+    if (match) {
+      this.activeModuleTitle &#x3D; match.name;
+    }
+  }
+
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;bg-white text-dark min-vh-screen&quot;&gt;
+  
+  &lt;nav class&#x3D;&quot;navbar navbar-expand-md navbar-light bg-white sticky-top border-b shadow-sm py-3&quot;&gt;
+    &lt;div class&#x3D;&quot;container&quot;&gt;
+      &lt;a class&#x3D;&quot;navbar-brand d-flex align-items-center cursor-pointer&quot; href&#x3D;&quot;#ecosistema&quot;&gt;
+        &lt;svg class&#x3D;&quot;me-2&quot; width&#x3D;&quot;32&quot; height&#x3D;&quot;32&quot; viewBox&#x3D;&quot;0 0 100 100&quot; fill&#x3D;&quot;none&quot; xmlns&#x3D;&quot;http://www.w3.org/2000/svg&quot;&gt;
+          &lt;polygon points&#x3D;&quot;50,15 15,75 85,75&quot; stroke&#x3D;&quot;#0A2540&quot; stroke-width&#x3D;&quot;6&quot; stroke-linejoin&#x3D;&quot;round&quot;/&gt;
+          &lt;circle cx&#x3D;&quot;50&quot; cy&#x3D;&quot;15&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+          &lt;circle cx&#x3D;&quot;15&quot; cy&#x3D;&quot;75&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+          &lt;circle cx&#x3D;&quot;85&quot; cy&#x3D;&quot;75&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+          &lt;circle cx&#x3D;&quot;50&quot; cy&#x3D;&quot;55&quot; r&#x3D;&quot;14&quot; fill&#x3D;&quot;#0A2540&quot;/&gt;
+        &lt;/svg&gt;
+        &lt;div class&#x3D;&quot;d-flex flex-column&quot;&gt;
+          &lt;span class&#x3D;&quot;fw-bold text-dark mb-0 lh-1&quot;&gt;ATS&lt;/span&gt;
+          &lt;small class&#x3D;&quot;text-uppercase text-muted tracking-widest&quot; style&#x3D;&quot;font-size: 0.65rem; letter-spacing: 1px;&quot;&gt;Core Central&lt;/small&gt;
+        &lt;/div&gt;
+      &lt;/a&gt;
+      
+      &lt;div class&#x3D;&quot;collapse navbar-collapse justify-content-center&quot;&gt;
+        &lt;ul class&#x3D;&quot;navbar-nav gap-3 small fw-semibold&quot;&gt;
+          &lt;li class&#x3D;&quot;nav-item&quot;&gt;&lt;a class&#x3D;&quot;nav-link text-secondary text-dark-hover&quot; href&#x3D;&quot;#ecosistema&quot;&gt;Ecosistema&lt;/a&gt;&lt;/li&gt;
+          &lt;li class&#x3D;&quot;nav-item&quot;&gt;&lt;a class&#x3D;&quot;nav-link text-secondary text-dark-hover&quot; href&#x3D;&quot;#modulos&quot;&gt;Módulos&lt;/a&gt;&lt;/li&gt;
+          &lt;li class&#x3D;&quot;nav-item&quot;&gt;&lt;a class&#x3D;&quot;nav-link text-secondary text-dark-hover&quot; href&#x3D;&quot;#sinergia&quot;&gt;Casos de Uso&lt;/a&gt;&lt;/li&gt;
+          &lt;li class&#x3D;&quot;nav-item&quot;&gt;&lt;a class&#x3D;&quot;nav-link text-secondary text-dark-hover&quot; href&#x3D;&quot;#arquitectura&quot;&gt;Core Técnico&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;d-flex align-items-center gap-2&quot;&gt;
+        &lt;!-- Si el usuario no está logueado --&gt;
+        &lt;ng-container *ngIf&#x3D;&quot;!_authService.currentUser()&quot;&gt;
+          &lt;a routerLink&#x3D;&quot;/auth/login&quot; class&#x3D;&quot;btn text-secondary fw-semibold px-3 text-dark-hover&quot; style&#x3D;&quot;font-size: 0.9rem;&quot;&gt;
+            Ingresar
+          &lt;/a&gt;
+          &lt;a routerLink&#x3D;&quot;/auth/register&quot; class&#x3D;&quot;btn text-white px-4 fw-semibold hover-btn-cyan transition-all&quot; style&#x3D;&quot;background-color: #0A2540; border-radius: 8px; font-size: 0.9rem;&quot;&gt;
+            Registrarse
+          &lt;/a&gt;
+        &lt;/ng-container&gt;
+
+        &lt;!-- Si el usuario está logueado --&gt;
+        &lt;div *ngIf&#x3D;&quot;_authService.currentUser() as user&quot; class&#x3D;&quot;dropdown&quot; [class.show]&#x3D;&quot;isDropdownOpen&quot;&gt;
+          &lt;button class&#x3D;&quot;btn border-0 d-flex align-items-center gap-2 px-2 py-1 rounded-pill bg-light bg-opacity-75 dropdown-toggle no-caret&quot; type&#x3D;&quot;button&quot; id&#x3D;&quot;userMenuButton&quot; (click)&#x3D;&quot;toggleDropdown($event)&quot; aria-expanded&#x3D;&quot;false&quot;&gt;
+            &lt;div class&#x3D;&quot;user-avatar-circle d-flex align-items-center justify-content-center fw-bold text-white shadow-sm&quot; style&#x3D;&quot;width: 35px; height: 35px; border-radius: 50%; background-color: #0A2540; font-size: 0.85rem;&quot;&gt;
+              {{ getUserInitials() }}
+            &lt;/div&gt;
+            &lt;span class&#x3D;&quot;d-none d-sm-inline fw-semibold text-dark text-sm me-1&quot;&gt;{{ user.usr_name }}&lt;/span&gt;
+          &lt;/button&gt;
+          
+          &lt;ul class&#x3D;&quot;dropdown-menu dropdown-menu-end border-0 shadow-lg mt-2 p-2 rounded-3 animate-fade-in&quot; [class.show]&#x3D;&quot;isDropdownOpen&quot; aria-labelledby&#x3D;&quot;userMenuButton&quot; style&#x3D;&quot;min-width: 200px;&quot;&gt;
+            &lt;li class&#x3D;&quot;px-3 py-2 border-bottom border-light mb-1&quot;&gt;
+              &lt;div class&#x3D;&quot;fw-bold text-dark text-sm&quot;&gt;{{ user.usr_name }} {{ user.usr_surname }}&lt;/div&gt;
+              &lt;div class&#x3D;&quot;text-muted text-xs text-truncate&quot; style&#x3D;&quot;font-size: 0.75rem;&quot;&gt;{{ user.usr_email }}&lt;/div&gt;
+            &lt;/li&gt;
+            &lt;li&gt;
+              &lt;a class&#x3D;&quot;dropdown-item rounded-2 text-sm px-3 py-2&quot; routerLink&#x3D;&quot;/user/backoffice-suite&quot;&gt;
+                Mi Panel
+              &lt;/a&gt;
+            &lt;/li&gt;
+            &lt;li&gt;
+              &lt;hr class&#x3D;&quot;dropdown-divider my-1&quot;&gt;
+            &lt;/li&gt;
+            &lt;li&gt;
+              &lt;button class&#x3D;&quot;dropdown-item rounded-2 text-danger text-sm px-3 py-2 w-100 text-start&quot; (click)&#x3D;&quot;logout()&quot;&gt;
+                Cerrar Sesión
+              &lt;/button&gt;
+            &lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+
+  &lt;section id&#x3D;&quot;ecosistema&quot; class&#x3D;&quot;py-5 position-relative border-bottom bg-light bg-opacity-25&quot;&gt;
+    &lt;div class&#x3D;&quot;container py-5&quot;&gt;
+      &lt;div class&#x3D;&quot;row align-items-center g-5&quot;&gt;
+        
+        &lt;div class&#x3D;&quot;col-12 col-lg-5 text-center text-lg-start&quot;&gt;
+          &lt;span class&#x3D;&quot;badge text-dark bg-secondary bg-opacity-10 rounded-pill px-3 py-2 mb-4 small fw-semibold&quot;&gt;
+            Ecosistema Integrado B2B2C
+          &lt;/span&gt;
+          &lt;h1 class&#x3D;&quot;display-5 fw-extrabold text-dark tracking-tight mb-4&quot; style&#x3D;&quot;color: #0A2540 !important;&quot;&gt;
+            Unifica tu Operación.&lt;br&gt;
+            &lt;span class&#x3D;&quot;text-gradient&quot;&gt;Centraliza tu Éxito.&lt;/span&gt;
+          &lt;/h1&gt;
+          &lt;p class&#x3D;&quot;lead text-muted mb-4 fs-6&quot;&gt;
+            La suite de gestión integral que conecta tus módulos, tus datos y tus equipos en un solo núcleo inteligente. Sincronización transparente y escalabilidad nativa.
+          &lt;/p&gt;
+          &lt;div class&#x3D;&quot;d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3&quot;&gt;
+            &lt;a href&#x3D;&quot;#modulos&quot; class&#x3D;&quot;btn text-white px-4 py-3 fw-semibold shadow-sm&quot; style&#x3D;&quot;background-color: #0A2540; border-radius: 10px;&quot;&gt;
+              Descubrir la Suite
+            &lt;/a&gt;
+            &lt;a href&#x3D;&quot;#arquitectura&quot; class&#x3D;&quot;btn btn-outline-secondary px-4 py-3 fw-semibold bg-white&quot; style&#x3D;&quot;border-radius: 10px;&quot;&gt;
+              Ver Especificaciones
+            &lt;/a&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 col-lg-7 d-flex flex-column align-items-center justify-content-center position-relative&quot; style&#x3D;&quot;min-height: 450px;&quot;&gt;
+          &lt;div class&#x3D;&quot;radial-blur-bg&quot;&gt;&lt;/div&gt;
+          &lt;svg class&#x3D;&quot;w-100 h-auto svg-interactive overflow-visible&quot; style&#x3D;&quot;max-width: 500px;&quot; viewBox&#x3D;&quot;0 0 400 400&quot; fill&#x3D;&quot;none&quot; xmlns&#x3D;&quot;http://www.w3.org/2000/svg&quot;&gt;
+            
+            &lt;g class&#x3D;&quot;animate-pulse opacity-50&quot; stroke&#x3D;&quot;#00E5FF&quot; stroke-width&#x3D;&quot;1.5&quot; stroke-dasharray&#x3D;&quot;4 4&quot;&gt;
+              &lt;line x1&#x3D;&quot;200&quot; y1&#x3D;&quot;200&quot; x2&#x3D;&quot;80&quot; y2&#x3D;&quot;120&quot; /&gt;
+              &lt;line x1&#x3D;&quot;200&quot; y1&#x3D;&quot;200&quot; x2&#x3D;&quot;320&quot; y2&#x3D;&quot;120&quot; /&gt;
+              &lt;line x1&#x3D;&quot;200&quot; y1&#x3D;&quot;200&quot; x2&#x3D;&quot;320&quot; y2&#x3D;&quot;280&quot; /&gt;
+              &lt;line x1&#x3D;&quot;200&quot; y1&#x3D;&quot;200&quot; x2&#x3D;&quot;80&quot; y2&#x3D;&quot;280&quot; /&gt;
+              &lt;line x1&#x3D;&quot;200&quot; y1&#x3D;&quot;200&quot; x2&#x3D;&quot;200&quot; y2&#x3D;&quot;60&quot; /&gt;
+            &lt;/g&gt;
+
+            &lt;polygon points&#x3D;&quot;200,90 110,250 290,250&quot; stroke&#x3D;&quot;#0A2540&quot; stroke-width&#x3D;&quot;3&quot; stroke-linejoin&#x3D;&quot;round&quot; class&#x3D;&quot;opacity-25&quot; /&gt;
+            
+            &lt;g class&#x3D;&quot;cursor-pointer node-group&quot; (click)&#x3D;&quot;setActiveModule(&#x27;Central&#x27;)&quot;&gt;
+              &lt;circle cx&#x3D;&quot;200&quot; cy&#x3D;&quot;200&quot; r&#x3D;&quot;32&quot; fill&#x3D;&quot;#0A2540&quot; /&gt;
+              &lt;circle cx&#x3D;&quot;200&quot; cy&#x3D;&quot;200&quot; r&#x3D;&quot;24&quot; fill&#x3D;&quot;none&quot; stroke&#x3D;&quot;#00E5FF&quot; stroke-width&#x3D;&quot;2&quot; class&#x3D;&quot;pulse-ring&quot; /&gt;
+              &lt;text x&#x3D;&quot;200&quot; y&#x3D;&quot;204&quot; fill&#x3D;&quot;#FFFFFF&quot; font-size&#x3D;&quot;10&quot; font-weight&#x3D;&quot;bold&quot; text-anchor&#x3D;&quot;middle&quot;&gt;ATS&lt;/text&gt;
+            &lt;/g&gt;
+
+            &lt;g class&#x3D;&quot;cursor-pointer node-group&quot; (click)&#x3D;&quot;setActiveModule(&#x27;GUVA&#x27;)&quot;&gt;
+              &lt;circle cx&#x3D;&quot;80&quot; cy&#x3D;&quot;120&quot; r&#x3D;&quot;22&quot; fill&#x3D;&quot;#FFFFFF&quot; stroke&#x3D;&quot;#0A2540&quot; stroke-width&#x3D;&quot;2&quot;/&gt;
+              &lt;text x&#x3D;&quot;80&quot; y&#x3D;&quot;124&quot; fill&#x3D;&quot;#0A2540&quot; font-size&#x3D;&quot;9&quot; font-weight&#x3D;&quot;bold&quot; text-anchor&#x3D;&quot;middle&quot;&gt;GUVA&lt;/text&gt;
+            &lt;/g&gt;
+
+            &lt;g class&#x3D;&quot;cursor-pointer node-group&quot; (click)&#x3D;&quot;setActiveModule(&#x27;Community&#x27;)&quot;&gt;
+              &lt;circle cx&#x3D;&quot;320&quot; cy&#x3D;&quot;120&quot; r&#x3D;&quot;22&quot; fill&#x3D;&quot;#FFFFFF&quot; stroke&#x3D;&quot;#0A2540&quot; stroke-width&#x3D;&quot;2&quot;/&gt;
+              &lt;text x&#x3D;&quot;320&quot; y&#x3D;&quot;124&quot; fill&#x3D;&quot;#0A2540&quot; font-size&#x3D;&quot;8&quot; font-weight&#x3D;&quot;bold&quot; text-anchor&#x3D;&quot;middle&quot;&gt;COMM&lt;/text&gt;
+            &lt;/g&gt;
+
+            &lt;g class&#x3D;&quot;cursor-pointer node-group&quot; (click)&#x3D;&quot;setActiveModule(&#x27;Market&#x27;)&quot;&gt;
+              &lt;circle cx&#x3D;&quot;320&quot; cy&#x3D;&quot;280&quot; r&#x3D;&quot;22&quot; fill&#x3D;&quot;#FFFFFF&quot; stroke&#x3D;&quot;#0A2540&quot; stroke-width&#x3D;&quot;2&quot;/&gt;
+              &lt;text x&#x3D;&quot;320&quot; y&#x3D;&quot;284&quot; fill&#x3D;&quot;#0A2540&quot; font-size&#x3D;&quot;8&quot; font-weight&#x3D;&quot;bold&quot; text-anchor&#x3D;&quot;middle&quot;&gt;MARKET&lt;/text&gt;
+            &lt;/g&gt;
+
+            &lt;g class&#x3D;&quot;cursor-pointer node-group&quot; (click)&#x3D;&quot;setActiveModule(&#x27;Works&#x27;)&quot;&gt;
+              &lt;circle cx&#x3D;&quot;80&quot; cy&#x3D;&quot;280&quot; r&#x3D;&quot;22&quot; fill&#x3D;&quot;#FFFFFF&quot; stroke&#x3D;&quot;#0A2540&quot; stroke-width&#x3D;&quot;2&quot;/&gt;
+              &lt;text x&#x3D;&quot;80&quot; y&#x3D;&quot;284&quot; fill&#x3D;&quot;#0A2540&quot; font-size&#x3D;&quot;8&quot; font-weight&#x3D;&quot;bold&quot; text-anchor&#x3D;&quot;middle&quot;&gt;WORKS&lt;/text&gt;
+            &lt;/g&gt;
+
+            &lt;g class&#x3D;&quot;cursor-pointer node-group&quot; (click)&#x3D;&quot;setActiveModule(&#x27;Management&#x27;)&quot;&gt;
+              &lt;circle cx&#x3D;&quot;200&quot; cy&#x3D;&quot;60&quot; r&#x3D;&quot;22&quot; fill&#x3D;&quot;#FFFFFF&quot; stroke&#x3D;&quot;#0A2540&quot; stroke-width&#x3D;&quot;2&quot;/&gt;
+              &lt;text x&#x3D;&quot;200&quot; y&#x3D;&quot;64&quot; fill&#x3D;&quot;#0A2540&quot; font-size&#x3D;&quot;8&quot; font-weight&#x3D;&quot;bold&quot; text-anchor&#x3D;&quot;middle&quot;&gt;MGMT&lt;/text&gt;
+            &lt;/g&gt;
+          &lt;/svg&gt;
+
+          &lt;div class&#x3D;&quot;mt-4 px-3 py-2 text-white small rounded shadow d-flex align-items-center gap-2 animate-fade-in&quot; style&#x3D;&quot;background-color: #0A2540; border-radius: 10px;&quot;&gt;
+            &lt;span class&#x3D;&quot;spinner-grow spinner-grow-sm text-info&quot; role&#x3D;&quot;status&quot;&gt;&lt;/span&gt;
+            &lt;span&gt;Módulo Activo: &lt;strong&gt;{{ activeModuleTitle }}&lt;/strong&gt;&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class&#x3D;&quot;py-5 container border-bottom&quot;&gt;
+    &lt;div class&#x3D;&quot;text-center max-w-3xl mx-auto py-4 mb-5&quot;&gt;
+      &lt;h2 class&#x3D;&quot;fw-bold tracking-tight mb-3&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;La Fuerza de un Núcleo Compartido&lt;/h2&gt;
+      &lt;p class&#x3D;&quot;text-muted&quot;&gt;No vendemos aplicaciones aisladas; estructuramos un ecosistema donde cada fragmento de software potencia al siguiente.&lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;div class&#x3D;&quot;row g-4&quot;&gt;
+      &lt;div class&#x3D;&quot;col-12 col-md-4&quot;&gt;
+        &lt;div class&#x3D;&quot;card h-100 p-4 bg-light border-0 rounded-4 feature-card&quot;&gt;
+          &lt;div class&#x3D;&quot;badge-num bg-white text-dark shadow-sm fw-bold d-flex align-items-center justify-content-center mb-4&quot;&gt;01&lt;/div&gt;
+          &lt;h3 class&#x3D;&quot;h5 fw-bold mb-2&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;Sincronización Total&lt;/h3&gt;
+          &lt;p class&#x3D;&quot;small text-muted lh-base mb-0&quot;&gt;Olvídate de sincronizaciones pesadas por lotes. Los flujos transaccionales impactan en tiempo real entre tus aplicaciones a través del core.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;col-12 col-md-4&quot;&gt;
+        &lt;div class&#x3D;&quot;card h-100 p-4 bg-light border-0 rounded-4 feature-card&quot;&gt;
+          &lt;div class&#x3D;&quot;badge-num bg-white text-dark shadow-sm fw-bold d-flex align-items-center justify-content-center mb-4&quot;&gt;02&lt;/div&gt;
+          &lt;h3 class&#x3D;&quot;h5 fw-bold mb-2&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;Escalabilidad Modular&lt;/h3&gt;
+          &lt;p class&#x3D;&quot;small text-muted lh-base mb-0&quot;&gt;Agrega nuevos módulos como ATS Community sin alterar las bases establecidas de tus otros servicios o aplicaciones.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;col-12 col-md-4&quot;&gt;
+        &lt;div class&#x3D;&quot;card h-100 p-4 bg-light border-0 rounded-4 feature-card&quot;&gt;
+          &lt;div class&#x3D;&quot;badge-num bg-white text-dark shadow-sm fw-bold d-flex align-items-center justify-content-center mb-4&quot;&gt;03&lt;/div&gt;
+          &lt;h3 class&#x3D;&quot;h5 fw-bold mb-2&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;Identidad Única&lt;/h3&gt;
+          &lt;p class&#x3D;&quot;small text-muted lh-base mb-0&quot;&gt;Autenticación invisible. El mismo ID de usuario mapeado de forma federada te da control completo en toda la suite.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id&#x3D;&quot;modulos&quot; class&#x3D;&quot;py-5 bg-light bg-opacity-50 border-bottom&quot;&gt;
+    &lt;div class&#x3D;&quot;container py-4&quot;&gt;
+      &lt;div class&#x3D;&quot;mb-5&quot;&gt;
+        &lt;h2 class&#x3D;&quot;fw-bold tracking-tight mb-2&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;Componentes de la Suite&lt;/h2&gt;
+        &lt;p class&#x3D;&quot;text-muted&quot;&gt;Módulos especializados con objetivos independientes que comparten el mismo ADN de ingeniería.&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row g-4&quot;&gt;
+        &lt;div class&#x3D;&quot;col-12 col-lg-6&quot; *ngFor&#x3D;&quot;let mod of suiteModules&quot;&gt;
+          &lt;div class&#x3D;&quot;card h-100 p-4 bg-white border rounded-4 shadow-sm module-card&quot;
+               [class.active-module-card]&#x3D;&quot;activeModule &#x3D;&#x3D;&#x3D; mod.id&quot;&gt;
+            &lt;div class&#x3D;&quot;card-body p-0 d-flex flex-column h-100 justify-content-between&quot;&gt;
+              &lt;div&gt;
+                &lt;div class&#x3D;&quot;d-flex justify-content-between align-items-center mb-4&quot;&gt;
+                  &lt;span class&#x3D;&quot;text-uppercase text-muted fw-bold small tracking-wider&quot; style&#x3D;&quot;font-size: 0.75rem;&quot;&gt;{{mod.type}}&lt;/span&gt;
+                  &lt;span class&#x3D;&quot;badge rounded-pill small px-2.5 py-1&quot; [ngClass]&#x3D;&quot;mod.badgeClass&quot;&gt;{{mod.monetization}}&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;h3 class&#x3D;&quot;h4 fw-bold mb-3&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;{{mod.name}}&lt;/h3&gt;
+                &lt;p class&#x3D;&quot;small text-muted lh-relaxed mb-4&quot;&gt;{{mod.description}}&lt;/p&gt;
+                
+                &lt;ul class&#x3D;&quot;list-unstyled mb-4&quot;&gt;
+                  &lt;li *ngFor&#x3D;&quot;let feat of mod.features&quot; class&#x3D;&quot;small text-secondary mb-2 d-flex align-items-center&quot;&gt;
+                    &lt;span class&#x3D;&quot;dot-accent me-2&quot;&gt;&lt;/span&gt; {{feat}}
+                  &lt;/li&gt;
+                &lt;/ul&gt;
+              &lt;/div&gt;
+              
+              &lt;div class&#x3D;&quot;pt-3 border-top d-flex align-items-center justify-content-between&quot;&gt;
+                &lt;span class&#x3D;&quot;font-monospace text-muted small&quot; style&#x3D;&quot;font-size: 0.75rem;&quot;&gt;Stack: Angular + Node + PG&lt;/span&gt;
+                &lt;button class&#x3D;&quot;btn btn-link p-0 fw-bold small text-decoration-none transition-colors align-center&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;
+                  Explorar módulo &amp;rarr;
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id&#x3D;&quot;sinergia&quot; class&#x3D;&quot;py-5 container border-bottom&quot;&gt;
+    &lt;div class&#x3D;&quot;text-center max-w-3xl mx-auto py-4 mb-5&quot;&gt;
+      &lt;h2 class&#x3D;&quot;fw-bold tracking-tight mb-3&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;Sinergias Cruzadas en Tiempo Real&lt;/h2&gt;
+      &lt;p class&#x3D;&quot;text-muted&quot;&gt;Mira cómo interactúan los flujos de negocio a través de nuestro core centralizado.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;card border-0 rounded-4 p-4 p-md-5 text-white overflow-hidden position-relative&quot; style&#x3D;&quot;background-color: #0A2540;&quot;&gt;
+      &lt;div class&#x3D;&quot;watermark-svg&quot;&gt;
+        &lt;svg width&#x3D;&quot;350&quot; height&#x3D;&quot;350&quot; viewBox&#x3D;&quot;0 0 100 100&quot; fill&#x3D;&quot;none&quot; xmlns&#x3D;&quot;http://www.w3.org/2000/svg&quot;&gt;
+          &lt;polygon points&#x3D;&quot;50,15 15,75 85,75&quot; stroke&#x3D;&quot;#FFFFFF&quot; stroke-width&#x3D;&quot;2&quot; stroke-opacity&#x3D;&quot;0.08&quot;/&gt;
+        &lt;/svg&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;position-relative z-1&quot;&gt;
+        &lt;h3 class&#x3D;&quot;h5 fw-bold mb-5 text-info text-uppercase tracking-wide&quot;&gt;Ejemplo de flujo: Resolución de Incidencias y Logística&lt;/h3&gt;
+        
+        &lt;div class&#x3D;&quot;row g-4&quot;&gt;
+          &lt;div class&#x3D;&quot;col-12 col-md-3&quot;&gt;
+            &lt;div class&#x3D;&quot;font-monospace text-info small mb-1&quot;&gt;PASO 01&lt;/div&gt;
+            &lt;h4 class&#x3D;&quot;h6 fw-bold mb-2&quot;&gt;ATS Community&lt;/h4&gt;
+            &lt;p class&#x3D;&quot;small text-light opacity-75 mb-0&quot;&gt;Un consorcista reporta un reclamo de prioridad alta en la app de su barrio cerrado.&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-12 col-md-3&quot;&gt;
+            &lt;div class&#x3D;&quot;font-monospace text-info small mb-1&quot;&gt;PASO 02&lt;/div&gt;
+            &lt;h4 class&#x3D;&quot;h6 fw-bold mb-2&quot;&gt;ATS Core Central&lt;/h4&gt;
+            &lt;p class&#x3D;&quot;small text-light opacity-75 mb-0&quot;&gt;El hub valida el token, audita permisos y despacha el evento de integración de forma inmediata.&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-12 col-md-3&quot;&gt;
+            &lt;div class&#x3D;&quot;font-monospace text-info small mb-1&quot;&gt;PASO 03&lt;/div&gt;
+            &lt;h4 class&#x3D;&quot;h6 fw-bold mb-2&quot;&gt;ATS Works&lt;/h4&gt;
+            &lt;p class&#x3D;&quot;small text-light opacity-75 mb-0&quot;&gt;Se genera de forma automática una orden con planillas de mantenimiento y operarios asignados.&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-12 col-md-3&quot;&gt;
+            &lt;div class&#x3D;&quot;font-monospace text-info small mb-1&quot;&gt;PASO 04&lt;/div&gt;
+            &lt;h4 class&#x3D;&quot;h6 fw-bold mb-2&quot;&gt;ATS Market&lt;/h4&gt;
+            &lt;p class&#x3D;&quot;small text-light opacity-75 mb-0&quot;&gt;Los materiales e insumos de reparación utilizados se descuentan directamente del stock del depósito.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id&#x3D;&quot;arquitectura&quot; class&#x3D;&quot;py-5 text-white&quot; style&#x3D;&quot;background-color: #0F172A;&quot;&gt;
+    &lt;div class&#x3D;&quot;container py-4&quot;&gt;
+      &lt;div class&#x3D;&quot;row g-5 align-items-center&quot;&gt;
+        &lt;div class&#x3D;&quot;col-12 col-lg-6&quot;&gt;
+          &lt;span class&#x3D;&quot;font-monospace text-info text-uppercase tracking-wider small mb-2 d-block&quot;&gt;// Arquitectura Limpia&lt;/span&gt;
+          &lt;h2 class&#x3D;&quot;fw-bold tracking-tight mb-4 text-white&quot;&gt;Diseñado bajo DDD, pensado para la estabilidad&lt;/h2&gt;
+          &lt;p class&#x3D;&quot;text-secondary small lh-relaxed mb-4&quot; style&#x3D;&quot;color: #94A3B8 !important;&quot;&gt;
+            Cada microservicio e interfaz se rige bajo los principios del Diseño Guiado por el Dominio (DDD), garantizando el desacoplamiento de la base de datos a través de repositorios limpios y abstracciones eficientes en TypeScript.
+          &lt;/p&gt;
+          
+          &lt;div class&#x3D;&quot;d-flex flex-column gap-3&quot;&gt;
+            &lt;div class&#x3D;&quot;d-flex align-items-start gap-3&quot;&gt;
+              &lt;div class&#x3D;&quot;badge bg-secondary bg-opacity-20 text-info font-monospace rounded small px-2 py-1&quot;&gt;✓&lt;/div&gt;
+              &lt;div&gt;
+                &lt;h4 class&#x3D;&quot;h6 fw-semibold text-white mb-1&quot;&gt;Identidad Federada Segura (Silent SSO)&lt;/h4&gt;
+                &lt;p class&#x3D;&quot;small mb-0&quot; style&#x3D;&quot;color: #94A3B8; font-size:0.85rem;&quot;&gt;Inicio de sesión único por medio de cookies seguras que evitan redirecciones molestas externas.&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;d-flex align-items-start gap-3&quot;&gt;
+              &lt;div class&#x3D;&quot;badge bg-secondary bg-opacity-20 text-info font-monospace rounded small px-2 py-1&quot;&gt;✓&lt;/div&gt;
+              &lt;div&gt;
+                &lt;h4 class&#x3D;&quot;h6 fw-semibold text-white mb-1&quot;&gt;Lazy Creation de Usuarios&lt;/h4&gt;
+                &lt;p class&#x3D;&quot;small mb-0&quot; style&#x3D;&quot;color: #94A3B8; font-size:0.85rem;&quot;&gt;Creación perezosa mediante middleware en Sequelize para inicializar registros locales solo cuando es necesario.&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;d-flex align-items-start gap-3&quot;&gt;
+              &lt;div class&#x3D;&quot;badge bg-secondary bg-opacity-20 text-info font-monospace rounded small px-2 py-1&quot;&gt;✓&lt;/div&gt;
+              &lt;div&gt;
+                &lt;h4 class&#x3D;&quot;h6 fw-semibold text-white mb-1&quot;&gt;PostgreSQL unificado con PGVector&lt;/h4&gt;
+                &lt;p class&#x3D;&quot;small mb-0&quot; style&#x3D;&quot;color: #94A3B8; font-size:0.85rem;&quot;&gt;Esquemas aislados y organizados compartiendo tipos nativos UUID e indexación optimizada.&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;col-12 col-lg-6&quot;&gt;
+          &lt;div class&#x3D;&quot;p-4 rounded-4 border shadow-lg font-monospace text-light&quot; style&#x3D;&quot;background-color: #030712; border-color: #1F2937 !important; font-size: 0.75rem;&quot;&gt;
+            &lt;div class&#x3D;&quot;d-flex gap-1.5 border-bottom pb-2 mb-3&quot; style&#x3D;&quot;border-color: #1F2937 !important;&quot;&gt;
+              &lt;span class&#x3D;&quot;rounded-circle bg-danger bg-opacity-75 d-inline-block&quot; style&#x3D;&quot;width:10px; height:10px;&quot;&gt;&lt;/span&gt;
+              &lt;span class&#x3D;&quot;rounded-circle bg-warning bg-opacity-75 d-inline-block&quot; style&#x3D;&quot;width:10px; height:10px;&quot;&gt;&lt;/span&gt;
+              &lt;span class&#x3D;&quot;rounded-circle bg-success bg-opacity-75 d-inline-block&quot; style&#x3D;&quot;width:10px; height:10px;&quot;&gt;&lt;/span&gt;
+              &lt;span class&#x3D;&quot;text-muted small ms-2&quot; style&#x3D;&quot;font-size: 10px;&quot;&gt;shared-kernel / sso-middleware.ts&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;pre class&#x3D;&quot;mb-0 overflow-x-auto text-start&quot;&gt;&lt;code class&#x3D;&quot;text-success&quot;&gt;import {{ &#x27;{&#x27; }} Request, Response, NextFunction {{ &#x27;}&#x27; }} from &#x27;express&#x27;;&lt;/code&gt;
+&lt;code&gt;import {{ &#x27;{&#x27; }} Sequelize {{ &#x27;}&#x27; }} from &#x27;sequelize&#x27;;&lt;/code&gt;
+&lt;span class&#x3D;&quot;text-muted&quot;&gt;// Lazy Creation &amp; Token Audit Middleware&lt;/span&gt;
+&lt;code&gt;export const authSilentSSO &#x3D; async (req: Request, res: Response) &#x3D;&gt; {{ &#x27;{&#x27; }}&lt;/code&gt;
+&lt;code&gt;  const {{ &#x27;{&#x27; }} usr_Uuid, email {{ &#x27;}&#x27; }} &#x3D; req.userTokenPayload;&lt;/code&gt;
+&lt;code&gt;  const userExists &#x3D; await LocalUser.findByPk(usr_Uuid);&lt;/code&gt;
+&lt;code&gt;  if (!userExists) {{ &#x27;{&#x27; }}&lt;/code&gt;
+&lt;code&gt;    &lt;span class&#x3D;&quot;text-info&quot;&gt;await LocalUser.create({{ &#x27;{&#x27; }} usr_Uuid, email {{ &#x27;}&#x27; }});&lt;/span&gt;&lt;/code&gt;
+&lt;code&gt;    console.log(\&#x60;[LazyCreation] User initialized: \${{ &#x27;{&#x27; }}usr_Uuid{{ &#x27;}&#x27; }}\&#x60;);&lt;/code&gt;
+&lt;code&gt;  {{ &#x27;}&#x27; }}&lt;/code&gt;
+&lt;code&gt;  return next();&lt;/code&gt;
+&lt;code&gt;{{ &#x27;}&#x27; }};&lt;/code&gt;&lt;/pre&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section id&#x3D;&quot;contacto&quot; class&#x3D;&quot;py-5 bg-white&quot;&gt;
+    &lt;div class&#x3D;&quot;container text-center py-5 max-w-xl&quot;&gt;
+      &lt;h2 class&#x3D;&quot;fw-extrabold text-dark mb-3&quot; style&#x3D;&quot;color: #0A2540 !important;&quot;&gt;Despliega el poder de ATS Suite hoy mismo&lt;/h2&gt;
+      &lt;p class&#x3D;&quot;text-muted mb-4 mx-auto small&quot; style&#x3D;&quot;max-w: 500px;&quot;&gt;Prueba el ecosistema completo y descubre cómo la unificación de software impulsa radicalmente tus procesos técnicos y comerciales.&lt;/p&gt;
+      
+      &lt;div class&#x3D;&quot;d-flex flex-column flex-sm-row justify-content-center align-items-center gap-2 mx-auto&quot; style&#x3D;&quot;max-w: 450px;&quot;&gt;
+        &lt;input type&#x3D;&quot;email&quot; placeholder&#x3D;&quot;Introduce tu email de empresa&quot; class&#x3D;&quot;form-control px-3 py-2.5 rounded-3 text-sm focus-ring&quot; style&#x3D;&quot;font-size:0.85rem;&quot; /&gt;
+        &lt;button class&#x3D;&quot;btn text-white px-4 py-2.5 fw-semibold rounded-3 text-nowrap w-100 w-sm-auto&quot; style&#x3D;&quot;background-color: #0A2540; font-size:0.85rem;&quot;&gt;
+          Hablar con Especialista
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;container mt-5 pt-4 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center small text-muted gap-3&quot; style&#x3D;&quot;font-size: 0.75rem;&quot;&gt;
+      &lt;p class&#x3D;&quot;mb-0&quot;&gt;&amp;copy; 2026 ATS Software Suite. Todos los derechos reservados.&lt;/p&gt;
+      &lt;div class&#x3D;&quot;d-flex gap-4&quot;&gt;
+        &lt;a href&#x3D;&quot;#ecosistema&quot; class&#x3D;&quot;text-muted text-decoration-none&quot;&gt;Términos&lt;/a&gt;
+        &lt;a href&#x3D;&quot;#ecosistema&quot; class&#x3D;&quot;text-muted text-decoration-none&quot;&gt;Privacidad&lt;/a&gt;
+        &lt;a href&#x3D;&quot;#ecosistema&quot; class&#x3D;&quot;text-muted text-decoration-none&quot;&gt;Infraestructura&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./home.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">/* Texto degradado en el Hero */
+.text-gradient {
+  background: linear-gradient(90deg, #0A2540 0%, #00E5FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Efectos hover para los enlaces de navegación */
+.text-dark-hover:hover {
+  color: #0A2540 !important;
+  transition: color 0.2s ease-in-out;
+}
+
+/* Blur radial sutil detrás del mapa SVG */
+.radial-blur-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.08) 0%, transparent 70%);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+/* --- INTERACTIVIDAD DEL MAPA SVG --- */
+.svg-interactive .node-group {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.svg-interactive .node-group circle,
+.svg-interactive .node-group text {
+  transition: all 0.25s ease-in-out;
+}
+
+/* Hover de nodos del mapa mental */
+.svg-interactive .node-group:hover {
+  transform: scale(1.06);
+  transform-origin: center; /* Nota: Requiere Angular o ids si queres centrar individualmente de forma perfecta, pero escala bien */
+}
+
+.svg-interactive .node-group:hover circle {
+  stroke: #00E5FF !important;
+  stroke-width: 3px;
+}
+
+.svg-interactive .node-group:hover text {
+  fill: #00E5FF !important;
+}
+
+/* Efecto de anillo de pulso en el Core Central */
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.pulse-ring {
+  animation: ping 2s infinite cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: 200px 200px;
+}
+
+/* Número de índice en las tarjetas de beneficios */
+.badge-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+/* Dinamismo al interactuar con las tarjetas del grid de beneficios */
+.feature-card:hover .badge-num {
+  background-color: #0A2540 !important;
+  color: #FFFFFF !important;
+  transition: all 0.25s ease-in-out;
+}
+
+/* Ajustes de las tarjetas de la galería */
+.module-card {
+  transition: all 0.25s ease-in-out;
+}
+.active-module-card {
+  border-color: rgba(0, 229, 255, 0.5) !important;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 229, 255, 0.1) !important;
+}
+
+/* Punto indicador de features internas */
+.dot-accent {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #00E5FF;
+}
+
+/* Marca de agua en el timeline de flujo */
+.watermark-svg {
+  position: absolute;
+  right: -50px;
+  bottom: -50px;
+  pointer-events: none;
+}
+
+/* Animación de entrada de feedback */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
+/* Estilos de botones de Navbar */
+.hover-btn-cyan {
+  transition: all 0.25s ease-in-out;
+  
+  &amp;:hover {
+    background-color: #00E5FF !important;
+    color: #0A2540 !important;
+    border-color: #00E5FF !important;
+  }
+}
+
+/* Remover flechita de dropdown */
+.no-caret::after {
+  display: none !important;
+}
+
+/* Estilos adicionales para dropdown premium */
+.dropdown-menu {
+  box-shadow: 0 10px 30px rgba(10, 37, 64, 0.08) !important;
+  border: 1px solid rgba(226, 232, 240, 0.8) !important;
+  
+  .dropdown-item {
+    transition: all 0.2s ease-in-out;
+    
+    &amp;:hover {
+      background-color: rgba(248, 250, 252, 0.9);
+      color: #0A2540;
+    }
+  }
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="bg-white text-dark min-vh-screen">    <nav class="navbar navbar-expand-md navbar-light bg-white sticky-top border-b shadow-sm py-3">
+      <div class="compodoc-lang-container">
+        <select id="compodoc-lang-select" class="compodoc-lang-select" onchange="onCompodocLanguageChange(event)" aria-label="Idioma de documentacion">
+          <option value="es" >🇪🇸 Español</option>
+          <option value="en" selected>🇺🇸 English</option>
+          <option value="pt" >🇧🇷 Português</option>
+        </select>
+      </div>
+        <div class="container">      <a class="navbar-brand d-flex align-items-center cursor-pointer" href="#ecosistema">        <svg class="me-2" width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">          <polygon points="50,15 15,75 85,75" stroke="#0A2540" stroke-width="6" stroke-linejoin="round"/>          <circle cx="50" cy="15" r="5" fill="#00E5FF"/>          <circle cx="15" cy="75" r="5" fill="#00E5FF"/>          <circle cx="85" cy="75" r="5" fill="#00E5FF"/>          <circle cx="50" cy="55" r="14" fill="#0A2540"/>        </svg>        <div class="d-flex flex-column">          <span class="fw-bold text-dark mb-0 lh-1">ATS</span>          <small class="text-uppercase text-muted tracking-widest" style="font-size: 0.65rem; letter-spacing: 1px;">Core Central</small>        </div>      </a>            <div class="collapse navbar-collapse justify-content-center">        <ul class="navbar-nav gap-3 small fw-semibold">          <li class="nav-item"><a class="nav-link text-secondary text-dark-hover" href="#ecosistema">Ecosistema</a></li>          <li class="nav-item"><a class="nav-link text-secondary text-dark-hover" href="#modulos">Módulos</a></li>          <li class="nav-item"><a class="nav-link text-secondary text-dark-hover" href="#sinergia">Casos de Uso</a></li>          <li class="nav-item"><a class="nav-link text-secondary text-dark-hover" href="#arquitectura">Core Técnico</a></li>        </ul>      </div>      <div class="d-flex align-items-center gap-2">        <!-- Si el usuario no está logueado -->        <ng-container *ngIf="!_authService.currentUser()">          <a routerLink="/auth/login" class="btn text-secondary fw-semibold px-3 text-dark-hover" style="font-size: 0.9rem;">            Ingresar          </a>          <a routerLink="/auth/register" class="btn text-white px-4 fw-semibold hover-btn-cyan transition-all" style="background-color: #0A2540; border-radius: 8px; font-size: 0.9rem;">            Registrarse          </a>        </ng-container>        <!-- Si el usuario está logueado -->        <div *ngIf="_authService.currentUser() as user" class="dropdown" [class.show]="isDropdownOpen">          <button class="btn border-0 d-flex align-items-center gap-2 px-2 py-1 rounded-pill bg-light bg-opacity-75 dropdown-toggle no-caret" type="button" id="userMenuButton" (click)="toggleDropdown($event)" aria-expanded="false">            <div class="user-avatar-circle d-flex align-items-center justify-content-center fw-bold text-white shadow-sm" style="width: 35px; height: 35px; border-radius: 50%; background-color: #0A2540; font-size: 0.85rem;">              {{ getUserInitials() }}            </div>            <span class="d-none d-sm-inline fw-semibold text-dark text-sm me-1">{{ user.usr_name }}</span>          </button>                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg mt-2 p-2 rounded-3 animate-fade-in" [class.show]="isDropdownOpen" aria-labelledby="userMenuButton" style="min-width: 200px;">            <li class="px-3 py-2 border-bottom border-light mb-1">              <div class="fw-bold text-dark text-sm">{{ user.usr_name }} {{ user.usr_surname }}</div>              <div class="text-muted text-xs text-truncate" style="font-size: 0.75rem;">{{ user.usr_email }}</div>            </li>            <li>              <a class="dropdown-item rounded-2 text-sm px-3 py-2" routerLink="/user/backoffice-suite">                Mi Panel              </a>            </li>            <li>              <hr class="dropdown-divider my-1">            </li>            <li>              <button class="dropdown-item rounded-2 text-danger text-sm px-3 py-2 w-100 text-start" (click)="logout()">                Cerrar Sesión              </button>            </li>          </ul>        </div>      </div>    </div>  </nav>  <section id="ecosistema" class="py-5 position-relative border-bottom bg-light bg-opacity-25">    <div class="container py-5">      <div class="row align-items-center g-5">                <div class="col-12 col-lg-5 text-center text-lg-start">          <span class="badge text-dark bg-secondary bg-opacity-10 rounded-pill px-3 py-2 mb-4 small fw-semibold">            Ecosistema Integrado B2B2C          </span>          <h1 class="display-5 fw-extrabold text-dark tracking-tight mb-4" style="color: #0A2540 !important;">            Unifica tu Operación.<br>            <span class="text-gradient">Centraliza tu Éxito.</span>          </h1>          <p class="lead text-muted mb-4 fs-6">            La suite de gestión integral que conecta tus módulos, tus datos y tus equipos en un solo núcleo inteligente. Sincronización transparente y escalabilidad nativa.          </p>          <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">            <a href="#modulos" class="btn text-white px-4 py-3 fw-semibold shadow-sm" style="background-color: #0A2540; border-radius: 10px;">              Descubrir la Suite            </a>            <a href="#arquitectura" class="btn btn-outline-secondary px-4 py-3 fw-semibold bg-white" style="border-radius: 10px;">              Ver Especificaciones            </a>          </div>        </div>        <div class="col-12 col-lg-7 d-flex flex-column align-items-center justify-content-center position-relative" style="min-height: 450px;">          <div class="radial-blur-bg"></div>          <svg class="w-100 h-auto svg-interactive overflow-visible" style="max-width: 500px;" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">                        <g class="animate-pulse opacity-50" stroke="#00E5FF" stroke-width="1.5" stroke-dasharray="4 4">              <line x1="200" y1="200" x2="80" y2="120" />              <line x1="200" y1="200" x2="320" y2="120" />              <line x1="200" y1="200" x2="320" y2="280" />              <line x1="200" y1="200" x2="80" y2="280" />              <line x1="200" y1="200" x2="200" y2="60" />            </g>            <polygon points="200,90 110,250 290,250" stroke="#0A2540" stroke-width="3" stroke-linejoin="round" class="opacity-25" />                        <g class="cursor-pointer node-group" (click)="setActiveModule(\'Central\')">              <circle cx="200" cy="200" r="32" fill="#0A2540" />              <circle cx="200" cy="200" r="24" fill="none" stroke="#00E5FF" stroke-width="2" class="pulse-ring" />              <text x="200" y="204" fill="#FFFFFF" font-size="10" font-weight="bold" text-anchor="middle">ATS</text>            </g>            <g class="cursor-pointer node-group" (click)="setActiveModule(\'GUVA\')">              <circle cx="80" cy="120" r="22" fill="#FFFFFF" stroke="#0A2540" stroke-width="2"/>              <text x="80" y="124" fill="#0A2540" font-size="9" font-weight="bold" text-anchor="middle">GUVA</text>            </g>            <g class="cursor-pointer node-group" (click)="setActiveModule(\'Community\')">              <circle cx="320" cy="120" r="22" fill="#FFFFFF" stroke="#0A2540" stroke-width="2"/>              <text x="320" y="124" fill="#0A2540" font-size="8" font-weight="bold" text-anchor="middle">COMM</text>            </g>            <g class="cursor-pointer node-group" (click)="setActiveModule(\'Market\')">              <circle cx="320" cy="280" r="22" fill="#FFFFFF" stroke="#0A2540" stroke-width="2"/>              <text x="320" y="284" fill="#0A2540" font-size="8" font-weight="bold" text-anchor="middle">MARKET</text>            </g>            <g class="cursor-pointer node-group" (click)="setActiveModule(\'Works\')">              <circle cx="80" cy="280" r="22" fill="#FFFFFF" stroke="#0A2540" stroke-width="2"/>              <text x="80" y="284" fill="#0A2540" font-size="8" font-weight="bold" text-anchor="middle">WORKS</text>            </g>            <g class="cursor-pointer node-group" (click)="setActiveModule(\'Management\')">              <circle cx="200" cy="60" r="22" fill="#FFFFFF" stroke="#0A2540" stroke-width="2"/>              <text x="200" y="64" fill="#0A2540" font-size="8" font-weight="bold" text-anchor="middle">MGMT</text>            </g>          </svg>          <div class="mt-4 px-3 py-2 text-white small rounded shadow d-flex align-items-center gap-2 animate-fade-in" style="background-color: #0A2540; border-radius: 10px;">            <span class="spinner-grow spinner-grow-sm text-info" role="status"></span>            <span>Módulo Activo: <strong>{{ activeModuleTitle }}</strong></span>          </div>        </div>      </div>    </div>  </section>  <section class="py-5 container border-bottom">    <div class="text-center max-w-3xl mx-auto py-4 mb-5">      <h2 class="fw-bold tracking-tight mb-3" style="color: #0A2540;">La Fuerza de un Núcleo Compartido</h2>      <p class="text-muted">No vendemos aplicaciones aisladas; estructuramos un ecosistema donde cada fragmento de software potencia al siguiente.</p>    </div>        <div class="row g-4">      <div class="col-12 col-md-4">        <div class="card h-100 p-4 bg-light border-0 rounded-4 feature-card">          <div class="badge-num bg-white text-dark shadow-sm fw-bold d-flex align-items-center justify-content-center mb-4">01</div>          <h3 class="h5 fw-bold mb-2" style="color: #0A2540;">Sincronización Total</h3>          <p class="small text-muted lh-base mb-0">Olvídate de sincronizaciones pesadas por lotes. Los flujos transaccionales impactan en tiempo real entre tus aplicaciones a través del core.</p>        </div>      </div>      <div class="col-12 col-md-4">        <div class="card h-100 p-4 bg-light border-0 rounded-4 feature-card">          <div class="badge-num bg-white text-dark shadow-sm fw-bold d-flex align-items-center justify-content-center mb-4">02</div>          <h3 class="h5 fw-bold mb-2" style="color: #0A2540;">Escalabilidad Modular</h3>          <p class="small text-muted lh-base mb-0">Agrega nuevos módulos como ATS Community sin alterar las bases establecidas de tus otros servicios o aplicaciones.</p>        </div>      </div>      <div class="col-12 col-md-4">        <div class="card h-100 p-4 bg-light border-0 rounded-4 feature-card">          <div class="badge-num bg-white text-dark shadow-sm fw-bold d-flex align-items-center justify-content-center mb-4">03</div>          <h3 class="h5 fw-bold mb-2" style="color: #0A2540;">Identidad Única</h3>          <p class="small text-muted lh-base mb-0">Autenticación invisible. El mismo ID de usuario mapeado de forma federada te da control completo en toda la suite.</p>        </div>      </div>    </div>  </section>  <section id="modulos" class="py-5 bg-light bg-opacity-50 border-bottom">    <div class="container py-4">      <div class="mb-5">        <h2 class="fw-bold tracking-tight mb-2" style="color: #0A2540;">Componentes de la Suite</h2>        <p class="text-muted">Módulos especializados con objetivos independientes que comparten el mismo ADN de ingeniería.</p>      </div>      <div class="row g-4">        <div class="col-12 col-lg-6" *ngFor="let mod of suiteModules">          <div class="card h-100 p-4 bg-white border rounded-4 shadow-sm module-card"               [class.active-module-card]="activeModule === mod.id">            <div class="card-body p-0 d-flex flex-column h-100 justify-content-between">              <div>                <div class="d-flex justify-content-between align-items-center mb-4">                  <span class="text-uppercase text-muted fw-bold small tracking-wider" style="font-size: 0.75rem;">{{mod.type}}</span>                  <span class="badge rounded-pill small px-2.5 py-1" [ngClass]="mod.badgeClass">{{mod.monetization}}</span>                </div>                <h3 class="h4 fw-bold mb-3" style="color: #0A2540;">{{mod.name}}</h3>                <p class="small text-muted lh-relaxed mb-4">{{mod.description}}</p>                                <ul class="list-unstyled mb-4">                  <li *ngFor="let feat of mod.features" class="small text-secondary mb-2 d-flex align-items-center">                    <span class="dot-accent me-2"></span> {{feat}}                  </li>                </ul>              </div>                            <div class="pt-3 border-top d-flex align-items-center justify-content-between">                <span class="font-monospace text-muted small" style="font-size: 0.75rem;">Stack: Angular + Node + PG</span>                <button class="btn btn-link p-0 fw-bold small text-decoration-none transition-colors align-center" style="color: #0A2540;">                  Explorar módulo &rarr;                </button>              </div>            </div>          </div>        </div>      </div>    </div>  </section>  <section id="sinergia" class="py-5 container border-bottom">    <div class="text-center max-w-3xl mx-auto py-4 mb-5">      <h2 class="fw-bold tracking-tight mb-3" style="color: #0A2540;">Sinergias Cruzadas en Tiempo Real</h2>      <p class="text-muted">Mira cómo interactúan los flujos de negocio a través de nuestro core centralizado.</p>    </div>    <div class="card border-0 rounded-4 p-4 p-md-5 text-white overflow-hidden position-relative" style="background-color: #0A2540;">      <div class="watermark-svg">        <svg width="350" height="350" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">          <polygon points="50,15 15,75 85,75" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.08"/>        </svg>      </div>      <div class="position-relative z-1">        <h3 class="h5 fw-bold mb-5 text-info text-uppercase tracking-wide">Ejemplo de flujo: Resolución de Incidencias y Logística</h3>                <div class="row g-4">          <div class="col-12 col-md-3">            <div class="font-monospace text-info small mb-1">PASO 01</div>            <h4 class="h6 fw-bold mb-2">ATS Community</h4>            <p class="small text-light opacity-75 mb-0">Un consorcista reporta un reclamo de prioridad alta en la app de su barrio cerrado.</p>          </div>          <div class="col-12 col-md-3">            <div class="font-monospace text-info small mb-1">PASO 02</div>            <h4 class="h6 fw-bold mb-2">ATS Core Central</h4>            <p class="small text-light opacity-75 mb-0">El hub valida el token, audita permisos y despacha el evento de integración de forma inmediata.</p>          </div>          <div class="col-12 col-md-3">            <div class="font-monospace text-info small mb-1">PASO 03</div>            <h4 class="h6 fw-bold mb-2">ATS Works</h4>            <p class="small text-light opacity-75 mb-0">Se genera de forma automática una orden con planillas de mantenimiento y operarios asignados.</p>          </div>          <div class="col-12 col-md-3">            <div class="font-monospace text-info small mb-1">PASO 04</div>            <h4 class="h6 fw-bold mb-2">ATS Market</h4>            <p class="small text-light opacity-75 mb-0">Los materiales e insumos de reparación utilizados se descuentan directamente del stock del depósito.</p>          </div>        </div>      </div>    </div>  </section>  <section id="arquitectura" class="py-5 text-white" style="background-color: #0F172A;">    <div class="container py-4">      <div class="row g-5 align-items-center">        <div class="col-12 col-lg-6">          <span class="font-monospace text-info text-uppercase tracking-wider small mb-2 d-block">// Arquitectura Limpia</span>          <h2 class="fw-bold tracking-tight mb-4 text-white">Diseñado bajo DDD, pensado para la estabilidad</h2>          <p class="text-secondary small lh-relaxed mb-4" style="color: #94A3B8 !important;">            Cada microservicio e interfaz se rige bajo los principios del Diseño Guiado por el Dominio (DDD), garantizando el desacoplamiento de la base de datos a través de repositorios limpios y abstracciones eficientes en TypeScript.          </p>                    <div class="d-flex flex-column gap-3">            <div class="d-flex align-items-start gap-3">              <div class="badge bg-secondary bg-opacity-20 text-info font-monospace rounded small px-2 py-1">✓</div>              <div>                <h4 class="h6 fw-semibold text-white mb-1">Identidad Federada Segura (Silent SSO)</h4>                <p class="small mb-0" style="color: #94A3B8; font-size:0.85rem;">Inicio de sesión único por medio de cookies seguras que evitan redirecciones molestas externas.</p>              </div>            </div>            <div class="d-flex align-items-start gap-3">              <div class="badge bg-secondary bg-opacity-20 text-info font-monospace rounded small px-2 py-1">✓</div>              <div>                <h4 class="h6 fw-semibold text-white mb-1">Lazy Creation de Usuarios</h4>                <p class="small mb-0" style="color: #94A3B8; font-size:0.85rem;">Creación perezosa mediante middleware en Sequelize para inicializar registros locales solo cuando es necesario.</p>              </div>            </div>            <div class="d-flex align-items-start gap-3">              <div class="badge bg-secondary bg-opacity-20 text-info font-monospace rounded small px-2 py-1">✓</div>              <div>                <h4 class="h6 fw-semibold text-white mb-1">PostgreSQL unificado con PGVector</h4>                <p class="small mb-0" style="color: #94A3B8; font-size:0.85rem;">Esquemas aislados y organizados compartiendo tipos nativos UUID e indexación optimizada.</p>              </div>            </div>          </div>        </div>        <div class="col-12 col-lg-6">          <div class="p-4 rounded-4 border shadow-lg font-monospace text-light" style="background-color: #030712; border-color: #1F2937 !important; font-size: 0.75rem;">            <div class="d-flex gap-1.5 border-bottom pb-2 mb-3" style="border-color: #1F2937 !important;">              <span class="rounded-circle bg-danger bg-opacity-75 d-inline-block" style="width:10px; height:10px;"></span>              <span class="rounded-circle bg-warning bg-opacity-75 d-inline-block" style="width:10px; height:10px;"></span>              <span class="rounded-circle bg-success bg-opacity-75 d-inline-block" style="width:10px; height:10px;"></span>              <span class="text-muted small ms-2" style="font-size: 10px;">shared-kernel / sso-middleware.ts</span>            </div>            <pre class="mb-0 overflow-x-auto text-start"><code class="text-success">import {{ \'{\' }} Request, Response, NextFunction {{ \'}\' }} from \'express\';</code><code>import {{ \'{\' }} Sequelize {{ \'}\' }} from \'sequelize\';</code><span class="text-muted">// Lazy Creation & Token Audit Middleware</span><code>export const authSilentSSO = async (req: Request, res: Response) => {{ \'{\' }}</code><code>  const {{ \'{\' }} usr_Uuid, email {{ \'}\' }} = req.userTokenPayload;</code><code>  const userExists = await LocalUser.findByPk(usr_Uuid);</code><code>  if (!userExists) {{ \'{\' }}</code><code>    <span class="text-info">await LocalUser.create({{ \'{\' }} usr_Uuid, email {{ \'}\' }});</span></code><code>    console.log(\`[LazyCreation] User initialized: \${{ \'{\' }}usr_Uuid{{ \'}\' }}\`);</code><code>  {{ \'}\' }}</code><code>  return next();</code><code>{{ \'}\' }};</code></pre>          </div>        </div>      </div>    </div>  </section>  <section id="contacto" class="py-5 bg-white">    <div class="container text-center py-5 max-w-xl">      <h2 class="fw-extrabold text-dark mb-3" style="color: #0A2540 !important;">Despliega el poder de ATS Suite hoy mismo</h2>      <p class="text-muted mb-4 mx-auto small" style="max-w: 500px;">Prueba el ecosistema completo y descubre cómo la unificación de software impulsa radicalmente tus procesos técnicos y comerciales.</p>            <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-2 mx-auto" style="max-w: 450px;">        <input type="email" placeholder="Introduce tu email de empresa" class="form-control px-3 py-2.5 rounded-3 text-sm focus-ring" style="font-size:0.85rem;" />        <button class="btn text-white px-4 py-2.5 fw-semibold rounded-3 text-nowrap w-100 w-sm-auto" style="background-color: #0A2540; font-size:0.85rem;">          Hablar con Especialista        </button>      </div>    </div>    <div class="container mt-5 pt-4 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center small text-muted gap-3" style="font-size: 0.75rem;">      <p class="mb-0">&copy; 2026 ATS Software Suite. Todos los derechos reservados.</p>      <div class="d-flex gap-4">        <a href="#ecosistema" class="text-muted text-decoration-none">Términos</a>        <a href="#ecosistema" class="text-muted text-decoration-none">Privacidad</a>        <a href="#ecosistema" class="text-muted text-decoration-none">Infraestructura</a>      </div>    </div>  </section></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'ApplicationMaintenanceTabComponent', 'selector': 'app-application-maintenance-tab'},{'name': 'ApplicationSettingsTabComponent', 'selector': 'app-application-settings-tab'},{'name': 'ApplicationsTabComponent', 'selector': 'app-applications-tab'},{'name': 'AuditTabComponent', 'selector': 'app-audit-tab'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'BackofficeSuiteComponent', 'selector': 'app-backoffice-suite'},{'name': 'CompaniesTabComponent', 'selector': 'app-companies-tab'},{'name': 'ConfirmAccountComponent', 'selector': 'app-confirm-account'},{'name': 'ForgotPasswordComponent', 'selector': 'app-forgot-password'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LauncherTabComponent', 'selector': 'app-launcher-tab'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PublicLayoutComponent', 'selector': 'app-public-layout'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResetPasswordComponent', 'selector': 'app-reset-password'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'SubscriptionsTabComponent', 'selector': 'app-subscriptions-tab'},{'name': 'SupportWidgetComponent', 'selector': 'app-support-widget'},{'name': 'TicketsTabComponent', 'selector': 'app-tickets-tab'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'HomeComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'HomeComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

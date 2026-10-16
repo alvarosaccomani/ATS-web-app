@@ -1,4 +1,13 @@
-// Calcula el dominio wildcard dinámicamente (.atssuite.com.ar o .ats.com) o retorna undefined si es localhost
+/**
+ * @description Utilidades para la manipulación y persistencia de cookies seguras y compartidas
+ * entre subdominios en la arquitectura multi-aplicación de ATS.
+ */
+
+/**
+ * @description Calcula dinámicamente el dominio wildcard compartido (ej. .atssuite.com.ar o .ats.com)
+ * para permitir que las cookies de sesión y tokens SSO sean accesibles entre aplicaciones satélites.
+ * @returns Cadena con el dominio prefijado con punto (ej. '.atssuite.com') o undefined si la ejecución es local (localhost).
+ */
 export function getSharedDomain(): string | undefined {
   const hostname = window.location.hostname;
   if (hostname === 'localhost' || hostname === '127.0.0.1') {
@@ -18,6 +27,14 @@ export function getSharedDomain(): string | undefined {
   return undefined;
 }
 
+/**
+ * @description Almacena o actualiza una cookie en el navegador con configuración SameSite=Lax.
+ * @param name Nombre o clave identificadora de la cookie.
+ * @param value Valor en texto plano o codificado a almacenar.
+ * @param days Cantidad de días de vigencia antes de su expiración (opcional).
+ * @param domain Dominio wildcard para el cual la cookie es válida (opcional).
+ * @returns void
+ */
 export function setCookie(name: string, value: string, days?: number, domain?: string): void {
   let expires = "";
   if (days) {
@@ -29,6 +46,11 @@ export function setCookie(name: string, value: string, days?: number, domain?: s
   document.cookie = name + "=" + (value || "") + expires + "; path=/" + domainString + "; SameSite=Lax";
 }
 
+/**
+ * @description Obtiene el valor de una cookie almacenada en el navegador según su clave.
+ * @param name Nombre de la cookie a consultar.
+ * @returns Cadena con el valor de la cookie encontrada o null si no existe.
+ */
 export function getCookie(name: string): string | null {
   const nameEQ = name + "=";
   const ca = document.cookie.split(';');
@@ -40,6 +62,12 @@ export function getCookie(name: string): string | null {
   return null;
 }
 
+/**
+ * @description Elimina una cookie del navegador forzando su fecha de expiración al pasado.
+ * @param name Nombre de la cookie a revocar.
+ * @param domain Dominio wildcard donde fue emitida (opcional).
+ * @returns void
+ */
 export function deleteCookie(name: string, domain?: string): void {
   setCookie(name, "", -1, domain);
 }

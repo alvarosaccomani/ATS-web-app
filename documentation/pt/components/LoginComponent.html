@@ -1,0 +1,1197 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ats-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/material.css">
+    
+<style id="compodoc-lang-custom-styles">
+  .compodoc-lang-container {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 15px;
+    margin-right: 15px;
+    z-index: 1050;
+  }
+  .compodoc-lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 28px 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: all 0.2s ease-in-out;
+  }
+  .compodoc-lang-select:hover {
+    border-color: #3b82f6;
+  }
+  body.dark .compodoc-lang-select,
+  [data-theme="dark"] .compodoc-lang-select {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  }
+</style>
+<script id="compodoc-lang-custom-script">
+  function onCompodocLanguageChange(event) {
+    var newLang = event.target.value;
+    if (!newLang) return;
+    localStorage.setItem('compodoc_lang', newLang);
+
+    var currentPath = window.location.pathname;
+    // Identificar el bloque /es/, /en/ o /pt/ en el path
+    var match = currentPath.match(/(.*?\/)(es|en|pt)(\/.*)?$/);
+    if (match) {
+      var basePath = match[1];
+      var restPath = match[3] || '/index.html';
+      window.location.href = basePath + newLang + restPath;
+    } else {
+      window.location.href = '../' + newLang + '/index.html';
+    }
+  }
+</script>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">ats-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Digite para pesquisar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  LoginComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/auth/login/login.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Descrição</h3>
+    </p>
+    <p class="comment">
+        <p>Componente de inicio de sesión de ATS.
+Permite la autenticación con credenciales locales o la generación y delegación
+de tokens Single Sign-On (SSO) cuando se accede con parámetros de redirección hacia aplicaciones satélites.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implementa</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Exemplo</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-login</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+</div>
+                        <div>        <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./login.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./login.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./login.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>Nenhum resultado correspondente.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propriedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#errorMessage" >errorMessage</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#loginForm" >loginForm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                <a href="#submitted" >submitted</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#initForm" >initForm</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#onSubmit" >onSubmit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Construtor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(fb: <a href="https://angular.dev/api/forms/FormBuilder" target="_blank">FormBuilder</a>, authService: <a href="../injectables/AuthService.html" target="_self">AuthService</a>, router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>, route: <a href="https://angular.dev/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="30" class="link-to-prism">src/app/auth/login/login.component.ts:30</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructor del componente de login.</p>
+</div>
+                            <div>
+                                    <b>Parâmetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nome</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                                    <td>Descrição</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>fb</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/forms/FormBuilder" target="_blank" >FormBuilder</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Constructor de formularios FormBuilder.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>authService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/AuthService.html" target="_self" >AuthService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Servicio central de autenticación y SSO.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Enrutador de Angular para navegación post-login.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            Não
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Instantánea de la ruta activa para capturar query params (redirect, app_cod).</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="initForm"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>initForm</b></span>
+                        <a href="#initForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>initForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="57"
+                                    class="link-to-prism">src/app/auth/login/login.component.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Define la estructura y reglas de validación del formulario reactivo de login.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="49"
+                                    class="link-to-prism">src/app/auth/login/login.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Inicializa el formulario al cargar el componente.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSubmit"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>onSubmit</b></span>
+                        <a href="#onSubmit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>onSubmit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido em <a href="" data-line="69"
+                                    class="link-to-prism">src/app/auth/login/login.component.ts:69</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Procesa el envío del formulario de login.
+Si existen parámetros <code>redirect</code> y <code>app_cod</code>, resuelve el SSO satélite y redirige al usuario;
+de lo contrario, navega hacia el backoffice suite (<code>/user/backoffice-suite</code>).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Retorna : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propriedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errorMessage"></a>
+                    <span class="name">
+                        <span ><b>errorMessage</b></span>
+                        <a href="#errorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="28" class="link-to-prism">src/app/auth/login/login.component.ts:28</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Mensaje de error retornado por la API o generado por validaciones locales.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="30" class="link-to-prism">src/app/auth/login/login.component.ts:30</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicador de carga durante la autenticación para mostrar spinner y bloquear botón.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loginForm"></a>
+                    <span class="name">
+                        <span ><b>loginForm</b></span>
+                        <a href="#loginForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="https://angular.dev/api/forms/FormGroup" target="_blank" >FormGroup</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="24" class="link-to-prism">src/app/auth/login/login.component.ts:24</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Formulario reactivo para captura y validación de credenciales.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submitted"></a>
+                    <span class="name">
+                        <span ><b>submitted</b></span>
+                        <a href="#submitted"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor padrão : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido em <a href="" data-line="26" class="link-to-prism">src/app/auth/login/login.component.ts:26</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indica si el formulario fue enviado para activar mensajes de validación.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from &#x27;@angular/forms&#x27;;
+import { RouterModule, Router, ActivatedRoute } from &#x27;@angular/router&#x27;;
+import { AuthService } from &#x27;../../core/services/auth.service&#x27;;
+
+/**
+ * @description Componente de inicio de sesión de ATS.
+ * Permite la autenticación con credenciales locales o la generación y delegación
+ * de tokens Single Sign-On (SSO) cuando se accede con parámetros de redirección hacia aplicaciones satélites.
+ */
+@Component({
+  selector: &#x27;app-login&#x27;,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterModule
+  ],
+  templateUrl: &#x27;./login.component.html&#x27;,
+  styleUrl: &#x27;./login.component.scss&#x27;
+})
+export class LoginComponent implements OnInit {
+  /** @description Formulario reactivo para captura y validación de credenciales. */
+  loginForm!: FormGroup;
+  /** @description Indica si el formulario fue enviado para activar mensajes de validación. */
+  submitted &#x3D; false;
+  /** @description Mensaje de error retornado por la API o generado por validaciones locales. */
+  errorMessage &#x3D; &#x27;&#x27;;
+  /** @description Indicador de carga durante la autenticación para mostrar spinner y bloquear botón. */
+  loading &#x3D; false;
+
+  /**
+   * @description Constructor del componente de login.
+   * @param fb Constructor de formularios FormBuilder.
+   * @param authService Servicio central de autenticación y SSO.
+   * @param router Enrutador de Angular para navegación post-login.
+   * @param route Instantánea de la ruta activa para capturar query params (redirect, app_cod).
+   */
+  constructor(
+    private fb: FormBuilder,
+    private authService: AuthService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {}
+
+  /**
+   * @description Inicializa el formulario al cargar el componente.
+   */
+  ngOnInit(): void {
+    this.initForm();
+  }
+
+  /**
+   * @description Define la estructura y reglas de validación del formulario reactivo de login.
+   * @private
+   */
+  private initForm(): void {
+    this.loginForm &#x3D; this.fb.group({
+      usr_user: [&#x27;&#x27;, [Validators.required]],
+      usr_password: [&#x27;&#x27;, [Validators.required, Validators.minLength(6)]]
+    });
+  }
+
+  /**
+   * @description Procesa el envío del formulario de login.
+   * Si existen parámetros &#x60;redirect&#x60; y &#x60;app_cod&#x60;, resuelve el SSO satélite y redirige al usuario;
+   * de lo contrario, navega hacia el backoffice suite (&#x60;/user/backoffice-suite&#x60;).
+   */
+  public onSubmit(): void {
+    this.submitted &#x3D; true;
+    this.errorMessage &#x3D; &#x27;&#x27;;
+
+    if (this.loginForm.invalid) {
+      return;
+    }
+
+    this.loading &#x3D; true;
+    const credentials &#x3D; this.loginForm.value;
+
+    this.authService.login(credentials).subscribe({
+      next: (res) &#x3D;&gt; {
+        const redirectUrl &#x3D; this.route.snapshot.queryParamMap.get(&#x27;redirect&#x27;);
+        const appCod &#x3D; this.route.snapshot.queryParamMap.get(&#x27;app_cod&#x27;);
+
+        if (redirectUrl &amp;&amp; appCod) {
+          // Obtener configuración de la aplicación para extraer su app_uuid
+          this.authService.getAppConfig(appCod).subscribe({
+            next: (configRes) &#x3D;&gt; {
+              if (configRes.success &amp;&amp; configRes.app_uuid) {
+                // Generar token SSO para esa aplicación
+                this.authService.getSSOToken(configRes.app_uuid).subscribe({
+                  next: (tokenRes) &#x3D;&gt; {
+                    this.loading &#x3D; false;
+                    if (tokenRes.success &amp;&amp; tokenRes.data?.token) {
+                      // Redirigir al callback SSO del satélite
+                      window.location.href &#x3D; &#x60;${redirectUrl}?token&#x3D;${tokenRes.data.token}&#x60;;
+                    } else {
+                      this.router.navigate([&#x27;/user/backoffice-suite&#x27;]);
+                    }
+                  },
+                  error: (err) &#x3D;&gt; {
+                    this.loading &#x3D; false;
+                    console.error(&#x27;Error al generar token SSO:&#x27;, err);
+                    this.router.navigate([&#x27;/user/backoffice-suite&#x27;]);
+                  }
+                });
+              } else {
+                this.loading &#x3D; false;
+                this.router.navigate([&#x27;/user/backoffice-suite&#x27;]);
+              }
+            },
+            error: (err) &#x3D;&gt; {
+              this.loading &#x3D; false;
+              console.error(&#x27;Error al obtener config de app:&#x27;, err);
+              this.router.navigate([&#x27;/user/backoffice-suite&#x27;]);
+            }
+          });
+        } else {
+          this.loading &#x3D; false;
+          // Redirigir al dashboard tras un login exitoso
+          this.router.navigate([&#x27;/user/backoffice-suite&#x27;]);
+        }
+      },
+      error: (err) &#x3D;&gt; {
+        this.loading &#x3D; false;
+        this.errorMessage &#x3D; err.error?.error || err.error?.message || &#x27;Usuario o contraseña incorrectos.&#x27;;
+      }
+    });
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;d-flex align-items-center justify-content-center min-vh-100 p-3 bg-light bg-opacity-25&quot; style&#x3D;&quot;background-color: #F8FAFC;&quot;&gt;
+  
+  &lt;div class&#x3D;&quot;card border-0 shadow-lg rounded-4 overflow-hidden w-100&quot; style&#x3D;&quot;max-width: 480px;&quot;&gt;
+    
+    &lt;div class&#x3D;&quot;card-body p-4 p-md-5&quot;&gt;
+      
+      &lt;!-- Cabecera de la marca --&gt;
+      &lt;div class&#x3D;&quot;text-center mb-4&quot;&gt;
+        &lt;svg class&#x3D;&quot;mb-3 cursor-pointer&quot; routerLink&#x3D;&quot;/public/home&quot; width&#x3D;&quot;40&quot; height&#x3D;&quot;40&quot; viewBox&#x3D;&quot;0 0 100 100&quot; fill&#x3D;&quot;none&quot; xmlns&#x3D;&quot;http://www.w3.org/2000/svg&quot;&gt;
+          &lt;polygon points&#x3D;&quot;50,15 15,75 85,75&quot; stroke&#x3D;&quot;#0A2540&quot; stroke-width&#x3D;&quot;6&quot; stroke-linejoin&#x3D;&quot;round&quot;/&gt;
+          &lt;circle cx&#x3D;&quot;50&quot; cy&#x3D;&quot;15&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+          &lt;circle cx&#x3D;&quot;15&quot; cy&#x3D;&quot;75&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+          &lt;circle cx&#x3D;&quot;85&quot; cy&#x3D;&quot;75&quot; r&#x3D;&quot;5&quot; fill&#x3D;&quot;#00E5FF&quot;/&gt;
+          &lt;circle cx&#x3D;&quot;50&quot; cy&#x3D;&quot;55&quot; r&#x3D;&quot;14&quot; fill&#x3D;&quot;#0A2540&quot;/&gt;
+        &lt;/svg&gt;
+        &lt;h1 class&#x3D;&quot;h3 fw-extrabold mb-1&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;Accedé a tu Cuenta Única&lt;/h1&gt;
+        &lt;p class&#x3D;&quot;text-muted small&quot;&gt;Ingresá tus credenciales de la suite ATS.&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;!-- Alertas de estado --&gt;
+      &lt;div *ngIf&#x3D;&quot;errorMessage&quot; class&#x3D;&quot;alert alert-danger rounded-3 small p-3 mb-4 animate-fade-in&quot; role&#x3D;&quot;alert&quot;&gt;
+        &lt;strong&gt;Error:&lt;/strong&gt; {{ errorMessage }}
+      &lt;/div&gt;
+
+      &lt;!-- Formulario Reactivo --&gt;
+      &lt;form [formGroup]&#x3D;&quot;loginForm&quot; (ngSubmit)&#x3D;&quot;onSubmit()&quot; novalidate&gt;
+        
+        &lt;div class&#x3D;&quot;mb-3&quot;&gt;
+          &lt;label for&#x3D;&quot;usr_user&quot; class&#x3D;&quot;form-label small fw-bold text-dark&quot;&gt;Usuario o Email&lt;/label&gt;
+          &lt;input type&#x3D;&quot;text&quot; id&#x3D;&quot;usr_user&quot; formControlName&#x3D;&quot;usr_user&quot;
+                 class&#x3D;&quot;form-control px-3 py-2 rounded-3 text-sm&quot;
+                 [ngClass]&#x3D;&quot;{ &#x27;is-invalid&#x27;: submitted &amp;&amp; loginForm.get(&#x27;usr_user&#x27;)?.errors }&quot;
+                 placeholder&#x3D;&quot;Ej: marianorodriguez o correo@ejemplo.com&quot;/&gt;
+          &lt;div *ngIf&#x3D;&quot;submitted &amp;&amp; loginForm.get(&#x27;usr_user&#x27;)?.errors?.[&#x27;required&#x27;]&quot; class&#x3D;&quot;invalid-feedback small&quot;&gt;
+            El usuario o email es obligatorio.
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;mb-4&quot;&gt;
+          &lt;div class&#x3D;&quot;d-flex justify-content-between align-items-center mb-1&quot;&gt;
+            &lt;label for&#x3D;&quot;usr_password&quot; class&#x3D;&quot;form-label small fw-bold text-dark mb-0&quot;&gt;Contraseña&lt;/label&gt;
+            &lt;a routerLink&#x3D;&quot;/auth/forgot-password&quot; class&#x3D;&quot;small text-decoration-none text-muted&quot; style&#x3D;&quot;font-size: 0.8rem;&quot;&gt;¿Olvidaste tu contraseña?&lt;/a&gt;
+          &lt;/div&gt;
+          &lt;input type&#x3D;&quot;password&quot; id&#x3D;&quot;usr_password&quot; formControlName&#x3D;&quot;usr_password&quot;
+                 class&#x3D;&quot;form-control px-3 py-2 rounded-3 text-sm&quot;
+                 [ngClass]&#x3D;&quot;{ &#x27;is-invalid&#x27;: submitted &amp;&amp; loginForm.get(&#x27;usr_password&#x27;)?.errors }&quot;
+                 placeholder&#x3D;&quot;Ingresá tu contraseña&quot;/&gt;
+          &lt;div *ngIf&#x3D;&quot;submitted &amp;&amp; loginForm.get(&#x27;usr_password&#x27;)?.errors?.[&#x27;required&#x27;]&quot; class&#x3D;&quot;invalid-feedback small&quot;&gt;
+            La contraseña es obligatoria.
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Botón de Envío --&gt;
+        &lt;button type&#x3D;&quot;submit&quot; [disabled]&#x3D;&quot;loading&quot; class&#x3D;&quot;btn text-white w-100 py-2.5 fw-semibold transition-all rounded-3 shadow hover-btn-cyan d-flex align-items-center justify-content-center gap-2&quot; style&#x3D;&quot;background-color: #0A2540;&quot;&gt;
+          &lt;span *ngIf&#x3D;&quot;loading&quot; class&#x3D;&quot;spinner-border spinner-border-sm&quot; role&#x3D;&quot;status&quot; aria-hidden&#x3D;&quot;true&quot;&gt;&lt;/span&gt;
+          {{ loading ? &#x27;Iniciando sesión...&#x27; : &#x27;Ingresar&#x27; }}
+        &lt;/button&gt;
+
+      &lt;/form&gt;
+
+      &lt;!-- Pie del formulario --&gt;
+      &lt;div class&#x3D;&quot;text-center mt-4 pt-2 border-top border-light&quot;&gt;
+        &lt;p class&#x3D;&quot;small text-muted mb-0&quot;&gt;
+          ¿No tenés cuenta? 
+          &lt;a routerLink&#x3D;&quot;/auth/register&quot; class&#x3D;&quot;fw-semibold text-decoration-none transition-colors link-muted&quot; style&#x3D;&quot;color: #64748B;&quot;&gt;
+            Registrate gratis
+          &lt;/a&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./login.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">/* Estilo de fuentes */
+.font-sans {
+  font-family: &#x27;Inter&#x27;, &#x27;Montserrat&#x27;, sans-serif;
+}
+
+/* Tamaño de texto general */
+.text-sm {
+  font-size: 0.85rem;
+}
+
+/* Transiciones personalizadas para inputs */
+.form-control {
+  border-color: #E2E8F0;
+  transition: all 0.2s ease-in-out;
+  
+  &amp;:focus {
+    border-color: rgba(0, 229, 255, 0.5);
+    box-shadow: 0 0 0 0.25rem rgba(0, 229, 255, 0.15);
+    outline: 0;
+  }
+}
+
+/* Botón con el acento celeste de la marca */
+.hover-btn-cyan {
+  transition: all 0.25s ease-in-out;
+  
+  &amp;:hover:not(:disabled) {
+    background-color: #00E5FF !important;
+    color: #0A2540 !important;
+    border-color: #00E5FF !important;
+  }
+}
+
+/* Link secundario con efecto hover */
+.link-muted:hover {
+  color: #0A2540 !important;
+}
+
+/* Animación de entrada suave para mensajes */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento HTML</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento HTML com diretiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="d-flex align-items-center justify-content-center min-vh-100 p-3 bg-light bg-opacity-25" style="background-color: #F8FAFC;">    <div class="card border-0 shadow-lg rounded-4 overflow-hidden w-100" style="max-width: 480px;">        <div class="card-body p-4 p-md-5">            <!-- Cabecera de la marca -->      <div class="text-center mb-4">        <svg class="mb-3 cursor-pointer" routerLink="/public/home" width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">          <polygon points="50,15 15,75 85,75" stroke="#0A2540" stroke-width="6" stroke-linejoin="round"/>          <circle cx="50" cy="15" r="5" fill="#00E5FF"/>          <circle cx="15" cy="75" r="5" fill="#00E5FF"/>          <circle cx="85" cy="75" r="5" fill="#00E5FF"/>          <circle cx="50" cy="55" r="14" fill="#0A2540"/>        </svg>        <h1 class="h3 fw-extrabold mb-1" style="color: #0A2540;">Accedé a tu Cuenta Única</h1>        <p class="text-muted small">Ingresá tus credenciales de la suite ATS.</p>      </div>      <!-- Alertas de estado -->      <div *ngIf="errorMessage" class="alert alert-danger rounded-3 small p-3 mb-4 animate-fade-in" role="alert">        <strong>Error:</strong> {{ errorMessage }}      </div>      <!-- Formulario Reactivo -->      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>                <div class="mb-3">          <label for="usr_user" class="form-label small fw-bold text-dark">Usuario o Email</label>          <input type="text" id="usr_user" formControlName="usr_user"                 class="form-control px-3 py-2 rounded-3 text-sm"                 [ngClass]="{ \'is-invalid\': submitted && loginForm.get(\'usr_user\')?.errors }"                 placeholder="Ej: marianorodriguez o correo@ejemplo.com"/>          <div *ngIf="submitted && loginForm.get(\'usr_user\')?.errors?.[\'required\']" class="invalid-feedback small">            El usuario o email es obligatorio.          </div>        </div>        <div class="mb-4">          <div class="d-flex justify-content-between align-items-center mb-1">            <label for="usr_password" class="form-label small fw-bold text-dark mb-0">Contraseña</label>            <a routerLink="/auth/forgot-password" class="small text-decoration-none text-muted" style="font-size: 0.8rem;">¿Olvidaste tu contraseña?</a>          </div>          <input type="password" id="usr_password" formControlName="usr_password"                 class="form-control px-3 py-2 rounded-3 text-sm"                 [ngClass]="{ \'is-invalid\': submitted && loginForm.get(\'usr_password\')?.errors }"                 placeholder="Ingresá tu contraseña"/>          <div *ngIf="submitted && loginForm.get(\'usr_password\')?.errors?.[\'required\']" class="invalid-feedback small">            La contraseña es obligatoria.          </div>        </div>        <!-- Botón de Envío -->        <button type="submit" [disabled]="loading" class="btn text-white w-100 py-2.5 fw-semibold transition-all rounded-3 shadow hover-btn-cyan d-flex align-items-center justify-content-center gap-2" style="background-color: #0A2540;">          <span *ngIf="loading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>          {{ loading ? \'Iniciando sesión...\' : \'Ingresar\' }}        </button>      </form>      <!-- Pie del formulario -->      <div class="text-center mt-4 pt-2 border-top border-light">        <p class="small text-muted mb-0">          ¿No tenés cuenta?           <a routerLink="/auth/register" class="fw-semibold text-decoration-none transition-colors link-muted" style="color: #64748B;">            Registrate gratis          </a>        </p>      </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'ApplicationMaintenanceTabComponent', 'selector': 'app-application-maintenance-tab'},{'name': 'ApplicationSettingsTabComponent', 'selector': 'app-application-settings-tab'},{'name': 'ApplicationsTabComponent', 'selector': 'app-applications-tab'},{'name': 'AuditTabComponent', 'selector': 'app-audit-tab'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'BackofficeSuiteComponent', 'selector': 'app-backoffice-suite'},{'name': 'CompaniesTabComponent', 'selector': 'app-companies-tab'},{'name': 'ConfirmAccountComponent', 'selector': 'app-confirm-account'},{'name': 'ForgotPasswordComponent', 'selector': 'app-forgot-password'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LauncherTabComponent', 'selector': 'app-launcher-tab'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PublicLayoutComponent', 'selector': 'app-public-layout'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResetPasswordComponent', 'selector': 'app-reset-password'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'SubscriptionsTabComponent', 'selector': 'app-subscriptions-tab'},{'name': 'SupportWidgetComponent', 'selector': 'app-support-widget'},{'name': 'TicketsTabComponent', 'selector': 'app-tickets-tab'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'LoginComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> resultados correspondentes "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">Nenhum resultado correspondente "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'LoginComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

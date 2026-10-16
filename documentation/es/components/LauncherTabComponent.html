@@ -1,0 +1,1475 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ats-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/material.css">
+    
+<style id="compodoc-lang-custom-styles">
+  .compodoc-lang-container {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 15px;
+    margin-right: 15px;
+    z-index: 1050;
+  }
+  .compodoc-lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 28px 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: all 0.2s ease-in-out;
+  }
+  .compodoc-lang-select:hover {
+    border-color: #3b82f6;
+  }
+  body.dark .compodoc-lang-select,
+  [data-theme="dark"] .compodoc-lang-select {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  }
+</style>
+<script id="compodoc-lang-custom-script">
+  function onCompodocLanguageChange(event) {
+    var newLang = event.target.value;
+    if (!newLang) return;
+    localStorage.setItem('compodoc_lang', newLang);
+
+    var currentPath = window.location.pathname;
+    // Identificar el bloque /es/, /en/ o /pt/ en el path
+    var match = currentPath.match(/(.*?\/)(es|en|pt)(\/.*)?$/);
+    if (match) {
+      var basePath = match[1];
+      var restPath = match[3] || '/index.html';
+      window.location.href = basePath + newLang + restPath;
+    } else {
+      window.location.href = '../' + newLang + '/index.html';
+    }
+  }
+</script>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">ats-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Escribe para buscar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Componentes</li>
+  <li class="breadcrumb-item"
+  >
+  LauncherTabComponent</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/user/launcher-tab/launcher-tab.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" class="nav-link"
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+    <p class="comment">
+        <h3>Descripción</h3>
+    </p>
+    <p class="comment">
+        <p>Componente del Lanzador (Launcher) de Aplicaciones Satélites.
+Reacciona dinámicamente a la empresa activa mediante Angular Signals, evalúa las suscripciones
+y despacha tokens Single Sign-On (SSO) al hacer clic sobre las tarjetas de aplicación autorizadas.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implementa</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+    <p class="comment">
+        <h3>Ejemplo</h3>
+    </p>
+    <div class="io-description">
+    </div>
+
+<section data-compodoc="block-metadata">
+    <h3>Meta datos</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+            <tr>
+                <td class="col-md-3">changeDetection</td>
+                <td class="col-md-9"><code>ChangeDetectionStrategy.OnPush</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-launcher-tab</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                        <div>        <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+</div>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./launcher-tab.component.scss</code></td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./launcher-tab.component.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./launcher-tab.component.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+        <section data-compodoc="block-relationships">
+            <h3>Relationships</h3>
+
+            <div class="row pt-3">
+                <div class="col-sm-6">
+                    <h4>Used by</h4>
+                        <p class="comment"><i>No hay resultados que coincidan.</i></p>
+                </div>
+
+                <div class="col-sm-6">
+                    <h4>Depends on</h4>
+                        <ul class="list-unstyled relationships-list">
+                                <li>
+                                            <code><a href="https://angular.dev/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                </li>
+                                <li>
+                                            <code><a href="https://angular.dev/api/core/OnInit" target="_blank" >OnInit</a></code>
+                                </li>
+                        </ul>
+                </div>
+            </div>
+        </section>
+</div>
+
+    <div class="tab-pane fade " id="api">    <section data-compodoc="block-index">
+    <h3 id="index">Índice</h3>
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Propiedades</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#_authService" >_authService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#_companiesService" >_companiesService</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#activeSubscriptions" >activeSubscriptions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#launcherApps" >launcherApps</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--property" aria-hidden="true">P</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadingApps" >loadingApps</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <table class="table table-sm table-bordered index-table">
+            <tbody>
+                <tr>
+                    <td class="col-md-3">
+                        <h6><b>Métodos</b></h6>
+                    </td>
+                    <td class="col-md-9">
+                        <ul class="index-list">
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Private</span>
+                                <a href="#fetchAppsCatalog" >fetchAppsCatalog</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#goToSubscriptions" >goToSubscriptions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#launchApp" >launchApp</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                    <span class="modifier">Public</span>
+                                <a href="#loadApplicationsAndSubscriptions" >loadApplicationsAndSubscriptions</a>
+                            </li>
+                            <li>
+                                <span class="reference-badge reference-badge--method" aria-hidden="true">M</span>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+
+
+
+
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_authService: <a href="../injectables/AuthService.html" target="_self">AuthService</a>, _companiesService: <a href="../injectables/CompaniesService.html" target="_self">CompaniesService</a>, _applicationsService: <a href="../injectables/ApplicationsService.html" target="_self">ApplicationsService</a>, _subscriptionsService: <a href="../injectables/SubscriptionsService.html" target="_self">SubscriptionsService</a>, router: <a href="https://angular.dev/api/router/Router" target="_blank">Router</a>, cdr: <a href="https://angular.dev/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="59" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:59</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructor del Launcher. Configura un <code>effect()</code> reactivo para refrescar
+las aplicaciones automáticamente cada vez que el usuario conmuta la empresa activa en <code>CompaniesService</code>.</p>
+</div>
+                            <div>
+                                    <b>Parámetros :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Nombre</td>
+                                                    <td>Tipo</td>
+                                                <td>Opcional</td>
+                                                    <td>Descripción</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_authService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/AuthService.html" target="_self" >AuthService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Servicio de autenticación para obtener el usuario y emitir tokens SSO.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>_companiesService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CompaniesService.html" target="_self" >CompaniesService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Servicio de empresas que expone el Signal <code>activeCompany</code>.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>_applicationsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ApplicationsService.html" target="_self" >ApplicationsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Servicio de catálogo de aplicaciones satélites.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>_subscriptionsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SubscriptionsService.html" target="_self" >SubscriptionsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Servicio de verificación de suscripciones contratadas.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Router de Angular para redirecciones a la pantalla de suscripciones.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.dev/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Detector de cambios de Angular.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Métodos
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fetchAppsCatalog"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>fetchAppsCatalog</b></span>
+                        <a href="#fetchAppsCatalog"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>fetchAppsCatalog()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="138"
+                                    class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:138</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Consulta el catálogo de aplicaciones y cruza cada ítem con las suscripciones activas
+para computar el estado de acceso (<code>hasAccess</code>), nombre del plan y colores visuales.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="goToSubscriptions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>goToSubscriptions</b></span>
+                        <a href="#goToSubscriptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>goToSubscriptions()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="218"
+                                    class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:218</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Redirige al usuario hacia la pestaña de suscripciones para contratar planes en apps bloqueadas.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="launchApp"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>launchApp</b></span>
+                        <a href="#launchApp"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>launchApp(app: <a href="../interfaces/LauncherApp.html" target="_self">LauncherApp</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="192"
+                                    class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:192</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Abre la aplicación satélite seleccionada. Si la app posee UUID, solicita un token SSO firmado
+y abre una pestaña nueva redirigiendo a <code>${app.url}/auth/sso?token=${ssoToken}</code> para iniciar sesión de forma transparente.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parámetros :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Nombre</td>
+                                                <td>Tipo</td>
+                                            <td>Opcional</td>
+                                                <td>Descripción</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>app</td>
+                                            <td>
+                                                            <code><a href="../interfaces/LauncherApp.html" target="_self" >LauncherApp</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Objeto de la aplicación a iniciar.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadApplicationsAndSubscriptions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadApplicationsAndSubscriptions</b></span>
+                        <a href="#loadApplicationsAndSubscriptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadApplicationsAndSubscriptions()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="98"
+                                    class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:98</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Carga las suscripciones vigentes para el contexto activo (Empresa o Usuario particular)
+y posteriormente desencadena la consulta al catálogo de aplicaciones.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Definido en <a href="" data-line="90"
+                                    class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:90</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Inicializa el componente ejecutando la primera carga de aplicaciones y suscripciones.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Devuelve : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Propiedades
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_authService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>_authService</b></span>
+                        <a href="#_authService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../injectables/AuthService.html" target="_self" >AuthService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="73" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:73</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description">Servicio de autenticación para obtener el usuario y emitir tokens SSO.</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="_companiesService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>_companiesService</b></span>
+                        <a href="#_companiesService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../injectables/CompaniesService.html" target="_self" >CompaniesService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="74" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:74</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description">Servicio de empresas que expone el Signal `activeCompany`.</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="activeSubscriptions"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>activeSubscriptions</b></span>
+                        <a href="#activeSubscriptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/SubscriptionItem.html" target="_self" >SubscriptionItem[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="57" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:57</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Suscripciones activas vinculadas al tenant o usuario actual.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="launcherApps"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>launcherApps</b></span>
+                        <a href="#launcherApps"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>        <code><a href="../interfaces/LauncherApp.html" target="_self" >LauncherApp[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="55" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:55</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Colección procesada de tarjetas de aplicaciones listas para renderizar.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadingApps"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loadingApps</b></span>
+                        <a href="#loadingApps"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Tipo : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Valor por defecto : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Definido en <a href="" data-line="59" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:59</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicador de carga de datos para mostrar spinners en la grilla del launcher.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef, effect } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { AuthService } from &#x27;../../core/services/auth.service&#x27;;
+import { ApplicationsService } from &#x27;../../core/services/applications.service&#x27;;
+import { CompaniesService } from &#x27;../../core/services/companies.service&#x27;;
+import { SubscriptionsService, SubscriptionItem } from &#x27;../../core/services/subscriptions.service&#x27;;
+
+/**
+ * @description Estructura de presentación para las tarjetas de aplicación renderizadas en el Launcher.
+ */
+export interface LauncherApp {
+  /** @description Identificador mnemónico o código de la aplicación. */
+  id: string;
+  /** @description UUID único de la aplicación. */
+  app_uuid?: string;
+  /** @description Código corto de la aplicación (ej. ERP, CRM). */
+  app_cod?: string;
+  /** @description Nombre comercial de la aplicación. */
+  name: string;
+  /** @description Categoría o tipo de software (ej. Core, Logistics). */
+  type: string;
+  /** @description Resumen descriptivo de la funcionalidad de la aplicación. */
+  description: string;
+  /** @description Nombre de la base de datos remota del satélite. */
+  dbName: string;
+  /** @description URL de destino donde se ejecuta la aplicación. */
+  url: string;
+  /** @description Indica si el usuario o tenant activo cuenta con acceso y suscripción habilitada. */
+  hasAccess: boolean;
+  /** @description Nombre del plan comercial contratado o indicación de acceso SysAdmin. */
+  activePlanName?: string;
+  /** @description Fecha pactada para la próxima renovación de la suscripción. */
+  renewsat?: string;
+  /** @description Color de fondo hexadecimal sugerido para la tarjeta. */
+  bkColor?: string | null;
+  /** @description Color de tipografía sugerido para contraste en la tarjeta. */
+  frColor?: string | null;
+}
+
+/**
+ * @description Componente del Lanzador (Launcher) de Aplicaciones Satélites.
+ * Reacciona dinámicamente a la empresa activa mediante Angular Signals, evalúa las suscripciones
+ * y despacha tokens Single Sign-On (SSO) al hacer clic sobre las tarjetas de aplicación autorizadas.
+ */
+@Component({
+  selector: &#x27;app-launcher-tab&#x27;,
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: &#x27;./launcher-tab.component.html&#x27;,
+  styleUrl: &#x27;./launcher-tab.component.scss&#x27;,
+})
+export class LauncherTabComponent implements OnInit {
+  /** @description Colección procesada de tarjetas de aplicaciones listas para renderizar. */
+  public launcherApps: LauncherApp[] &#x3D; [];
+  /** @description Suscripciones activas vinculadas al tenant o usuario actual. */
+  public activeSubscriptions: SubscriptionItem[] &#x3D; [];
+  /** @description Indicador de carga de datos para mostrar spinners en la grilla del launcher. */
+  public loadingApps &#x3D; false;
+
+  /**
+   * @description Constructor del Launcher. Configura un &#x60;effect()&#x60; reactivo para refrescar
+   * las aplicaciones automáticamente cada vez que el usuario conmuta la empresa activa en &#x60;CompaniesService&#x60;.
+   *
+   * @param _authService Servicio de autenticación para obtener el usuario y emitir tokens SSO.
+   * @param _companiesService Servicio de empresas que expone el Signal &#x60;activeCompany&#x60;.
+   * @param _applicationsService Servicio de catálogo de aplicaciones satélites.
+   * @param _subscriptionsService Servicio de verificación de suscripciones contratadas.
+   * @param router Router de Angular para redirecciones a la pantalla de suscripciones.
+   * @param cdr Detector de cambios de Angular.
+   */
+  constructor(
+    public _authService: AuthService,
+    public _companiesService: CompaniesService,
+    private _applicationsService: ApplicationsService,
+    private _subscriptionsService: SubscriptionsService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {
+    // Escuchar cambios reactivos en la empresa activa usando Angular Signals
+    effect(() &#x3D;&gt; {
+      const activeCmp &#x3D; this._companiesService.activeCompany();
+      this.loadApplicationsAndSubscriptions();
+    });
+  }
+
+  /**
+   * @description Inicializa el componente ejecutando la primera carga de aplicaciones y suscripciones.
+   */
+  ngOnInit(): void {
+    this.loadApplicationsAndSubscriptions();
+  }
+
+  /**
+   * @description Carga las suscripciones vigentes para el contexto activo (Empresa o Usuario particular)
+   * y posteriormente desencadena la consulta al catálogo de aplicaciones.
+   */
+  public loadApplicationsAndSubscriptions(): void {
+    this.loadingApps &#x3D; true;
+    this.cdr.detectChanges();
+    const activeCmp &#x3D; this._companiesService.activeCompany();
+    const user &#x3D; this._authService.currentUser();
+
+    // 1. Cargar suscripciones del contexto activo (EMPRESA o USUARIO)
+    if (activeCmp?.cmp_uuid) {
+      this._subscriptionsService.getSubscriptionsBySubscriber(&#x27;COMPANY&#x27;, activeCmp.cmp_uuid).subscribe({
+        next: (subRes: any) &#x3D;&gt; {
+          this.activeSubscriptions &#x3D; subRes.data || [];
+          this.fetchAppsCatalog();
+        },
+        error: () &#x3D;&gt; {
+          this.activeSubscriptions &#x3D; [];
+          this.fetchAppsCatalog();
+        }
+      });
+    } else if (user?.usr_uuid) {
+      this._subscriptionsService.getSubscriptionsBySubscriber(&#x27;USER&#x27;, user.usr_uuid).subscribe({
+        next: (subRes: any) &#x3D;&gt; {
+          this.activeSubscriptions &#x3D; subRes.data || [];
+          this.fetchAppsCatalog();
+        },
+        error: () &#x3D;&gt; {
+          this.activeSubscriptions &#x3D; [];
+          this.fetchAppsCatalog();
+        }
+      });
+    } else {
+      this.activeSubscriptions &#x3D; [];
+      this.fetchAppsCatalog();
+    }
+  }
+
+  /**
+   * @description Consulta el catálogo de aplicaciones y cruza cada ítem con las suscripciones activas
+   * para computar el estado de acceso (&#x60;hasAccess&#x60;), nombre del plan y colores visuales.
+   * @private
+   */
+  private fetchAppsCatalog(): void {
+    const user &#x3D; this._authService.currentUser();
+    const isSysAdmin &#x3D; !!user?.usr_sysadmin;
+
+    this._applicationsService.getApplications().subscribe({
+      next: (response: any) &#x3D;&gt; {
+        this.loadingApps &#x3D; false;
+        if (response.success &amp;&amp; Array.isArray(response.data)) {
+          // Filtrar solo las aplicaciones activas destinadas a mostrarse en el lanzador
+          const rawApps &#x3D; response.data.filter((app: any) &#x3D;&gt; app.app_active &amp;&amp; app.app_hasaccess);
+
+          this.launcherApps &#x3D; rawApps.map((app: any) &#x3D;&gt; {
+            const matchingSub &#x3D; this.activeSubscriptions.find(
+              (sub: SubscriptionItem) &#x3D;&gt; sub.app_uuid &#x3D;&#x3D;&#x3D; app.app_uuid &amp;&amp; (sub.sub_active || sub.sub_status &#x3D;&#x3D;&#x3D; &#x27;ACTIVE&#x27;)
+            );
+
+            const hasAccess &#x3D; isSysAdmin || !!matchingSub;
+            const activePlanName &#x3D; isSysAdmin
+              ? &#x27;Acceso SysAdmin&#x27;
+              : (matchingSub?.plan?.pla_name || (hasAccess ? &#x27;Plan Activo&#x27; : undefined));
+
+            return {
+              id: app.app_cod || app.app_uuid,
+              app_uuid: app.app_uuid,
+              app_cod: app.app_cod,
+              name: app.app_name,
+              type: app.typeApplication?.tapp_name || app.typeApplication?.tapp_cod || &#x27;Core&#x27;,
+              description: app.app_description,
+              dbName: app.app_dbname,
+              url: app.app_url,
+              hasAccess,
+              activePlanName,
+              renewsat: matchingSub?.sub_renewsat,
+              bkColor: app.typeApplication?.tapp_bkcolor || null,
+              frColor: app.typeApplication?.tapp_frcolor || null
+            };
+          });
+        }
+        this.cdr.detectChanges();
+      },
+      error: (error: any) &#x3D;&gt; {
+        this.loadingApps &#x3D; false;
+        console.error(&#x27;[LauncherTab] Error al cargar catálogo de launcher:&#x27;, error);
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  /**
+   * @description Abre la aplicación satélite seleccionada. Si la app posee UUID, solicita un token SSO firmado
+   * y abre una pestaña nueva redirigiendo a &#x60;${app.url}/auth/sso?token&#x3D;${ssoToken}&#x60; para iniciar sesión de forma transparente.
+   *
+   * @param app Objeto de la aplicación a iniciar.
+   */
+  public launchApp(app: LauncherApp): void {
+    if (!app.app_uuid) {
+      window.open(app.url, &#x27;_blank&#x27;);
+      return;
+    }
+
+    console.log(&#x60;[SSO] Solicitando token de intercambio para la app: ${app.name}&#x60;);
+    this._authService.getSSOToken(app.app_uuid).subscribe({
+      next: (response: any) &#x3D;&gt; {
+        if (response.success &amp;&amp; response.data?.token) {
+          const ssoUrl &#x3D; &#x60;${app.url}/auth/sso?token&#x3D;${response.data.token}&#x60;;
+          console.log(&#x60;[Router SSO] Redirigiendo hacia: ${ssoUrl}&#x60;);
+          window.open(ssoUrl, &#x27;_blank&#x27;);
+        } else {
+          window.open(app.url, &#x27;_blank&#x27;);
+        }
+      },
+      error: () &#x3D;&gt; {
+        window.open(app.url, &#x27;_blank&#x27;);
+      }
+    });
+  }
+
+  /**
+   * @description Redirige al usuario hacia la pestaña de suscripciones para contratar planes en apps bloqueadas.
+   */
+  public goToSubscriptions(): void {
+    this.router.navigate([&#x27;/user/backoffice-suite/subscriptions&#x27;]);
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;animate-fade-in&quot; *ngIf&#x3D;&quot;_authService.currentUser() as user&quot;&gt;
+  &lt;section class&#x3D;&quot;mb-5&quot;&gt;
+    &lt;div class&#x3D;&quot;d-flex justify-content-between align-items-center mb-4&quot;&gt;
+      &lt;div&gt;
+        &lt;h2 class&#x3D;&quot;h5 fw-bold mb-1&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;
+          &lt;span&gt;🚀&lt;/span&gt; Lanzador de Aplicaciones
+        &lt;/h2&gt;
+        &lt;p class&#x3D;&quot;text-muted small mb-0&quot;&gt;Catálogo de sistemas satélites integrados con autenticación federada SSO.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;span class&#x3D;&quot;badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill font-monospace small&quot;&gt;
+        Contexto: {{ _companiesService.activeCompany()?.cmp_name || &#x27;Personal&#x27; }}
+      &lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div *ngIf&#x3D;&quot;loadingApps&quot; class&#x3D;&quot;text-center py-5&quot;&gt;
+      &lt;div class&#x3D;&quot;spinner-border text-primary&quot; role&#x3D;&quot;status&quot;&gt;
+        &lt;span class&#x3D;&quot;visually-hidden&quot;&gt;Cargando lanzador...&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div *ngIf&#x3D;&quot;!loadingApps&quot; class&#x3D;&quot;row g-4&quot;&gt;
+      &lt;div class&#x3D;&quot;col-12 col-md-6 col-xl-4&quot; *ngFor&#x3D;&quot;let app of launcherApps&quot;&gt;
+        &lt;div class&#x3D;&quot;card h-100 border-0 shadow-sm rounded-4 position-relative overflow-hidden transition-card&quot;
+             [class.opacity-75]&#x3D;&quot;!app.hasAccess&quot; [class.bg-white]&#x3D;&quot;app.hasAccess&quot; [class.bg-light-disable]&#x3D;&quot;!app.hasAccess&quot;&gt;
+          
+          &lt;div class&#x3D;&quot;card-body p-4 d-flex flex-column justify-content-between&quot;&gt;
+            &lt;div&gt;
+              &lt;div class&#x3D;&quot;d-flex justify-content-between align-items-center mb-3&quot;&gt;
+                &lt;span class&#x3D;&quot;text-uppercase fw-bold font-monospace px-2 py-0.5 rounded-2&quot; 
+                      [style.backgroundColor]&#x3D;&quot;app.bkColor || &#x27;transparent&#x27;&quot; 
+                      [style.color]&#x3D;&quot;app.frColor || &#x27;#64748B&#x27;&quot; 
+                      style&#x3D;&quot;font-size: 0.65rem; letter-spacing: 0.5px;&quot;&gt;{{ app.type }}&lt;/span&gt;
+                &lt;span class&#x3D;&quot;badge rounded-pill px-2.5 py-1 small&quot; 
+                      [ngClass]&#x3D;&quot;app.hasAccess ? &#x27;bg-success bg-opacity-10 text-success border border-success border-opacity-20&#x27; : &#x27;bg-warning bg-opacity-10 text-warning border border-warning border-opacity-20&#x27;&quot;&gt;
+                  {{ app.hasAccess ? (app.activePlanName || &#x27;Autorizado&#x27;) : &#x27;Sin Suscripción&#x27; }}
+                &lt;/span&gt;
+              &lt;/div&gt;
+
+              &lt;h3 class&#x3D;&quot;h5 fw-bold mb-2 text-dark d-flex align-items-center gap-2&quot;&gt;
+                {{ app.name }}
+              &lt;/h3&gt;
+              &lt;p class&#x3D;&quot;text-muted lh-sm mb-4&quot; style&#x3D;&quot;font-size: 0.85rem;&quot;&gt;{{ app.description }}&lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;div class&#x3D;&quot;pt-3 border-top border-light d-flex align-items-center justify-content-between&quot;&gt;
+              &lt;span class&#x3D;&quot;font-monospace text-muted&quot; style&#x3D;&quot;font-size: 0.65rem;&quot;&gt;DB: {{ app.dbName }}&lt;/span&gt;
+              
+              &lt;button *ngIf&#x3D;&quot;app.hasAccess&quot; (click)&#x3D;&quot;launchApp(app)&quot; class&#x3D;&quot;btn btn-sm text-white px-3 fw-semibold transition-all hover-btn-cyan&quot; style&#x3D;&quot;background-color: #0A2540; border-radius: 6px; font-size: 0.8rem;&quot;&gt;
+                Ingresar &amp;rarr;
+              &lt;/button&gt;
+              
+              &lt;button *ngIf&#x3D;&quot;!app.hasAccess&quot; (click)&#x3D;&quot;goToSubscriptions()&quot; class&#x3D;&quot;btn btn-sm btn-outline-primary px-3 fw-semibold&quot; style&#x3D;&quot;border-radius: 6px; font-size: 0.8rem;&quot;&gt;
+                💳 Contratar Plan
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Métricas y Facturación --&gt;
+  &lt;section class&#x3D;&quot;row g-4&quot;&gt;
+    &lt;div class&#x3D;&quot;col-12 col-lg-6&quot;&gt;
+      &lt;div class&#x3D;&quot;card h-100 border-0 shadow-sm rounded-4 p-4 bg-white&quot;&gt;
+        &lt;h3 class&#x3D;&quot;h6 fw-bold mb-4 border-bottom pb-2&quot; style&#x3D;&quot;color: #0A2540;&quot;&gt;💳 Estado de Facturación del Contexto&lt;/h3&gt;
+        &lt;div class&#x3D;&quot;d-flex align-items-center justify-content-between mb-3&quot;&gt;
+          &lt;div&gt;
+            &lt;span class&#x3D;&quot;h4 fw-extrabold mb-0 text-dark&quot;&gt;{{ _companiesService.activeCompany()?.cmp_name || &#x27;Cuenta Personal&#x27; }}&lt;/span&gt;
+            &lt;p class&#x3D;&quot;text-success small fw-medium mb-0 mt-1&quot;&gt;
+              ✓ {{ activeSubscriptions.length }} suscripción(es) activa(s) registrada(s)
+            &lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-3 fw-bold&quot;&gt;Operativo&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p class&#x3D;&quot;small text-muted mb-4&quot;&gt;Gestión centralizada de pagos, comisiones de plataforma ATS y liquidaciones para aplicaciones contratadas.&lt;/p&gt;
+        &lt;button (click)&#x3D;&quot;goToSubscriptions()&quot; class&#x3D;&quot;btn btn-sm text-white px-3 fw-semibold shadow-sm&quot; style&#x3D;&quot;background-color: #0A2540; border-radius: 6px; font-size: 0.8rem;&quot;&gt;
+          Gestionar Suscripciones y Pagos
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;col-12 col-lg-6&quot;&gt;
+      &lt;div class&#x3D;&quot;card h-100 border-0 shadow-sm rounded-4 p-4 text-white&quot; style&#x3D;&quot;background-color: #0F172A;&quot;&gt;
+        &lt;h3 class&#x3D;&quot;h6 fw-bold mb-3 font-monospace text-info border-bottom border-secondary border-opacity-20 pb-2&quot;&gt;// Informes de Sesión SSO&lt;/h3&gt;
+        
+        &lt;div class&#x3D;&quot;row g-3 font-monospace&quot; style&#x3D;&quot;font-size: 0.8rem;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-6&quot;&gt;
+            &lt;span class&#x3D;&quot;text-secondary d-block&quot;&gt;USUARIO CONECTADO:&lt;/span&gt;
+            &lt;span class&#x3D;&quot;text-white&quot;&gt;{{ user.usr_name }} {{ user.usr_surname }} ({{ user.usr_email }})&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-6&quot;&gt;
+            &lt;span class&#x3D;&quot;text-secondary d-block&quot;&gt;ROL / PERMISO:&lt;/span&gt;
+            &lt;span class&#x3D;&quot;text-white&quot;&gt;{{ user.usr_sysadmin ? &#x27;Super Administrador (SysAdmin)&#x27; : &#x27;Usuario Estándar&#x27; }}&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-12&quot;&gt;
+            &lt;span class&#x3D;&quot;text-secondary d-block&quot;&gt;MIDDLEWARE SSO STATUS:&lt;/span&gt;
+            &lt;span class&#x3D;&quot;text-success d-flex align-items-center gap-1.5&quot;&gt;
+              &lt;span class&#x3D;&quot;d-inline-block bg-success rounded-circle&quot; style&#x3D;&quot;width: 6px; height: 6px;&quot;&gt;&lt;/span&gt;
+              Federación SSO Activa &amp; Validada
+            &lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;mt-4 p-2 rounded bg-black bg-opacity-40 font-monospace border border-secondary border-opacity-10&quot; style&#x3D;&quot;font-size: 0.7rem;&quot;&gt;
+          &lt;span class&#x3D;&quot;text-muted&quot;&gt;[SSO-Status]&lt;/span&gt; &lt;span class&#x3D;&quot;text-cyan&quot;&gt;Contexto activo: {{ _companiesService.activeCompany()?.cmp_name || &#x27;Personal&#x27; }}.&lt;/span&gt;&lt;br&gt;
+          &lt;span class&#x3D;&quot;text-muted&quot;&gt;[SSO-Status]&lt;/span&gt; &lt;span class&#x3D;&quot;text-warning&quot;&gt;Token de intercambio listo para aplicaciones autorizadas.&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./launcher-tab.component.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss"></code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Leyenda</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Elemento Html</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Componente</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Elemento Html con directiva</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="animate-fade-in" *ngIf="_authService.currentUser() as user">  <section class="mb-5">    <div class="d-flex justify-content-between align-items-center mb-4">      <div>        <h2 class="h5 fw-bold mb-1" style="color: #0A2540;">          <span>🚀</span> Lanzador de Aplicaciones        </h2>        <p class="text-muted small mb-0">Catálogo de sistemas satélites integrados con autenticación federada SSO.</p>      </div>      <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill font-monospace small">        Contexto: {{ _companiesService.activeCompany()?.cmp_name || \'Personal\' }}      </span>    </div>    <div *ngIf="loadingApps" class="text-center py-5">      <div class="spinner-border text-primary" role="status">        <span class="visually-hidden">Cargando lanzador...</span>      </div>    </div>        <div *ngIf="!loadingApps" class="row g-4">      <div class="col-12 col-md-6 col-xl-4" *ngFor="let app of launcherApps">        <div class="card h-100 border-0 shadow-sm rounded-4 position-relative overflow-hidden transition-card"             [class.opacity-75]="!app.hasAccess" [class.bg-white]="app.hasAccess" [class.bg-light-disable]="!app.hasAccess">                    <div class="card-body p-4 d-flex flex-column justify-content-between">            <div>              <div class="d-flex justify-content-between align-items-center mb-3">                <span class="text-uppercase fw-bold font-monospace px-2 py-0.5 rounded-2"                       [style.backgroundColor]="app.bkColor || \'transparent\'"                       [style.color]="app.frColor || \'#64748B\'"                       style="font-size: 0.65rem; letter-spacing: 0.5px;">{{ app.type }}</span>                <span class="badge rounded-pill px-2.5 py-1 small"                       [ngClass]="app.hasAccess ? \'bg-success bg-opacity-10 text-success border border-success border-opacity-20\' : \'bg-warning bg-opacity-10 text-warning border border-warning border-opacity-20\'">                  {{ app.hasAccess ? (app.activePlanName || \'Autorizado\') : \'Sin Suscripción\' }}                </span>              </div>              <h3 class="h5 fw-bold mb-2 text-dark d-flex align-items-center gap-2">                {{ app.name }}              </h3>              <p class="text-muted lh-sm mb-4" style="font-size: 0.85rem;">{{ app.description }}</p>            </div>            <div class="pt-3 border-top border-light d-flex align-items-center justify-content-between">              <span class="font-monospace text-muted" style="font-size: 0.65rem;">DB: {{ app.dbName }}</span>                            <button *ngIf="app.hasAccess" (click)="launchApp(app)" class="btn btn-sm text-white px-3 fw-semibold transition-all hover-btn-cyan" style="background-color: #0A2540; border-radius: 6px; font-size: 0.8rem;">                Ingresar &rarr;              </button>                            <button *ngIf="!app.hasAccess" (click)="goToSubscriptions()" class="btn btn-sm btn-outline-primary px-3 fw-semibold" style="border-radius: 6px; font-size: 0.8rem;">                💳 Contratar Plan              </button>            </div>          </div>        </div>      </div>    </div>  </section>  <!-- Métricas y Facturación -->  <section class="row g-4">    <div class="col-12 col-lg-6">      <div class="card h-100 border-0 shadow-sm rounded-4 p-4 bg-white">        <h3 class="h6 fw-bold mb-4 border-bottom pb-2" style="color: #0A2540;">💳 Estado de Facturación del Contexto</h3>        <div class="d-flex align-items-center justify-content-between mb-3">          <div>            <span class="h4 fw-extrabold mb-0 text-dark">{{ _companiesService.activeCompany()?.cmp_name || \'Cuenta Personal\' }}</span>            <p class="text-success small fw-medium mb-0 mt-1">              ✓ {{ activeSubscriptions.length }} suscripción(es) activa(s) registrada(s)            </p>          </div>          <div class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-3 fw-bold">Operativo</div>        </div>        <p class="small text-muted mb-4">Gestión centralizada de pagos, comisiones de plataforma ATS y liquidaciones para aplicaciones contratadas.</p>        <button (click)="goToSubscriptions()" class="btn btn-sm text-white px-3 fw-semibold shadow-sm" style="background-color: #0A2540; border-radius: 6px; font-size: 0.8rem;">          Gestionar Suscripciones y Pagos        </button>      </div>    </div>    <div class="col-12 col-lg-6">      <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-white" style="background-color: #0F172A;">        <h3 class="h6 fw-bold mb-3 font-monospace text-info border-bottom border-secondary border-opacity-20 pb-2">// Informes de Sesión SSO</h3>                <div class="row g-3 font-monospace" style="font-size: 0.8rem;">          <div class="col-6">            <span class="text-secondary d-block">USUARIO CONECTADO:</span>            <span class="text-white">{{ user.usr_name }} {{ user.usr_surname }} ({{ user.usr_email }})</span>          </div>          <div class="col-6">            <span class="text-secondary d-block">ROL / PERMISO:</span>            <span class="text-white">{{ user.usr_sysadmin ? \'Super Administrador (SysAdmin)\' : \'Usuario Estándar\' }}</span>          </div>          <div class="col-12">            <span class="text-secondary d-block">MIDDLEWARE SSO STATUS:</span>            <span class="text-success d-flex align-items-center gap-1.5">              <span class="d-inline-block bg-success rounded-circle" style="width: 6px; height: 6px;"></span>              Federación SSO Activa & Validada            </span>          </div>        </div>        <div class="mt-4 p-2 rounded bg-black bg-opacity-40 font-monospace border border-secondary border-opacity-10" style="font-size: 0.7rem;">          <span class="text-muted">[SSO-Status]</span> <span class="text-cyan">Contexto activo: {{ _companiesService.activeCompany()?.cmp_name || \'Personal\' }}.</span><br>          <span class="text-muted">[SSO-Status]</span> <span class="text-warning">Token de intercambio listo para aplicaciones autorizadas.</span>        </div>      </div>    </div>  </section></div></div>'
+    var COMPONENTS = [{'name': 'App', 'selector': 'app-root'},{'name': 'ApplicationMaintenanceTabComponent', 'selector': 'app-application-maintenance-tab'},{'name': 'ApplicationSettingsTabComponent', 'selector': 'app-application-settings-tab'},{'name': 'ApplicationsTabComponent', 'selector': 'app-applications-tab'},{'name': 'AuditTabComponent', 'selector': 'app-audit-tab'},{'name': 'AuthLayoutComponent', 'selector': 'app-auth-layout'},{'name': 'BackofficeSuiteComponent', 'selector': 'app-backoffice-suite'},{'name': 'CompaniesTabComponent', 'selector': 'app-companies-tab'},{'name': 'ConfirmAccountComponent', 'selector': 'app-confirm-account'},{'name': 'ForgotPasswordComponent', 'selector': 'app-forgot-password'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'LauncherTabComponent', 'selector': 'app-launcher-tab'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'PublicLayoutComponent', 'selector': 'app-public-layout'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResetPasswordComponent', 'selector': 'app-reset-password'},{'name': 'SsoCallbackComponent', 'selector': 'app-sso-callback'},{'name': 'SubscriptionsTabComponent', 'selector': 'app-subscriptions-tab'},{'name': 'SupportWidgetComponent', 'selector': 'app-support-widget'},{'name': 'TicketsTabComponent', 'selector': 'app-tickets-tab'},{'name': 'UserLayoutComponent', 'selector': 'app-user-layout'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'LauncherTabComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> comparación de resultados "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No hay resultados que coincidan "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'LauncherTabComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

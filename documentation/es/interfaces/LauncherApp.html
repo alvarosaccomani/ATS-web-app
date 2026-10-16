@@ -1,0 +1,1259 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>ats-web-app documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+        <link rel="stylesheet" href="../styles/material.css">
+    
+<style id="compodoc-lang-custom-styles">
+  .compodoc-lang-container {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 15px;
+    margin-right: 15px;
+    z-index: 1050;
+  }
+  .compodoc-lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 28px 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: all 0.2s ease-in-out;
+  }
+  .compodoc-lang-select:hover {
+    border-color: #3b82f6;
+  }
+  body.dark .compodoc-lang-select,
+  [data-theme="dark"] .compodoc-lang-select {
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  }
+</style>
+<script id="compodoc-lang-custom-script">
+  function onCompodocLanguageChange(event) {
+    var newLang = event.target.value;
+    if (!newLang) return;
+    localStorage.setItem('compodoc_lang', newLang);
+
+    var currentPath = window.location.pathname;
+    // Identificar el bloque /es/, /en/ o /pt/ en el path
+    var match = currentPath.match(/(.*?\/)(es|en|pt)(\/.*)?$/);
+    if (match) {
+      var basePath = match[1];
+      var restPath = match[3] || '/index.html';
+      window.location.href = basePath + newLang + restPath;
+    } else {
+      window.location.href = '../' + newLang + '/index.html';
+    }
+  }
+</script>
+
+</head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">ats-web-app documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search">
+    <input type="text" placeholder="Escribe para buscar">
+    <button type="button"
+        class="search-input-clear"
+        aria-label="Clear search"
+        data-search-input-clear>&times;</button>
+</div>
+            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  LauncherApp</li>
+</ol>
+
+<div class="io-file io-file-path" data-compodoc="entity-file-path">
+    <span class="icon ion-ios-document" aria-hidden="true"></span>
+    <code>src/app/user/launcher-tab/launcher-tab.component.ts</code>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#api" 
+                class="nav-link"
+                
+                role="tab" id="api-tab" data-bs-toggle="tab" data-link="api">API</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+
+            <p class="comment">
+                <h3>Descripción</h3>
+            </p>
+            <p class="comment">
+                <p>Estructura de presentación para las tarjetas de aplicación renderizadas en el Launcher.</p>
+
+            </p>
+
+
+            </div>
+
+    <div class="tab-pane fade " id="api"><section data-compodoc="block-index">
+    <h3 id="index">Índice</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-3">
+                    <h6><b>Propiedades</b></h6>
+                </td>
+                <td class="col-md-9">
+                    <ul class="index-list">
+                        <li>
+                                    <span class="modifier">Opcional</span>
+                                <a href="#activePlanName" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">activePlanName</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Opcional</span>
+                                <a href="#app_cod" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">app_cod</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Opcional</span>
+                                <a href="#app_uuid" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">app_uuid</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Opcional</span>
+                                <a href="#bkColor" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">bkColor</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#dbName" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">dbName</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#description" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">description</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Opcional</span>
+                                <a href="#frColor" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">frColor</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#hasAccess" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">hasAccess</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#id" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">id</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#name" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">name</span>
+                                </a>
+                        </li>
+                        <li>
+                                    <span class="modifier">Opcional</span>
+                                <a href="#renewsat" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">renewsat</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#type" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">type</span>
+                                </a>
+                        </li>
+                        <li>
+                                <a href="#url" class="reference-link ">
+                                    <span class="reference-badge reference-badge--property" aria-hidden="true">P</span><span class="reference-link-label">url</span>
+                                </a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+
+    <section data-compodoc="block-properties">
+        <h3 id="inputs">Propiedades</h3>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="activePlanName"></a>
+                                <span class="name "><b>activePlanName</b>
+                                    <a href="#activePlanName">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>activePlanName:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Opcional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="32" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:32</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Nombre del plan comercial contratado o indicación de acceso SysAdmin.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="app_cod"></a>
+                                <span class="name "><b>app_cod</b>
+                                    <a href="#app_cod">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>app_cod:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Opcional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="18" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:18</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Código corto de la aplicación (ej. ERP, CRM).</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="app_uuid"></a>
+                                <span class="name "><b>app_uuid</b>
+                                    <a href="#app_uuid">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>app_uuid:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Opcional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="16" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:16</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>UUID único de la aplicación.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="bkColor"></a>
+                                <span class="name "><b>bkColor</b>
+                                    <a href="#bkColor">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>bkColor:     <code>string | null</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>    <code>string | null</code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Opcional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="36" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:36</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Color de fondo hexadecimal sugerido para la tarjeta.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="dbName"></a>
+                                <span class="name "><b>dbName</b>
+                                    <a href="#dbName">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>dbName:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="26" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:26</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Nombre de la base de datos remota del satélite.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="description"></a>
+                                <span class="name "><b>description</b>
+                                    <a href="#description">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>description:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="24" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:24</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Resumen descriptivo de la funcionalidad de la aplicación.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="frColor"></a>
+                                <span class="name "><b>frColor</b>
+                                    <a href="#frColor">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>frColor:     <code>string | null</code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>    <code>string | null</code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Opcional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="38" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:38</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Color de tipografía sugerido para contraste en la tarjeta.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="hasAccess"></a>
+                                <span class="name "><b>hasAccess</b>
+                                    <a href="#hasAccess">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>hasAccess:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="30" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:30</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Indica si el usuario o tenant activo cuenta con acceso y suscripción habilitada.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="id"></a>
+                                <span class="name "><b>id</b>
+                                    <a href="#id">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="14" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:14</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Identificador mnemónico o código de la aplicación.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="name"></a>
+                                <span class="name "><b>name</b>
+                                    <a href="#name">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>name:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="20" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:20</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Nombre comercial de la aplicación.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="renewsat"></a>
+                                <span class="name "><b>renewsat</b>
+                                    <a href="#renewsat">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>renewsat:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Opcional</i>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="34" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:34</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Fecha pactada para la próxima renovación de la suscripción.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="type"></a>
+                                <span class="name "><b>type</b>
+                                    <a href="#type">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>type:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="22" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:22</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>Categoría o tipo de software (ej. Core, Logistics).</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered">
+                <tbody>
+                        <tr>
+                            <td class="col-md-4">
+                                <a name="url"></a>
+                                <span class="name "><b>url</b>
+                                    <a href="#url">
+                                        <span class="icon ion-ios-link"></span>
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <code>url:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                            </td>
+                        </tr>
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <i>Tipo : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </td>
+                            </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Definido en <a href="" data-line="28" class="link-to-prism">src/app/user/launcher-tab/launcher-tab.component.ts:28</a></div>
+                                </td>
+                            </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-description"><p>URL de destino donde se ejecuta la aplicación.</p>
+</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+    </section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef, effect } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { AuthService } from &#x27;../../core/services/auth.service&#x27;;
+import { ApplicationsService } from &#x27;../../core/services/applications.service&#x27;;
+import { CompaniesService } from &#x27;../../core/services/companies.service&#x27;;
+import { SubscriptionsService, SubscriptionItem } from &#x27;../../core/services/subscriptions.service&#x27;;
+
+/**
+ * @description Estructura de presentación para las tarjetas de aplicación renderizadas en el Launcher.
+ */
+export interface LauncherApp {
+  /** @description Identificador mnemónico o código de la aplicación. */
+  id: string;
+  /** @description UUID único de la aplicación. */
+  app_uuid?: string;
+  /** @description Código corto de la aplicación (ej. ERP, CRM). */
+  app_cod?: string;
+  /** @description Nombre comercial de la aplicación. */
+  name: string;
+  /** @description Categoría o tipo de software (ej. Core, Logistics). */
+  type: string;
+  /** @description Resumen descriptivo de la funcionalidad de la aplicación. */
+  description: string;
+  /** @description Nombre de la base de datos remota del satélite. */
+  dbName: string;
+  /** @description URL de destino donde se ejecuta la aplicación. */
+  url: string;
+  /** @description Indica si el usuario o tenant activo cuenta con acceso y suscripción habilitada. */
+  hasAccess: boolean;
+  /** @description Nombre del plan comercial contratado o indicación de acceso SysAdmin. */
+  activePlanName?: string;
+  /** @description Fecha pactada para la próxima renovación de la suscripción. */
+  renewsat?: string;
+  /** @description Color de fondo hexadecimal sugerido para la tarjeta. */
+  bkColor?: string | null;
+  /** @description Color de tipografía sugerido para contraste en la tarjeta. */
+  frColor?: string | null;
+}
+
+/**
+ * @description Componente del Lanzador (Launcher) de Aplicaciones Satélites.
+ * Reacciona dinámicamente a la empresa activa mediante Angular Signals, evalúa las suscripciones
+ * y despacha tokens Single Sign-On (SSO) al hacer clic sobre las tarjetas de aplicación autorizadas.
+ */
+@Component({
+  selector: &#x27;app-launcher-tab&#x27;,
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: &#x27;./launcher-tab.component.html&#x27;,
+  styleUrl: &#x27;./launcher-tab.component.scss&#x27;,
+})
+export class LauncherTabComponent implements OnInit {
+  /** @description Colección procesada de tarjetas de aplicaciones listas para renderizar. */
+  public launcherApps: LauncherApp[] &#x3D; [];
+  /** @description Suscripciones activas vinculadas al tenant o usuario actual. */
+  public activeSubscriptions: SubscriptionItem[] &#x3D; [];
+  /** @description Indicador de carga de datos para mostrar spinners en la grilla del launcher. */
+  public loadingApps &#x3D; false;
+
+  /**
+   * @description Constructor del Launcher. Configura un &#x60;effect()&#x60; reactivo para refrescar
+   * las aplicaciones automáticamente cada vez que el usuario conmuta la empresa activa en &#x60;CompaniesService&#x60;.
+   *
+   * @param _authService Servicio de autenticación para obtener el usuario y emitir tokens SSO.
+   * @param _companiesService Servicio de empresas que expone el Signal &#x60;activeCompany&#x60;.
+   * @param _applicationsService Servicio de catálogo de aplicaciones satélites.
+   * @param _subscriptionsService Servicio de verificación de suscripciones contratadas.
+   * @param router Router de Angular para redirecciones a la pantalla de suscripciones.
+   * @param cdr Detector de cambios de Angular.
+   */
+  constructor(
+    public _authService: AuthService,
+    public _companiesService: CompaniesService,
+    private _applicationsService: ApplicationsService,
+    private _subscriptionsService: SubscriptionsService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {
+    // Escuchar cambios reactivos en la empresa activa usando Angular Signals
+    effect(() &#x3D;&gt; {
+      const activeCmp &#x3D; this._companiesService.activeCompany();
+      this.loadApplicationsAndSubscriptions();
+    });
+  }
+
+  /**
+   * @description Inicializa el componente ejecutando la primera carga de aplicaciones y suscripciones.
+   */
+  ngOnInit(): void {
+    this.loadApplicationsAndSubscriptions();
+  }
+
+  /**
+   * @description Carga las suscripciones vigentes para el contexto activo (Empresa o Usuario particular)
+   * y posteriormente desencadena la consulta al catálogo de aplicaciones.
+   */
+  public loadApplicationsAndSubscriptions(): void {
+    this.loadingApps &#x3D; true;
+    this.cdr.detectChanges();
+    const activeCmp &#x3D; this._companiesService.activeCompany();
+    const user &#x3D; this._authService.currentUser();
+
+    // 1. Cargar suscripciones del contexto activo (EMPRESA o USUARIO)
+    if (activeCmp?.cmp_uuid) {
+      this._subscriptionsService.getSubscriptionsBySubscriber(&#x27;COMPANY&#x27;, activeCmp.cmp_uuid).subscribe({
+        next: (subRes: any) &#x3D;&gt; {
+          this.activeSubscriptions &#x3D; subRes.data || [];
+          this.fetchAppsCatalog();
+        },
+        error: () &#x3D;&gt; {
+          this.activeSubscriptions &#x3D; [];
+          this.fetchAppsCatalog();
+        }
+      });
+    } else if (user?.usr_uuid) {
+      this._subscriptionsService.getSubscriptionsBySubscriber(&#x27;USER&#x27;, user.usr_uuid).subscribe({
+        next: (subRes: any) &#x3D;&gt; {
+          this.activeSubscriptions &#x3D; subRes.data || [];
+          this.fetchAppsCatalog();
+        },
+        error: () &#x3D;&gt; {
+          this.activeSubscriptions &#x3D; [];
+          this.fetchAppsCatalog();
+        }
+      });
+    } else {
+      this.activeSubscriptions &#x3D; [];
+      this.fetchAppsCatalog();
+    }
+  }
+
+  /**
+   * @description Consulta el catálogo de aplicaciones y cruza cada ítem con las suscripciones activas
+   * para computar el estado de acceso (&#x60;hasAccess&#x60;), nombre del plan y colores visuales.
+   * @private
+   */
+  private fetchAppsCatalog(): void {
+    const user &#x3D; this._authService.currentUser();
+    const isSysAdmin &#x3D; !!user?.usr_sysadmin;
+
+    this._applicationsService.getApplications().subscribe({
+      next: (response: any) &#x3D;&gt; {
+        this.loadingApps &#x3D; false;
+        if (response.success &amp;&amp; Array.isArray(response.data)) {
+          // Filtrar solo las aplicaciones activas destinadas a mostrarse en el lanzador
+          const rawApps &#x3D; response.data.filter((app: any) &#x3D;&gt; app.app_active &amp;&amp; app.app_hasaccess);
+
+          this.launcherApps &#x3D; rawApps.map((app: any) &#x3D;&gt; {
+            const matchingSub &#x3D; this.activeSubscriptions.find(
+              (sub: SubscriptionItem) &#x3D;&gt; sub.app_uuid &#x3D;&#x3D;&#x3D; app.app_uuid &amp;&amp; (sub.sub_active || sub.sub_status &#x3D;&#x3D;&#x3D; &#x27;ACTIVE&#x27;)
+            );
+
+            const hasAccess &#x3D; isSysAdmin || !!matchingSub;
+            const activePlanName &#x3D; isSysAdmin
+              ? &#x27;Acceso SysAdmin&#x27;
+              : (matchingSub?.plan?.pla_name || (hasAccess ? &#x27;Plan Activo&#x27; : undefined));
+
+            return {
+              id: app.app_cod || app.app_uuid,
+              app_uuid: app.app_uuid,
+              app_cod: app.app_cod,
+              name: app.app_name,
+              type: app.typeApplication?.tapp_name || app.typeApplication?.tapp_cod || &#x27;Core&#x27;,
+              description: app.app_description,
+              dbName: app.app_dbname,
+              url: app.app_url,
+              hasAccess,
+              activePlanName,
+              renewsat: matchingSub?.sub_renewsat,
+              bkColor: app.typeApplication?.tapp_bkcolor || null,
+              frColor: app.typeApplication?.tapp_frcolor || null
+            };
+          });
+        }
+        this.cdr.detectChanges();
+      },
+      error: (error: any) &#x3D;&gt; {
+        this.loadingApps &#x3D; false;
+        console.error(&#x27;[LauncherTab] Error al cargar catálogo de launcher:&#x27;, error);
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  /**
+   * @description Abre la aplicación satélite seleccionada. Si la app posee UUID, solicita un token SSO firmado
+   * y abre una pestaña nueva redirigiendo a &#x60;${app.url}/auth/sso?token&#x3D;${ssoToken}&#x60; para iniciar sesión de forma transparente.
+   *
+   * @param app Objeto de la aplicación a iniciar.
+   */
+  public launchApp(app: LauncherApp): void {
+    if (!app.app_uuid) {
+      window.open(app.url, &#x27;_blank&#x27;);
+      return;
+    }
+
+    console.log(&#x60;[SSO] Solicitando token de intercambio para la app: ${app.name}&#x60;);
+    this._authService.getSSOToken(app.app_uuid).subscribe({
+      next: (response: any) &#x3D;&gt; {
+        if (response.success &amp;&amp; response.data?.token) {
+          const ssoUrl &#x3D; &#x60;${app.url}/auth/sso?token&#x3D;${response.data.token}&#x60;;
+          console.log(&#x60;[Router SSO] Redirigiendo hacia: ${ssoUrl}&#x60;);
+          window.open(ssoUrl, &#x27;_blank&#x27;);
+        } else {
+          window.open(app.url, &#x27;_blank&#x27;);
+        }
+      },
+      error: () &#x3D;&gt; {
+        window.open(app.url, &#x27;_blank&#x27;);
+      }
+    });
+  }
+
+  /**
+   * @description Redirige al usuario hacia la pestaña de suscripciones para contratar planes en apps bloqueadas.
+   */
+  public goToSubscriptions(): void {
+    this.router.navigate([&#x27;/user/backoffice-suite/subscriptions&#x27;]);
+  }
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> comparación de resultados "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No hay resultados que coincidan "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'LauncherApp.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var updateDarkModeSwitchOffset = function () {
+                    var content = document.querySelector('.content');
+                    var scrollbarWidth = 0;
+
+                    if (content) {
+                         scrollbarWidth = Math.max(0, content.offsetWidth - content.clientWidth);
+                    }
+
+                    document.documentElement.style.setProperty(
+                         '--content-scrollbar-width',
+                         scrollbarWidth + 'px'
+                    );
+               };
+
+               updateDarkModeSwitchOffset();
+               requestAnimationFrame(updateDarkModeSwitchOffset);
+               window.addEventListener('resize', updateDarkModeSwitchOffset);
+
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
