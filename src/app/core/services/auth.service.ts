@@ -156,8 +156,12 @@ export class AuthService {
    * @param app_uuid UUID de la aplicación satélite destino.
    * @returns Observable con el token SSO generado.
    */
-  public getSSOToken(app_uuid: string): Observable<any> {
-    return this.http.post<any>(`${environment.apiUrl}auth/sso/token`, { app_uuid });
+  public getSSOToken(app_uuid: string, cmp_uuid?: string): Observable<any> {
+    const payload: any = { app_uuid };
+    if (cmp_uuid) {
+      payload.cmp_uuid = cmp_uuid;
+    }
+    return this.http.post<any>(`${environment.apiUrl}auth/sso/token`, payload);
   }
 
   /**
