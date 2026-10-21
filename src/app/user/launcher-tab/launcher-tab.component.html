@@ -49,8 +49,8 @@
                 Ingresar &rarr;
               </button>
               
-              <button *ngIf="!app.hasAccess" (click)="goToSubscriptions()" class="btn btn-sm btn-outline-primary px-3 fw-semibold" style="border-radius: 6px; font-size: 0.8rem;">
-                💳 Contratar Plan
+              <button *ngIf="!app.hasAccess" (click)="openSubscribeModal(app)" class="btn btn-sm btn-outline-primary px-3 fw-semibold" style="border-radius: 6px; font-size: 0.8rem;">
+                💳 Suscribirse
               </button>
             </div>
           </div>
@@ -109,4 +109,102 @@
       </div>
     </div>
   </section>
+
+  <!-- MODAL DE SUSCRIPCIÓN DIRECTA DESDE EL LAUNCHER -->
+  <div class="modal fade show d-block" tabindex="-1" *ngIf="isSubscribeModalOpen" style="background-color: rgba(0,0,0,0.55); z-index: 1055; backdrop-filter: blur(2px);">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header border-bottom px-4 py-3 bg-light">
+          <div class="d-flex align-items-center gap-3">
+            <span class="fs-3">💳</span>
+            <div>
+              <h5 class="modal-title fw-bold mb-0 text-dark">
+                Suscripción a {{ selectedAppForSub?.name }}
+              </h5>
+              <small class="text-muted">
+                Contratá un plan comercial para habilitar el acceso a este satélite en el contexto 
+                <strong class="text-primary">{{ _companiesService.activeCompany()?.cmp_name || 'Personal' }}</strong>.
+              </small>
+            </div>
+          </div>
+          <button type="button" class="btn-close" (click)="closeSubscribeModal()" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <!-- Alerta de éxito -->
+          <div class="alert alert-success d-flex align-items-center gap-2 rounded-3 mb-3 shadow-sm" *ngIf="subscriptionSuccessMsg">
+            <span>🎉</span>
+            <span class="small fw-semibold">{{ subscriptionSuccessMsg }}</span>
+          </div>
+
+          <!-- Alerta de error -->
+          <div class="alert alert-danger d-flex align-items-center gap-2 rounded-3 mb-3 shadow-sm" *ngIf="subscriptionErrorMsg">
+            <span>⚠️</span>
+            <span class="small fw-semibold">{{ subscriptionErrorMsg }}</span>
+          </div>
+
+          <!-- Spinner cargando planes -->
+          <div *ngIf="loadingPlans" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Buscando planes disponibles...</span>
+            </div>
+            <p class="text-muted small mt-2 mb-0">Consultando planes comerciales en ATS Core...</p>
+          </div>
+
+          <!-- Sin planes disponibles -->
+          <div *ngIf="!loadingPlans && availablePlansForApp.length === 0" class="text-center py-5">
+            <span class="fs-1 d-block mb-2">📦</span>
+            <h6 class="fw-bold text-dark">No hay planes disponibles</h6>
+            <p class="text-muted small mb-0">Esta aplicación aún no cuenta con planes comerciales activos configurados en ATS Suite.</p>
+          </div>
+
+          <!-- Grilla de planes disponibles -->
+          <div *ngIf="!loadingPlans && availablePlansForApp.length > 0" class="row g-3">
+            <div class="col-12 col-md-6" *ngFor="let plan of availablePlansForApp">
+              <div class="card h-100 border rounded-4 p-3.5 transition-card d-flex flex-column justify-content-between shadow-sm">
+                <div>
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="badge bg-primary bg-opacity-10 text-primary font-monospace fw-bold px-2 py-1 small rounded-pill">
+                      {{ plan.pla_cod }}
+                    </span>
+                    <span class="badge bg-secondary bg-opacity-10 text-secondary small">
+                      {{ plan.pla_subscribertype || 'ALL' }}
+                    </span>
+                  </div>
+                  
+                  <h5 class="fw-bold text-dark mb-1">{{ plan.pla_name }}</h5>
+                  <p class="text-muted small mb-3" style="min-height: 2.2rem;">
+                    {{ plan.pla_description || 'Acceso completo al módulo satélite integrado con ATS.' }}
+                  </p>
+
+                  <div class="mb-3">
+                    <span class="h3 fw-extrabold text-dark font-monospace">
+                      {{ plan.pla_currency }} {{ plan.pla_price | number:'1.2-2' }}
+                    </span>
+                    <span class="text-muted small"> / {{ plan.pla_billingcycle | lowercase }}</span>
+                  </div>
+                </div>
+
+                <button 
+                  type="button" 
+                  class="btn btn-sm btn-primary w-100 fw-semibold rounded-3 py-2 d-flex align-items-center justify-content-center gap-2"
+                  [disabled]="subscribingPlanUuid === plan.pla_uuid || subscriptionSuccessMsg !== null"
+                  (click)="confirmSubscription(plan)">
+                  <span class="spinner-border spinner-border-sm" *ngIf="subscribingPlanUuid === plan.pla_uuid" role="status"></span>
+                  <span>{{ subscribingPlanUuid === plan.pla_uuid ? 'Suscribiendo...' : 'Contratar este Plan' }}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer border-top px-4 py-3 bg-light d-flex justify-content-between align-items-center">
+          <small class="text-muted">Las suscripciones son gestionadas de forma centralizada por ATS Core.</small>
+          <button type="button" class="btn btn-sm btn-outline-secondary px-4 fw-semibold rounded-3" (click)="closeSubscribeModal()">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

@@ -1,0 +1,26 @@
+/* Animaciones y transiciones de tarjetas del Launcher */
+.transition-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.transition-card:hover:not(.opacity-75) {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Estado bloqueado para apps no suscritas */
+.bg-light-disable {
+  background-color: #F8FAFC;
+  border: 1px dashed #E2E8F0 !important;
+}
+
+/* Botón con el acento celeste de la marca */
+.hover-btn-cyan {
+  transition: all 0.25s ease-in-out;
+  
+  &:hover:not(:disabled) {
+    background-color: #00E5FF !important;
+    color: #0A2540 !important;
+    border-color: #00E5FF !important;
+  }
+}
