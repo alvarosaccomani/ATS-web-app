@@ -11,6 +11,7 @@ import { ApplicationsTabComponent } from './applications-tab/applications-tab.co
 import { TicketsTabComponent } from './tickets-tab/tickets-tab.component';
 import { ApplicationSettingsTabComponent } from './application-settings-tab/application-settings-tab.component';
 import { ApplicationMaintenanceTabComponent } from './application-maintenance-tab/application-maintenance-tab.component';
+import { UsersTabComponent } from './users-tab/users-tab.component';
 
 export const USER_ROUTES: Routes = [
     {
@@ -24,6 +25,7 @@ export const USER_ROUTES: Routes = [
                 children: [
                     { path: '', redirectTo: 'launcher', pathMatch: 'full' },
                     { path: 'companies', component: CompaniesTabComponent },
+                    { path: 'users', component: UsersTabComponent },
                     { path: 'launcher', component: LauncherTabComponent },
                     { path: 'audit', component: AuditTabComponent },
                     { path: 'subscriptions', component: SubscriptionsTabComponent },
