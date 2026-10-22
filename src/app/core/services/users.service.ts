@@ -70,4 +70,21 @@ export class UsersService {
   public deleteUser(usr_uuid: string): Observable<any> {
     return this.http.delete<any>(`${environment.apiUrl}user/${usr_uuid}`);
   }
+
+  /**
+   * @description Obtiene la matriz completa de usuarios del ecosistema ATS y su estado de suscripción y presencia en cada satélite.
+   * @returns Observable con la colección de aplicaciones satélite y usuarios con su matriz cruzada.
+   */
+  public getUsersSatellitesMatrix(): Observable<any> {
+    return this.http.get<any>(`${environment.apiUrl}users-satellites-matrix`);
+  }
+
+  /**
+   * @description Escanea en vivo las APIs de los satélites para comprobar si el usuario existe físicamente en sus bases remotas.
+   * @param usr_uuid UUID del usuario a comprobar.
+   * @returns Observable con el estado de presencia remota en cada satélite.
+   */
+  public verifyUserSatellitesPresence(usr_uuid: string): Observable<any> {
+    return this.http.get<any>(`${environment.apiUrl}users/${usr_uuid}/verify-satellites`);
+  }
 }
