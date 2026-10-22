@@ -1,6 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { ApplicationsService } from '../../core/services/applications.service';
 import { CompaniesService } from '../../core/services/companies.service';
@@ -86,6 +86,7 @@ export class LauncherTabComponent implements OnInit {
     private _applicationsService: ApplicationsService,
     private _subscriptionsService: SubscriptionsService,
     private _plansService: PlansService,
+    private route: ActivatedRoute,
     private router: Router,
     private cdr: ChangeDetectorRef
   ) {
@@ -97,10 +98,18 @@ export class LauncherTabComponent implements OnInit {
   }
 
   /**
-   * @description Inicializa el componente ejecutando la primera carga de aplicaciones y suscripciones.
+   * @description Inicializa el componente ejecutando la primera carga de aplicaciones y suscripciones,
+   * y suscribe a los queryParams para abrir automáticamente el modal de suscripción si proviene de un satélite.
    */
   ngOnInit(): void {
     this.loadApplicationsAndSubscriptions();
+
+    this.route.queryParams.subscribe((params) => {
+      const target = params['subscribe'] || params['app'];
+      if (target && this.launcherApps.length > 0) {
+        this.checkAutoOpenSubscription(target);
+      }
+    });
   }
 
   /**
@@ -186,6 +195,7 @@ export class LauncherTabComponent implements OnInit {
           });
         }
         this.cdr.detectChanges();
+        this.checkAutoOpenSubscription();
       },
       error: (error: any) => {
         this.loadingApps = false;
@@ -319,6 +329,31 @@ export class LauncherTabComponent implements OnInit {
         this.cdr.detectChanges();
       }
     });
+  }
+
+  /**
+   * @description Detecta si la URL incluye parámetros `subscribe` o `app` (ej. cuando se redirige desde un satélite)
+   * y abre automáticamente el modal de contratación para la aplicación indicada si no cuenta con acceso activo.
+   *
+   * @param explicitTarget Código o UUID explícito recibido por reactividad de queryParams.
+   */
+  private checkAutoOpenSubscription(explicitTarget?: string): void {
+    const targetParam = explicitTarget || this.route.snapshot.queryParamMap.get('subscribe') || this.route.snapshot.queryParamMap.get('app');
+    if (!targetParam) return;
+
+    const normalized = targetParam.toLowerCase().trim();
+    const targetApp = this.launcherApps.find(
+      (app) =>
+        (app.app_cod && app.app_cod.toLowerCase() === normalized) ||
+        (app.app_uuid && app.app_uuid.toLowerCase() === normalized) ||
+        (app.name && app.name.toLowerCase() === normalized) ||
+        (app.id && app.id.toLowerCase() === normalized)
+    );
+
+    if (targetApp && !targetApp.hasAccess && !this.isSubscribeModalOpen) {
+      console.log(`[Launcher SSO] Parámetro detectado en URL (${targetParam}). Abriendo modal de suscripción para: ${targetApp.name}`);
+      this.openSubscribeModal(targetApp);
+    }
   }
 
   /**
