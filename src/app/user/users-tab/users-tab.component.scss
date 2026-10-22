@@ -1,0 +1,57 @@
+.avatar-circle {
+  transition: transform 0.2s ease-in-out;
+}
+
+.transition-row {
+  transition: background-color 0.15s ease-in-out;
+  
+  &:hover {
+    background-color: #F8FAFC !important;
+  }
+}
+
+/* Badge SysAdmin */
+.badge-sysadmin {
+  display: inline-flex;
+  align-items: center;
+  background-color: #FEF2F2 !important;
+  color: #DC2626 !important;
+  border: 1px solid #FECACA !important;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 50rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  letter-spacing: 0.2px;
+}
+
+/* Badges de Presencia en Satélite */
+.badge-presence-active {
+  background-color: #0284C7 !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  border-radius: 50rem;
+}
+
+.badge-presence-pending {
+  background-color: #FFFFFF !important;
+  color: #64748B !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 50rem;
+}
+
+/* Badges de Suscripción */
+.badge-sub-active {
+  background-color: #059669 !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  border-radius: 50rem;
+}
+
+.badge-sub-none {
+  background-color: #F1F5F9 !important;
+  color: #64748B !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 50rem;
+}
