@@ -104,6 +104,14 @@
             <span>🏢</span> Empresas Globales
           </a>
         </li>
+        <li class="nav-item" *ngIf="user.usr_sysadmin">
+          <a [routerLink]="['/user/backoffice-suite/users']"
+             routerLinkActive="active-menu-btn text-white"
+             (click)="closeMobileMenu()"
+             class="btn text-start w-100 d-flex align-items-center gap-2 py-2.5 rounded-3 border-0 transition-all text-secondary text-dark-hover bg-transparent">
+            <span>👥</span> Usuarios Globales
+          </a>
+        </li>
         <li class="nav-item">
           <a [routerLink]="['/user/backoffice-suite/tickets']"
              routerLinkActive="active-menu-btn text-white"
