@@ -115,4 +115,20 @@ export class SubscriptionsService {
   public deleteSubscription(sub_uuid: string): Observable<any> {
     return this.http.delete<any>(`${environment.apiUrl}subscription/${sub_uuid}`);
   }
+
+  /**
+   * @description Otorga una suscripción bonificada / de cortesía a un usuario para una aplicación satélite.
+   * @param payload Datos de la bonificación (usr_uuid, app_uuid, pla_uuid opcional, duration_months).
+   */
+  public grantComplimentary(payload: { usr_uuid: string; app_uuid: string; pla_uuid?: string; duration_months?: number }): Observable<any> {
+    return this.http.post<any>(`${environment.apiUrl}subscriptions/grant-complimentary`, payload);
+  }
+
+  /**
+   * @description Revoca o cancela la suscripción activa de un usuario para una aplicación satélite.
+   * @param payload Identificadores de usuario y aplicación a revocar.
+   */
+  public revokeSubscription(payload: { usr_uuid: string; app_uuid: string }): Observable<any> {
+    return this.http.post<any>(`${environment.apiUrl}subscriptions/revoke`, payload);
+  }
 }
