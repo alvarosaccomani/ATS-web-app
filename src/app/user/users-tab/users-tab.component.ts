@@ -2,6 +2,8 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { UsersService } from '../../core/services/users.service';
+import { SubscriptionsService } from '../../core/services/subscriptions.service';
+import { PlansService, PlanItem } from '../../core/services/plans.service';
 
 /**
  * @description Representa una aplicación satélite disponible en el ecosistema.
@@ -57,7 +59,8 @@ export interface UserMatrixItem {
 
 /**
  * @description Componente de Administración y Auditoría de Usuarios Globales.
- * Visualiza la matriz completa de presencia y suscripciones en plataformas satélites de ATS.
+ * Visualiza la matriz completa de presencia y suscripciones en plataformas satélites de ATS,
+ * permitiendo bonificar planes de cortesía y escanear presencia física en bases remotas.
  */
 @Component({
   selector: 'app-users-tab',
@@ -104,8 +107,32 @@ export class UsersTabComponent implements OnInit {
   /** @description Resultados devueltos por el escaneo en vivo de APIs satélite. */
   public remoteVerificationResults: any[] = [];
 
+  // Formulario de Bonificación de Suscripción (Admin Override)
+  /** @description Satélite seleccionado para otorgar la bonificación. */
+  public selectedSatForComplimentary: UserSatelliteRelation | null = null;
+
+  /** @description Duración en meses seleccionada para la bonificación. */
+  public complimentaryDurationMonths: number = 12;
+
+  /** @description Planes disponibles de la aplicación para bonificar. */
+  public availablePlansForComplimentary: PlanItem[] = [];
+
+  /** @description UUID del plan seleccionado para la bonificación. */
+  public selectedPlanForComplimentary: string = '';
+
+  /** @description Indicador de carga al otorgar o revocar bonificación. */
+  public loadingComplimentary: boolean = false;
+
+  /** @description Mensaje de éxito tras bonificar o revocar. */
+  public complimentarySuccessMsg: string | null = null;
+
+  /** @description Mensaje de error tras bonificar o revocar. */
+  public complimentaryErrorMsg: string | null = null;
+
   constructor(
     private _usersService: UsersService,
+    private _subscriptionsService: SubscriptionsService,
+    private _plansService: PlansService,
     private cdr: ChangeDetectorRef
   ) {}
 
@@ -127,6 +154,15 @@ export class UsersTabComponent implements OnInit {
         if (response.success && response.data) {
           this.applications = response.data.applications || [];
           this.users = response.data.users || [];
+
+          // Si el modal de detalle está abierto, refrescar el usuario seleccionado
+          if (this.selectedUser) {
+            const refreshed = this.users.find(u => u.usr_uuid === this.selectedUser?.usr_uuid);
+            if (refreshed) {
+              this.selectedUser = refreshed;
+            }
+          }
+
           this.applyFilters();
         } else {
           this.errorMessage = response.message || 'No se pudieron recuperar los datos de usuarios.';
@@ -187,6 +223,9 @@ export class UsersTabComponent implements OnInit {
     this.isDetailModalOpen = true;
     this.remoteVerificationResults = [];
     this.verifyingRemote = false;
+    this.selectedSatForComplimentary = null;
+    this.complimentarySuccessMsg = null;
+    this.complimentaryErrorMsg = null;
     this.cdr.detectChanges();
   }
 
@@ -198,6 +237,119 @@ export class UsersTabComponent implements OnInit {
     this.selectedUser = null;
     this.remoteVerificationResults = [];
     this.verifyingRemote = false;
+    this.selectedSatForComplimentary = null;
+    this.complimentarySuccessMsg = null;
+    this.complimentaryErrorMsg = null;
+  }
+
+  /**
+   * @description Abre el panel inline de bonificación para una app específica del usuario.
+   */
+  public openComplimentaryForm(sat: UserSatelliteRelation): void {
+    this.selectedSatForComplimentary = sat;
+    this.complimentarySuccessMsg = null;
+    this.complimentaryErrorMsg = null;
+    this.complimentaryDurationMonths = 12;
+    this.availablePlansForComplimentary = [];
+    this.selectedPlanForComplimentary = '';
+    this.cdr.detectChanges();
+
+    const targetCode = sat.app_cod || sat.app_uuid;
+    this._plansService.getPlansByAppCod(targetCode).subscribe({
+      next: (res: any) => {
+        if (res.success && Array.isArray(res.data) && res.data.length > 0) {
+          this.availablePlansForComplimentary = res.data;
+          this.selectedPlanForComplimentary = res.data[0].pla_uuid;
+        }
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.availablePlansForComplimentary = [];
+      }
+    });
+  }
+
+  /**
+   * @description Cancela el formulario inline de bonificación.
+   */
+  public cancelComplimentaryForm(): void {
+    this.selectedSatForComplimentary = null;
+    this.complimentarySuccessMsg = null;
+    this.complimentaryErrorMsg = null;
+  }
+
+  /**
+   * @description Confirma y envía al backend la asignación de suscripción bonificada.
+   */
+  public confirmGrantComplimentary(): void {
+    if (!this.selectedUser || !this.selectedSatForComplimentary) return;
+
+    this.loadingComplimentary = true;
+    this.complimentarySuccessMsg = null;
+    this.complimentaryErrorMsg = null;
+    this.cdr.detectChanges();
+
+    const payload = {
+      usr_uuid: this.selectedUser.usr_uuid,
+      app_uuid: this.selectedSatForComplimentary.app_uuid,
+      pla_uuid: this.selectedPlanForComplimentary || undefined,
+      duration_months: this.complimentaryDurationMonths
+    };
+
+    this._subscriptionsService.grantComplimentary(payload).subscribe({
+      next: (res: any) => {
+        this.loadingComplimentary = false;
+        if (res.success) {
+          this.complimentarySuccessMsg = `¡Suscripción bonificada asignada con éxito a ${this.selectedSatForComplimentary?.app_name}!`;
+          this.selectedSatForComplimentary = null;
+          this.loadSatellitesMatrix();
+        } else {
+          this.complimentaryErrorMsg = res.message || 'No se pudo otorgar la bonificación.';
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.loadingComplimentary = false;
+        this.complimentaryErrorMsg = err.error?.message || err.message || 'Error al conectar con ATS Core.';
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  /**
+   * @description Revoca la suscripción activa de un usuario para una aplicación satélite.
+   */
+  public confirmRevokeSubscription(sat: UserSatelliteRelation): void {
+    if (!this.selectedUser) return;
+
+    const confirmMsg = `¿Estás seguro de que deseas revocar la suscripción de ${this.selectedUser.usr_name} a ${sat.app_name}?`;
+    if (!window.confirm(confirmMsg)) return;
+
+    this.loadingComplimentary = true;
+    this.complimentarySuccessMsg = null;
+    this.complimentaryErrorMsg = null;
+    this.cdr.detectChanges();
+
+    this._subscriptionsService.revokeSubscription({
+      usr_uuid: this.selectedUser.usr_uuid,
+      app_uuid: sat.app_uuid
+    }).subscribe({
+      next: (res: any) => {
+        this.loadingComplimentary = false;
+        if (res.success) {
+          this.complimentarySuccessMsg = `Suscripción a ${sat.app_name} revocada exitosamente.`;
+          this.loadSatellitesMatrix();
+        } else {
+          this.complimentaryErrorMsg = res.message || 'No se pudo revocar la suscripción.';
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.loadingComplimentary = false;
+        this.complimentaryErrorMsg = err.error?.message || err.message || 'Error al conectar con ATS Core.';
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   /**
