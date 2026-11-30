@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router } from '@angular/router';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -19,6 +19,7 @@ import { CompaniesService, UserCompanyRelationItem } from '../../core/services/c
 export class BackofficeSuiteComponent implements OnInit {
   public userCompanies: UserCompanyRelationItem[] = [];
   public isMobileMenuOpen = false;
+  public isCompanyDropdownOpen = false;
 
   public createCompanyModalOpen = false;
   public loadingSaveCompany = false;
@@ -62,9 +63,20 @@ export class BackofficeSuiteComponent implements OnInit {
         next: (response: any) => {
           if (response.success && Array.isArray(response.data)) {
             this.userCompanies = response.data;
-            if (response.data.length > 0 && !this._companiesService.activeCompany()) {
-              const firstCompany = response.data[0].company || response.data[0];
-              this._companiesService.setActiveCompany(firstCompany);
+            const currentActive = this._companiesService.activeCompany();
+
+            if (response.data.length === 0) {
+              this._companiesService.setActiveCompany(null);
+            } else {
+              const isCurrentActiveValid = currentActive && response.data.some((item: any) => {
+                const cmp = item.company || item;
+                return cmp.cmp_uuid === currentActive.cmp_uuid;
+              });
+
+              if (!isCurrentActiveValid) {
+                const firstCompany = response.data[0].company || response.data[0];
+                this._companiesService.setActiveCompany(firstCompany);
+              }
             }
             this.cdr.detectChanges();
           }
@@ -76,12 +88,24 @@ export class BackofficeSuiteComponent implements OnInit {
     }
   }
 
+  public toggleCompanyDropdown(event: Event): void {
+    event.stopPropagation();
+    this.isCompanyDropdownOpen = !this.isCompanyDropdownOpen;
+  }
+
+  @HostListener('document:click')
+  public closeCompanyDropdown(): void {
+    this.isCompanyDropdownOpen = false;
+  }
+
   public selectCompany(company: any): void {
     this._companiesService.setActiveCompany(company);
+    this.isCompanyDropdownOpen = false;
     this.cdr.detectChanges();
   }
 
   public openCreateCompanyModal(): void {
+    this.isCompanyDropdownOpen = false;
     this.companyForm.reset();
     this.companyErrorMessage = null;
     this.createCompanyModalOpen = true;
@@ -130,6 +154,7 @@ export class BackofficeSuiteComponent implements OnInit {
   }
 
   public logout(): void {
+    this._companiesService.setActiveCompany(null);
     this._authService.logout();
     this.router.navigate(['/auth/login']);
   }

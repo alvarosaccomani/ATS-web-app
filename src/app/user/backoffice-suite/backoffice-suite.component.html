@@ -153,12 +153,25 @@
       <div class="d-flex align-items-center gap-2">
         <!-- SELECTOR DE EMPRESA ACTIVA (TENANT SWITCHER) -->
         <div class="dropdown">
-          <button class="btn btn-sm btn-white border rounded-pill px-3 py-2 dropdown-toggle d-flex align-items-center gap-2 shadow-sm text-dark small" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <span class="badge bg-primary bg-opacity-10 text-primary rounded-circle p-1">🏢</span>
-            <span class="fw-bold">{{ _companiesService.activeCompany()?.cmp_name || 'Sin Empresa' }}</span>
+          <button class="btn btn-sm btn-white border rounded-pill px-3 py-2 dropdown-toggle d-flex align-items-center gap-2 shadow-sm text-dark small" 
+                  type="button" 
+                  (click)="toggleCompanyDropdown($event)"
+                  [attr.aria-expanded]="isCompanyDropdownOpen">
+            <span class="badge bg-primary bg-opacity-10 text-primary rounded-circle p-1">{{ _companiesService.activeCompany() ? '🏢' : '👤' }}</span>
+            <span class="fw-bold">{{ _companiesService.activeCompany()?.cmp_name || 'Cuenta Personal' }}</span>
           </button>
-          <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 p-2" style="min-width: 220px;">
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 p-2" 
+              [class.show]="isCompanyDropdownOpen" 
+              style="min-width: 220px;">
             <li><h6 class="dropdown-header text-uppercase small text-muted font-monospace" style="font-size: 0.65rem;">Empresas Asociadas</h6></li>
+            <li>
+              <button class="dropdown-item rounded-2 small d-flex justify-content-between align-items-center py-2" 
+                      (click)="selectCompany(null)">
+                <span class="fw-semibold">👤 Cuenta Personal</span>
+                <span class="badge bg-light text-secondary ms-2 small" style="font-size: 0.65rem;">Personal</span>
+              </button>
+            </li>
+            <li *ngIf="userCompanies.length > 0"><hr class="dropdown-divider my-1"></li>
             <li *ngFor="let item of userCompanies">
               <button class="dropdown-item rounded-2 small d-flex justify-content-between align-items-center py-2" 
                       (click)="selectCompany(item.company || item)">
