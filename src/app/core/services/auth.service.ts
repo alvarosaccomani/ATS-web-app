@@ -139,6 +139,7 @@ export class AuthService {
     const domain = getSharedDomain();
     deleteCookie('ats_token', domain);
     deleteCookie('ats_user', domain);
+    localStorage.removeItem('ats_active_company');
     this.currentUser.set(null);
   }
 
