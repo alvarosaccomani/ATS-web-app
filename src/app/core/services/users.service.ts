@@ -87,4 +87,14 @@ export class UsersService {
   public verifyUserSatellitesPresence(usr_uuid: string): Observable<any> {
     return this.http.get<any>(`${environment.apiUrl}users/${usr_uuid}/verify-satellites`);
   }
+
+  /**
+   * @description Blanquea o restablece la contraseña de un usuario como Sysadmin.
+   * @param usr_uuid UUID del usuario a blanquear.
+   * @param newPassword Nueva contraseña asignada.
+   * @returns Observable con la respuesta del servidor.
+   */
+  public resetUserPassword(usr_uuid: string, newPassword: string): Observable<any> {
+    return this.http.put<any>(`${environment.apiUrl}users/${usr_uuid}/reset-password`, { newPassword });
+  }
 }
