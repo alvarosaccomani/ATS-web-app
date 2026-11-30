@@ -404,10 +404,91 @@
 
         <div class="modal-footer border-top px-4 py-3 bg-light d-flex justify-content-between align-items-center">
           <small class="text-muted">ATS Core gestiona de forma centralizada todas las suscripciones e identidades.</small>
-          <button type="button" class="btn btn-sm btn-outline-secondary px-4 fw-semibold rounded-3" (click)="closeUserDetail()">
-            Cerrar
+          <div class="d-flex align-items-center gap-2">
+            <button type="button" 
+                    class="btn btn-sm btn-outline-warning text-dark px-3 fw-semibold rounded-3 d-flex align-items-center gap-1.5 shadow-sm" 
+                    (click)="openResetPasswordModal()">
+              <span>🔑</span> Blanquear Contraseña
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-secondary px-4 fw-semibold rounded-3" (click)="closeUserDetail()">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE BLANQUEO DE CONTRASEÑA -->
+  <div class="modal fade show d-block" tabindex="-1" *ngIf="isResetPasswordModalOpen && selectedUser"
+       style="background-color: rgba(0,0,0,0.65); z-index: 1065; backdrop-filter: blur(3px);">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 480px;">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        
+        <div class="modal-header border-bottom px-4 py-3 bg-light">
+          <div class="d-flex align-items-center gap-2">
+            <span class="fs-5">🔑</span>
+            <h5 class="modal-title fw-bold mb-0 text-dark">
+              Blanquear Contraseña
+            </h5>
+          </div>
+          <button type="button" class="btn-close" (click)="closeResetPasswordModal()" aria-label="Cerrar"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <p class="text-muted small mb-3">
+            Vas a restablecer la contraseña para el usuario <strong class="text-dark">{{ selectedUser.usr_name }} {{ selectedUser.usr_surname }}</strong> (<code>@{{ selectedUser.usr_nick }}</code>).
+          </p>
+
+          <!-- ALERTAS -->
+          <div class="alert alert-success d-flex align-items-center gap-2 rounded-3 mb-3 py-2 px-3 small" *ngIf="resetPasswordSuccessMsg">
+            <span>✓</span>
+            <span class="fw-semibold">{{ resetPasswordSuccessMsg }}</span>
+          </div>
+
+          <div class="alert alert-danger d-flex align-items-center gap-2 rounded-3 mb-3 py-2 px-3 small" *ngIf="resetPasswordErrorMsg">
+            <span>⚠️</span>
+            <span class="fw-semibold">{{ resetPasswordErrorMsg }}</span>
+          </div>
+
+          <div class="mb-3" *ngIf="!resetPasswordSuccessMsg">
+            <label class="form-label small fw-semibold text-dark mb-1">
+              Nueva Contraseña Sugerida:
+            </label>
+            <div class="input-group">
+              <input [type]="showResetPasswordPlain ? 'text' : 'password'" 
+                     class="form-control form-control-sm font-monospace"
+                     [(ngModel)]="resetPasswordValue"
+                     placeholder="Ingresar nueva contraseña"
+                     [disabled]="loadingResetPassword" />
+              <button class="btn btn-outline-secondary btn-sm" 
+                      type="button" 
+                      (click)="toggleResetPasswordVisibility()" 
+                      [title]="showResetPasswordPlain ? 'Ocultar' : 'Mostrar'">
+                {{ showResetPasswordPlain ? '🙈' : '👁️' }}
+              </button>
+            </div>
+            <div class="form-text small" style="font-size: 0.72rem;">
+              Podés usar la sugerida por defecto (<code>Ats2026!</code>) o tipear una personalizada.
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer border-top px-4 py-3 bg-light d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-3 px-3" 
+                  (click)="closeResetPasswordModal()" 
+                  [disabled]="loadingResetPassword">
+            {{ resetPasswordSuccessMsg ? 'Cerrar' : 'Cancelar' }}
+          </button>
+          <button type="button" class="btn btn-sm btn-primary rounded-3 px-4 fw-semibold shadow-sm d-flex align-items-center gap-1.5"
+                  *ngIf="!resetPasswordSuccessMsg"
+                  [disabled]="loadingResetPassword"
+                  (click)="confirmResetPassword()">
+            <span class="spinner-border spinner-border-sm" *ngIf="loadingResetPassword" role="status"></span>
+            <span>{{ loadingResetPassword ? 'Blanqueando...' : 'Confirmar Blanqueo' }}</span>
           </button>
         </div>
+
       </div>
     </div>
   </div>

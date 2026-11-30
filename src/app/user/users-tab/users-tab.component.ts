@@ -129,6 +129,28 @@ export class UsersTabComponent implements OnInit {
   /** @description Mensaje de error tras bonificar o revocar. */
   public complimentaryErrorMsg: string | null = null;
 
+  // Blanqueo de Contraseña por Sysadmin
+  /** @description Control de visibilidad del modal de blanqueo de contraseña. */
+  public isResetPasswordModalOpen: boolean = false;
+
+  /** @description Contraseña por defecto sugerida para blanqueo. */
+  public resetPasswordDefault: string = 'Ats2026!';
+
+  /** @description Valor actual del input de contraseña en el modal. */
+  public resetPasswordValue: string = 'Ats2026!';
+
+  /** @description Control de visibilidad del texto de la contraseña (mostrar/ocultar). */
+  public showResetPasswordPlain: boolean = false;
+
+  /** @description Indicador de carga durante la petición de blanqueo. */
+  public loadingResetPassword: boolean = false;
+
+  /** @description Mensaje de éxito tras blanquear contraseña. */
+  public resetPasswordSuccessMsg: string | null = null;
+
+  /** @description Mensaje de error tras blanquear contraseña. */
+  public resetPasswordErrorMsg: string | null = null;
+
   constructor(
     private _usersService: UsersService,
     private _subscriptionsService: SubscriptionsService,
@@ -240,6 +262,76 @@ export class UsersTabComponent implements OnInit {
     this.selectedSatForComplimentary = null;
     this.complimentarySuccessMsg = null;
     this.complimentaryErrorMsg = null;
+    this.closeResetPasswordModal();
+  }
+
+  /**
+   * @description Abre el modal de blanqueo de contraseña para el usuario seleccionado.
+   */
+  public openResetPasswordModal(): void {
+    this.resetPasswordValue = this.resetPasswordDefault;
+    this.showResetPasswordPlain = false;
+    this.resetPasswordSuccessMsg = null;
+    this.resetPasswordErrorMsg = null;
+    this.isResetPasswordModalOpen = true;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * @description Cierra el modal de blanqueo de contraseña.
+   */
+  public closeResetPasswordModal(): void {
+    this.isResetPasswordModalOpen = false;
+    this.showResetPasswordPlain = false;
+    this.resetPasswordSuccessMsg = null;
+    this.resetPasswordErrorMsg = null;
+    this.loadingResetPassword = false;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * @description Alterna entre texto plano y asteriscos para el input de contraseña.
+   */
+  public toggleResetPasswordVisibility(): void {
+    this.showResetPasswordPlain = !this.showResetPasswordPlain;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * @description Ejecuta la llamada a la API central para blanquear la contraseña.
+   */
+  public confirmResetPassword(): void {
+    if (!this.selectedUser || !this.resetPasswordValue) {
+      return;
+    }
+
+    if (this.resetPasswordValue.trim().length < 6) {
+      this.resetPasswordErrorMsg = 'La contraseña debe tener al menos 6 caracteres.';
+      this.cdr.detectChanges();
+      return;
+    }
+
+    this.loadingResetPassword = true;
+    this.resetPasswordSuccessMsg = null;
+    this.resetPasswordErrorMsg = null;
+    this.cdr.detectChanges();
+
+    this._usersService.resetUserPassword(this.selectedUser.usr_uuid, this.resetPasswordValue.trim()).subscribe({
+      next: (res: any) => {
+        this.loadingResetPassword = false;
+        if (res.success) {
+          this.resetPasswordSuccessMsg = res.message || 'Contraseña restablecida con éxito.';
+        } else {
+          this.resetPasswordErrorMsg = res.message || 'No se pudo restablecer la contraseña.';
+        }
+        this.cdr.detectChanges();
+      },
+      error: (err: any) => {
+        this.loadingResetPassword = false;
+        this.resetPasswordErrorMsg = err.error?.message || err.message || 'Error al comunicarse con el servidor.';
+        this.cdr.detectChanges();
+      }
+    });
   }
 
   /**
